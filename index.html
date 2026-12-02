@@ -1218,7 +1218,7 @@
 
         <div class="card-box" style="margin-bottom:12px;">
           <label class="field-label">1. आपका पूरा नाम (Candidate Name)</label>
-          <input class="input" placeholder="उदा. संजय सुथार" value="${escHtml(omrState.candidateName).replace(/<br>/g, "")}" oninput="omrState.candidateName = this.value; saveOmrToLocal(false)" />
+          <input class="input" placeholder="" value="${escHtml(omrState.candidateName).replace(/<br>/g, "")}" oninput="omrState.candidateName = this.value; saveOmrToLocal(false)" />
 
           <label class="field-label">2. रोल नंबर (Roll Number)</label>
           <input class="input" inputmode="numeric" placeholder="उदा. 1234567" value="${escHtml(omrState.rollNumber).replace(/<br>/g, "")}" oninput="this.value = this.value.replace(/[^0-9]/g,''); omrState.rollNumber = this.value; saveOmrToLocal(false)" />
