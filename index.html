@@ -1598,8 +1598,8 @@
               <label for="sensitivitySlider" style="font-size:0.84rem; font-weight:700; white-space:nowrap;">
                 🎚️ Darkness Sensitivity / संवेदनशीलता:
               </label>
-              <input type="range" id="sensitivitySlider" min="10" max="90" value="56">
-              <strong id="sensitivityVal" style="min-width:34px; text-align:right;">56%</strong>
+              <input type="range" id="sensitivitySlider" min="10" max="90" value="60">
+              <strong id="sensitivityVal" style="min-width:34px; text-align:right;">60%</strong>
             </div>
             <div class="layout-fallback">
               <span>Fallback Layout:</span>
@@ -1957,7 +1957,7 @@
         mode: 'manual', // 'manual' | 'photo'
         manualTab: 0,  // 0..3
         answers: new Array(120).fill(''), // '', 'A', 'B', 'C', 'D', 'E', 'DOUBLE'
-        sensitivity: 56,
+        sensitivity: 60,
         layoutOverride: 'auto', // 'auto' | '30x4' | '25x5'
         detectedLayout: '30x4',
         resultFilter: 'all',
@@ -2665,7 +2665,22 @@
         return s[idx];
       }
 
-      // Detect top header line ("Q.No. | ANSWER"), snap column & Q.No. dividers, and normalize bubble scores
+      // Helper: 1D boxcar smoothing
+      function smooth1D(arr, win) {
+        const n = arr.length;
+        const out = new Float32Array(n);
+        const half = Math.floor(win / 2);
+        let sum = 0, cnt = 0;
+        for (let i = 0; i < Math.min(n, half + 1); i++) { sum += arr[i]; cnt++; }
+        for (let i = 0; i < n; i++) {
+          if (i + half < n && i > 0) { sum += arr[i + half]; cnt++; }
+          if (i - half - 1 >= 0) { sum -= arr[i - half - 1]; cnt--; }
+          out[i] = cnt > 0 ? sum / cnt : 0;
+        }
+        return out;
+      }
+
+      // Detect top header line + bottom border, snap columns, lock 5 bubble X-centers & 30/25 row Y-centers
       function analyzeWarpedOMR() {
         const offC = scanCtx.warpedCanvasOffscreen;
         if (!offC) return;
@@ -2674,27 +2689,36 @@
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
 
-        // 1. Snap top header line (darkest horizontal blue line in 2.2%..9.5% of height)
-        let headerY = Math.floor(h * 0.045);
-        let minRowBright = 999;
-        for (let y = Math.floor(h * 0.022); y <= Math.floor(h * 0.095); y++) {
+        // Compute row-wise average RG brightness for top header & bottom border snapping
+        const rowBright = new Float32Array(h);
+        for (let y = 0; y < h; y++) {
           let sum = 0, cnt = 0;
           for (let x = 12; x < w - 12; x += 3) {
             const idx = (y * w + x) * 4;
             sum += blueInkVal(data[idx], data[idx + 1]);
             cnt++;
           }
-          const avg = sum / Math.max(cnt, 1);
-          if (avg < minRowBright) {
-            minRowBright = avg;
-            headerY = y;
-          }
+          rowBright[y] = cnt ? sum / cnt : 255;
+        }
+
+        // 1. Snap top header line (darkest horizontal blue line in 2.2%..9.5% of height)
+        let headerY = Math.floor(h * 0.045);
+        let minTop = 999;
+        for (let y = Math.floor(h * 0.022); y <= Math.floor(h * 0.095); y++) {
+          if (rowBright[y] < minTop) { minTop = rowBright[y]; headerY = y; }
+        }
+
+        // 2. Snap bottom horizontal border line (darkest horizontal line in 93%..99.5% of height)
+        let bottomY = h - 6;
+        let minBot = 999;
+        for (let y = Math.floor(h * 0.93); y <= h - 3; y++) {
+          if (rowBright[y] < minBot) { minBot = rowBright[y]; bottomY = y; }
         }
 
         const gridTop = headerY + 4;
-        const gridBottom = h - 6;
+        const gridBottom = Math.max(gridTop + 200, bottomY - 3);
 
-        // 2. Snap actual blue columns & auto-detect 30x4 vs 25x5
+        // 3. Snap actual blue columns & auto-detect 30x4 vs 25x5
         const snappedCols = detectSnappedColumns(data, w, h, gridTop, gridBottom);
         const autoLayout = autoDetectLayout(data, w, h, snappedCols);
         state.detectedLayout = state.layoutOverride === 'auto' ? autoLayout : state.layoutOverride;
@@ -2707,7 +2731,6 @@
           (state.layoutOverride === 'auto' ? 'Auto-Detected: ' : 'Manual Override: ') +
           (is25x5 ? '25×5 (5 Cols × 25 Rows)' : '30×4 (4 Cols × 30 Rows)');
 
-        // Use snapped column boundaries when count matches, else uniform fallback
         let colBounds;
         if (snappedCols.length === numCols) {
           colBounds = snappedCols;
@@ -2727,7 +2750,22 @@
 
         const rowH = (gridBottom - gridTop) / numRows;
 
-        // 3. Snap vertical Q.No. | ANSWER divider inside each column & extract darkest-40% blue-ink coreAvg
+        // Precompute full-width vertical darkness profile for periodic 5-bubble X-lock
+        const xDarkRaw = new Float32Array(w);
+        const yS0 = Math.floor(gridTop + 10);
+        const yS1 = Math.floor(gridBottom - 10);
+        const ySteps = Math.max(1, Math.ceil((yS1 - yS0) / 3));
+        for (let x = 0; x < w; x++) {
+          let sum = 0;
+          for (let y = yS0; y < yS1; y += 3) {
+            const idx = (y * w + x) * 4;
+            sum += (255 - blueInkVal(data[idx], data[idx + 1]));
+          }
+          xDarkRaw[x] = sum / ySteps;
+        }
+        const xDarkSm = smooth1D(xDarkRaw, 5);
+
+        // 4. For each column: snap Q.No. divider, periodic 5-peak X-lock (A-E), & elastic crease-tracking Y-lock!
         const rawAvgs = new Array(120);
         const centersAll = new Array(120);
 
@@ -2735,36 +2773,93 @@
           const cb = colBounds[c];
           const cw = cb.right - cb.left;
 
-          // Find darkest vertical line in 20%..30% of column width (divider between Q.No. and ANSWER)
+          // (a) Snap Q.No. | ANSWER vertical divider in 20%..30% of column width
           const xA = Math.floor(cb.left + cw * 0.20);
           const xB = Math.floor(cb.left + cw * 0.30);
           let divX = Math.floor(cb.left + cw * 0.25);
-          let minColVal = 999;
+          let maxDivDark = -1;
           for (let x = xA; x <= xB; x++) {
-            let sum = 0, cnt = 0;
-            for (let y = Math.floor(gridTop + 10); y < Math.floor(gridBottom - 10); y += 3) {
-              const idx = (y * w + x) * 4;
-              sum += blueInkVal(data[idx], data[idx + 1]);
-              cnt++;
-            }
-            const avg = sum / Math.max(cnt, 1);
-            if (avg < minColVal) { minColVal = avg; divX = x; }
+            if (xDarkRaw[x] > maxDivDark) { maxDivDark = xDarkRaw[x]; divX = x; }
           }
 
-          const ansL = divX + Math.max(6, cw * 0.035);
-          const ansR = cb.right - Math.max(5, cw * 0.025);
-          const ansW = Math.max(20, ansR - ansL);
-          const bubbleR = Math.max(5, Math.min(rowH * 0.30, (ansW / 5) * 0.36));
+          // (b) Periodic 5-peak X-lock for exact centers of bubbles A, B, C, D, E
+          const ansSpan = cb.right - divX;
+          let bestScore = -1e9;
+          let bestX0 = divX + ansSpan * 0.14;
+          let bestStep = ansSpan * 0.175;
+          const minStep = ansSpan * 0.145;
+          const maxStep = ansSpan * 0.195;
 
+          for (let si = 0; si <= 24; si++) {
+            const step = minStep + (maxStep - minStep) * (si / 24);
+            const x0Min = divX + Math.max(10, ansSpan * 0.07);
+            const x0Max = divX + Math.min(44, ansSpan * 0.24);
+            for (let xi = 0; xi <= 26; xi++) {
+              const x0 = x0Min + (x0Max - x0Min) * (xi / 26);
+              if (x0 + 4 * step > cb.right - 6) continue;
+              let sc = 0;
+              for (let b = 0; b < 5; b++) {
+                const px = Math.min(w - 1, Math.max(0, Math.round(x0 + b * step)));
+                sc += xDarkSm[px];
+              }
+              for (let b = 0; b < 4; b++) {
+                const mx = Math.min(w - 1, Math.max(0, Math.round(x0 + (b + 0.5) * step)));
+                sc -= 0.75 * xDarkSm[mx];
+              }
+              if (sc > bestScore) { bestScore = sc; bestX0 = x0; bestStep = step; }
+            }
+          }
+
+          const bx = [0, 1, 2, 3, 4].map(b => bestX0 + b * bestStep);
+
+          // (c) Per-column elastic row Y-lock: tracks paper folds/creases cleanly!
+          const yProf = new Float32Array(h);
+          for (let y = Math.max(0, gridTop - 10); y < Math.min(h, gridBottom + 10); y++) {
+            let sum = 0, cnt = 0;
+            for (let b = 0; b < 5; b++) {
+              const xb0 = Math.max(0, Math.floor(bx[b] - 6));
+              const xb1 = Math.min(w - 1, Math.ceil(bx[b] + 6));
+              for (let px = xb0; px <= xb1; px += 2) {
+                const idx = (y * w + px) * 4;
+                sum += (255 - blueInkVal(data[idx], data[idx + 1]));
+                cnt++;
+              }
+            }
+            yProf[y] = cnt ? sum / cnt : 0;
+          }
+
+          const bgWin = Math.max(15, Math.floor(rowH * 1.4)) | 1;
+          const yBg = smooth1D(yProf, bgWin);
+          const yDiff = new Float32Array(h);
+          for (let y = 0; y < h; y++) yDiff[y] = yProf[y] - yBg[y];
+          const yBump = smooth1D(yDiff, 5);
+
+          const rowYs = [];
+          for (let rIdx = 0; rIdx < numRows; rIdx++) {
+            const predY = rIdx > 0 ? (rowYs[rIdx - 1] + rowH) : (gridTop + 0.5 * rowH);
+            const linY = gridTop + (rIdx + 0.5) * rowH;
+            const lo = Math.max(gridTop + 4, Math.floor(Math.max(predY - rowH * 0.25, linY - rowH * 0.45)));
+            const hi = Math.min(gridBottom - 4, Math.ceil(Math.min(predY + rowH * 0.25, linY + rowH * 0.45)));
+            let bestY = Math.round(predY);
+            let bestVal = -1e9;
+            for (let y = lo; y <= hi; y++) {
+              if (yBump[y] > bestVal) { bestVal = yBump[y]; bestY = y; }
+            }
+            rowYs.push(bestY);
+          }
+
+          const bubbleR = Math.max(5, Math.min(rowH * 0.30, bestStep * 0.34));
+
+          // (d) Sample darkest-30% pixel core inside each locked (bx[b], rowYs[rIdx]) circle
           for (let rIdx = 0; rIdx < numRows; rIdx++) {
             const q = c * numRows + rIdx;
             if (q >= 120) break;
-            const cy = gridTop + (rIdx + 0.5) * rowH;
+            const cy = rowYs[rIdx];
             const centers = [];
             const coreAvgs = [];
 
             for (let b = 0; b < 5; b++) {
-              const cx = ansL + ((b + 0.5) / 5) * ansW;
+              const cx = bx[b];
               centers.push({ x: cx, y: cy, r: bubbleR });
 
               const vals = [];
@@ -2797,8 +2892,7 @@
           }
         }
 
-        // 4. Normalize per (column, bubble-slot) 75th percentile + row's 3 brightest bubbles
-        //    Cancels both left-right lighting/shadow gradients AND alternating row stripes!
+        // 5. Normalize per (column, bubble-slot) 75th percentile + row's 3 brightest bubbles
         const metrics = new Array(120);
         for (let c = 0; c < numCols; c++) {
           const q0 = c * numRows;
