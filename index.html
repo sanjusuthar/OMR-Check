@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="hi-IN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSSB CET (12th Level) OMR Sheet Checker | ओएमआर शीट चेकर</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --header-grad: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-muted: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-light: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #14b8a6;
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.18);
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: #991b1b;
+      --warning: #fbbf24;
+      --warning-bg: rgba(217, 119, 6, 0.18);
+      --warning-border: #92400e;
+      --purple: #c084fc;
+      --purple-bg: rgba(124, 58, 237, 0.18);
+      --purple-border: #5b21b6;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --header-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #115e59 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--header-grad);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Saved Banner */
+    .saved-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #15803d 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .saved-banner.show {
+      display: flex;
+    }
+
+    .saved-banner-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .saved-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .saved-banner-sub {
+      font-size: 0.8rem;
+      opacity: 0.92;
+    }
+
+    .saved-banner-btn {
+      background: #ffffff;
+      color: #15803d;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: transform 0.12s ease;
+    }
+
+    .saved-banner-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .req-star {
+      color: var(--danger);
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .form-input.invalid,
+    .consent-box.invalid {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 3px var(--danger-bg) !important;
+    }
+
+    .key-status-notice {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .key-status-notice.pending {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+    }
+
+    .key-status-notice.ready {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .consent-text strong {
+      color: var(--text);
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+    }
+
+    .mode-btn {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 1rem;
+    }
+
+    /* Live Counts Strip */
+    .counts-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .counts-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .count-pill {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .count-pill span.num {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .count-pill.ad span.num { color: var(--primary); }
+    .count-pill.e span.num { color: var(--warning); }
+    .count-pill.blank span.num { color: var(--purple); }
+    .count-pill.dbl span.num { color: var(--danger); }
+
+    /* Photo Scan Section */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .canvas-stage {
+      margin-top: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .canvas-stage.show {
+      display: flex;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0f172a;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .canvas-wrap canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .scan-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      flex: 1 1 240px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .slider-group label {
+      white-space: normal !important;
+      max-width: 100%;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1 1 140px;
+      min-width: 110px;
+      max-width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .layout-fallback {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .layout-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .layout-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 1-120 Verification Grid */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 6px;
+    }
+
+    .verify-cell {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .verify-cell:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .verify-cell .qnum {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .verify-cell .qval {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .verify-cell.st-ad {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .verify-cell.st-ad .qval { color: var(--success); }
+
+    .verify-cell.st-e {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+    .verify-cell.st-e .qval { color: var(--warning); }
+
+    .verify-cell.st-dbl {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .verify-cell.st-dbl .qval { color: var(--danger); }
+
+    .verify-cell.st-blank {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+    .verify-cell.st-blank .qval { color: var(--text-muted); }
+
+    /* Manual OMR Tabs & Bubbles */
+    .q-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-tab {
+      flex: 1;
+      min-width: 90px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .q-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+
+    @media (max-width: 700px) {
+      .manual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .omr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .omr-qno {
+      width: 34px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .omr-bubbles {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+
+    .bubble-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .bubble-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .bubble-btn.sel-ad {
+      background: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.35);
+    }
+
+    .bubble-btn.sel-e {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .bubble-btn.dbl-pill {
+      width: auto;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      height: 28px;
+      border-style: dashed;
+    }
+
+    .bubble-btn.sel-dbl {
+      background: #dc2626;
+      border-color: #dc2626;
+      border-style: solid;
+      color: #ffffff;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Result Section */
+    #resultSection {
+      display: none;
+    }
+
+    #resultSection.show {
+      display: block;
+    }
+
+    .status-ribbon {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 16px;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .status-ribbon.qualified {
+      background: linear-gradient(135deg, #15803d 0%, #059669 100%);
+    }
+
+    .status-ribbon.not-qualified {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
+
+    .status-ribbon.disqualified {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+    }
+
+    .status-ribbon h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .status-ribbon p {
+      font-size: 0.88rem;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .metric-box.score {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.12), rgba(15, 118, 110, 0.10));
+      border-color: var(--primary);
+    }
+
+    .metric-box.pct {
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.12), rgba(16, 185, 129, 0.08));
+      border-color: var(--success-border);
+    }
+
+    .metric-box.acc {
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.12), rgba(139, 92, 246, 0.08));
+      border-color: var(--purple-border);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .breakdown-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .breakdown-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .b-card {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+    }
+
+    .b-card.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .b-card.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .b-card.safe-e {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .b-card.blank {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .b-card-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .b-card-count {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin: 4px 0 2px;
+    }
+
+    .b-card-marks {
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    /* Filterable Breakdown Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .q-table th,
+    .q-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .q-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-secondary);
+      z-index: 2;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tag-correct { background: var(--success-bg); color: var(--success); }
+    .tag-wrong { background: var(--danger-bg); color: var(--danger); }
+    .tag-e { background: var(--warning-bg); color: var(--warning); }
+    .tag-blank { background: var(--purple-bg); color: var(--purple); }
+
+    /* Disclaimer */
+    .disclaimer-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--warning);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .disclaimer-box strong {
+      color: var(--text);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .edit-bubble-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error { background: #b91c1c; }
+    .toast.success { background: #15803d; }
+
+    /* Dedicated 1-Page Printable Scorecard (hidden on screen, shown in print) */
+    #printScorecard {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-header,
+      .container,
+      .modal-backdrop,
+      .toast,
+      .no-print {
+        display: none !important;
+      }
+
+      #printScorecard {
+        display: block !important;
+        width: 100%;
+        font-family: 'Segoe UI', system-ui, 'Noto Sans Devanagari', sans-serif;
+        color: #0f172a;
+      }
+
+      .ps-banner {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%) !important;
+        color: #ffffff !important;
+        padding: 18px 22px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .ps-banner h1 {
+        font-size: 19pt;
+        font-weight: 900;
+        margin-bottom: 3px;
+      }
+
+      .ps-banner p {
+        font-size: 9.5pt;
+        opacity: 0.92;
+      }
+
+      .ps-badge {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-size: 9pt;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .ps-candidate {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px 14px;
+        background: #f8fafc !important;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        font-size: 10pt;
+      }
+
+      .ps-cand-item span {
+        color: #475569;
+        font-size: 8.5pt;
+        display: block;
+        font-weight: 700;
+      }
+
+      .ps-cand-item strong {
+        color: #0f172a;
+        font-size: 10.5pt;
+      }
+
+      .ps-ribbon {
+        padding: 14px 18px;
+        border-radius: 12px;
+        text-align: center;
+        color: #ffffff !important;
+        margin-bottom: 14px;
+      }
+
+      .ps-ribbon.qualified {
+        background: linear-gradient(135deg, #15803d 0%, #059669 100%) !important;
+      }
+
+      .ps-ribbon.not-qualified {
+        background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%) !important;
+      }
+
+      .ps-ribbon.disqualified {
+        background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+      }
+
+      .ps-ribbon h2 {
+        font-size: 16pt;
+        font-weight: 900;
+      }
+
+      .ps-ribbon p {
+        font-size: 9.5pt;
+        margin-top: 3px;
+      }
+
+      .ps-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .ps-metric {
+        padding: 14px 10px;
+        border-radius: 12px;
+        text-align: center;
+        border: 2px solid #cbd5e1;
+      }
+
+      .ps-metric.m-score {
+        background: linear-gradient(135deg, #dbeafe 0%, #ccfbf1 100%) !important;
+        border-color: #2563eb;
+      }
+
+      .ps-metric.m-pct {
+        background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%) !important;
+        border-color: #16a34a;
+      }
+
+      .ps-metric.m-acc {
+        background: linear-gradient(135deg, #ede9fe 0%, #f3e8ff 100%) !important;
+        border-color: #7c3aed;
+      }
+
+      .ps-metric .lbl {
+        font-size: 8.5pt;
+        font-weight: 800;
+        color: #334155;
+        text-transform: uppercase;
+      }
+
+      .ps-metric .val {
+        font-size: 20pt;
+        font-weight: 900;
+        color: #0f172a;
+        margin: 3px 0;
+      }
+
+      .ps-metric .sub {
+        font-size: 8.5pt;
+        color: #475569;
+        font-weight: 600;
+      }
+
+      .ps-breakdown {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .ps-bcard {
+        padding: 12px 10px;
+        border-radius: 11px;
+        text-align: center;
+        border: 1.5px solid transparent;
+      }
+
+      .ps-bcard.c-green {
+        background: #dcfce7 !important;
+        border-color: #86efac;
+        color: #166534;
+      }
+
+      .ps-bcard.c-red {
+        background: #fee2e2 !important;
+        border-color: #fca5a5;
+        color: #991b1b;
+      }
+
+      .ps-bcard.c-gold {
+        background: #fef3c7 !important;
+        border-color: #fcd34d;
+        color: #92400e;
+      }
+
+      .ps-bcard.c-purple {
+        background: #ede9fe !important;
+        border-color: #c4b5fd;
+        color: #5b21b6;
+      }
+
+      .ps-bcard .bt { font-size: 8.5pt; font-weight: 800; }
+      .ps-bcard .bc { font-size: 18pt; font-weight: 900; margin: 3px 0; }
+      .ps-bcard .bm { font-size: 8.5pt; font-weight: 700; }
+
+      .ps-rules {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 8.8pt;
+        color: #334155;
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+
+      .ps-disclaimer {
+        background: #fffbeb !important;
+        border: 1.5px solid #fcd34d;
+        border-left: 5px solid #d97706;
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-size: 8.3pt;
+        color: #451a03;
+        line-height: 1.5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">📋</div>
+        <div>
+          <h1>RSSB CET (12th Level) OMR Sheet Checker</h1>
+          <p>आरएसएसबी सीईटी (12वीं स्तर) ओएमआर शीट चेकर • 100% Browser-Side &amp; Offline</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle Dark or Light Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <!-- Auto-loaded Saved OMR Banner -->
+    <div id="savedBanner" class="saved-banner" role="status">
+      <div class="saved-banner-info">
+        <div class="saved-banner-title">💾 आपकी OMR सेव है → 📊 Direct Result</div>
+        <div class="saved-banner-sub" id="savedBannerMeta">Your saved OMR &amp; candidate details were restored automatically from this browser.</div>
+      </div>
+      <button type="button" id="directResultBtn" class="saved-banner-btn">📊 Direct Result / सीधा रिज़ल्ट</button>
+    </div>
+
+    <!-- 1. Candidate Details Form -->
+    <section class="card" aria-labelledby="candidateHeading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="candidateHeading">👤 1. Candidate Details / अभ्यर्थी का विवरण</h2>
+          <p class="card-subtitle">सभी विवरण केवल आपके ब्राउज़र में रहते हैं • All details stay strictly inside your browser</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <!-- 1. Candidate Name -->
+        <div class="form-group">
+          <label class="form-label" for="candidateName">
+            1. Candidate Name (आपका पूरा नाम) <span class="req-star">*</span>
+          </label>
+          <input type="text" id="candidateName" class="form-input" placeholder="उदा. संजय सुथार / e.g. Sanjay Suthar" autocomplete="name">
+        </div>
+
+        <!-- 2. Roll Number -->
+        <div class="form-group">
+          <label class="form-label" for="rollNumber">
+            2. Roll Number (रोल नंबर) <span class="req-star">*</span>
+          </label>
+          <input type="text" id="rollNumber" class="form-input" inputmode="numeric" pattern="[0-9]*" placeholder="उदा. 24120589 / Numeric Roll No." autocomplete="off">
+        </div>
+
+        <!-- 3. Exam Shift Selector -->
+        <div class="form-group">
+          <label class="form-label" for="examShift">
+            3. Exam Shift (परीक्षा शिफ्ट) <span class="req-star">*</span>
+          </label>
+          <select id="examShift" class="form-select"></select>
+        </div>
+
+        <!-- 4. Paper Code / Set Selector -->
+        <div class="form-group">
+          <label class="form-label" for="paperCode">
+            4. Paper Code / Set (पेपर कोड / सेट) <span class="req-star">*</span>
+          </label>
+          <select id="paperCode" class="form-select"></select>
+        </div>
+
+        <!-- Dynamic Answer Key Availability Notice -->
+        <div class="form-group full">
+          <div id="keyStatusNotice" class="key-status-notice pending"></div>
+        </div>
+
+        <!-- 5. Mandatory Consent Checkbox -->
+        <div class="form-group full">
+          <label class="consent-box" id="consentBox" for="consentCheck">
+            <input type="checkbox" id="consentCheck">
+            <span class="consent-text">
+              <strong>5. स्वैच्छिक सहमति / Mandatory Consent <span class="req-star">*</span>:</strong>
+              मैं स्वेच्छा से स्व-मूल्यांकन (self-evaluation) के लिए अपनी OMR शीट और विवरण दर्ज कर रहा/रही हूँ। मुझे पता है कि सारा डेटा केवल मेरे अपने ब्राउज़र में प्रोसेस होता है और किसी भी सर्वर पर नहीं भेजा जाता।<br>
+              <em>I voluntarily submit my OMR and details for self-evaluation. I understand all data is processed only inside my browser and is never uploaded to any server.</em>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OMR Input Section (Photo Scan + Manual OMR) -->
+    <section class="card" aria-labelledby="omrModeHeading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="omrModeHeading">📝 2. OMR Input Mode / ओएमआर भरने का तरीका</h2>
+          <p class="card-subtitle">फोटो स्कैन करें या मैनुअल बबल चुनें • Scan OMR carbon copy or mark bubbles manually</p>
+        </div>
+        <div class="action-group">
+          <button type="button" id="saveOmrBtn" class="btn btn-secondary btn-sm">💾 Save OMR / सेव करें</button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switcher" role="tablist">
+        <button type="button" id="modePhotoBtn" class="mode-btn active" role="tab" aria-selected="true">
+          📷 Photo Scan Mode / फोटो स्कैन
+        </button>
+        <button type="button" id="modeManualBtn" class="mode-btn" role="tab" aria-selected="false">
+          ✏️ Manual OMR Mode / मैनुअल OMR
+        </button>
+      </div>
+
+      <!-- Live Counts Strip -->
+      <div class="counts-strip" style="margin-top: 14px;">
+        <div class="count-pill ad"><span>A–D Marked</span><span class="num" id="cntAD">0</span></div>
+        <div class="count-pill e"><span>Option E (Safe)</span><span class="num" id="cntE">0</span></div>
+        <div class="count-pill blank"><span>Blank (खाली)</span><span class="num" id="cntBlank">120</span></div>
+        <div class="count-pill dbl"><span>Double (डबल)</span><span class="num" id="cntDbl">0</span></div>
+      </div>
+
+      <!-- MODE A: PHOTO SCAN -->
+      <div id="photoModePanel">
+        <div class="upload-zone">
+          <div style="font-size: 2rem;">📸</div>
+          <div>
+            <strong>RSSB OMR Carbon Copy फोटो अपलोड करें / Upload or Capture OMR Photo</strong>
+            <p class="card-subtitle">100% Client-Side HTML5 Canvas • कोई सर्वर अपलोड नहीं • No External CDN</p>
+          </div>
+          <div class="upload-actions">
+            <label class="btn btn-primary" for="omrFileInput">📂 Choose Photo / फोटो चुनें</label>
+            <input type="file" id="omrFileInput" accept="image/*" style="display:none;">
+            <label class="btn btn-secondary" for="omrCameraInput">📷 Capture Camera / कैमरा</label>
+            <input type="file" id="omrCameraInput" accept="image/*" capture="environment" style="display:none;">
+            <button type="button" id="loadSampleOmrBtn" class="btn btn-secondary">🧪 Load Demo OMR Image</button>
+          </div>
+        </div>
+
+        <!-- Step 1: 4-Corner Alignment -->
+        <div id="alignStage" class="canvas-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="step-badge">Step 1 / चरण 1</span>
+              <strong style="margin-left:6px;">4-Corner Alignment (TL, TR, BR, BL को 1–120 ग्रिड के कोनों पर सेट करें)</strong>
+            </div>
+            <div class="action-group">
+              <button type="button" id="autoCornersBtn" class="btn btn-secondary btn-sm">🎯 Auto-Detect Grid</button>
+              <button type="button" id="resetCornersBtn" class="btn btn-secondary btn-sm">↺ Reset Corners</button>
+              <button type="button" id="runScanBtn" class="btn btn-success">⚡ Scan &amp; Detect Bubbles / स्कैन करें</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="alignCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Step 2: Straightened Preview + Sensitivity + 1-120 Clickable Grid -->
+        <div id="previewStage" class="canvas-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="step-badge">Step 2 / चरण 2</span>
+              <strong style="margin-left:6px;">Scan Verification Preview / स्कैन सत्यापन प्रीव्यू</strong>
+            </div>
+            <span id="detectedLayoutBadge" class="step-badge" style="background: var(--success-bg); color: var(--success);">
+              Auto-Detected: 30×4
+            </span>
+          </div>
+
+          <div class="scan-controls-bar">
+            <div class="slider-group">
+              <label for="sensitivitySlider" style="font-size:0.84rem; font-weight:700; white-space:nowrap;">
+                🎚️ Darkness Sensitivity / संवेदनशीलता:
+              </label>
+              <input type="range" id="sensitivitySlider" min="10" max="90" value="48">
+              <strong id="sensitivityVal" style="min-width:34px; text-align:right;">48%</strong>
+            </div>
+            <div class="layout-fallback">
+              <span>Fallback Layout:</span>
+              <button type="button" class="layout-chip active" data-layout="auto">Auto</button>
+              <button type="button" class="layout-chip" data-layout="30x4">30×4</button>
+              <button type="button" class="layout-chip" data-layout="25x5">25×5</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="warpedCanvas"></canvas>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong>🔍 1–120 Clickable Verification Grid (किसी भी प्रश्न पर टैप कर 1-क्लिक में बदलें)</strong>
+              <span style="font-size:0.78rem; color:var(--text-muted);">
+                🟢 A–D &nbsp;|&nbsp; 🟡 E (Safe) &nbsp;|&nbsp; 🔴 Double &nbsp;|&nbsp; ⚪ Blank
+              </span>
+            </div>
+            <div id="verifyGrid" class="verify-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: MANUAL OMR -->
+      <div id="manualModePanel" style="display:none;">
+        <div class="q-tabs" role="tablist">
+          <button type="button" class="q-tab active" data-range="0">Q 1–30</button>
+          <button type="button" class="q-tab" data-range="1">Q 31–60</button>
+          <button type="button" class="q-tab" data-range="2">Q 61–90</button>
+          <button type="button" class="q-tab" data-range="3">Q 91–120</button>
+        </div>
+        <div id="manualGrid" class="manual-grid"></div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="action-bar">
+        <div class="action-group">
+          <button type="button" id="resetOmrBtn" class="btn btn-danger">🗑️ Reset All 120 / रीसेट</button>
+        </div>
+        <div class="action-group">
+          <button type="button" id="calculateResultBtn" class="btn btn-success btn-lg">
+            📊 Calculate Result / रिज़ल्ट देखें
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Result & Question-by-Question Breakdown -->
+    <section id="resultSection" class="card" aria-labelledby="resultHeading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="resultHeading">📊 3. Self-Evaluation Result / स्व-मूल्यांकन परिणाम</h2>
+          <p class="card-subtitle" id="resultMetaLine"></p>
+        </div>
+        <div class="action-group">
+          <button type="button" id="printPdfBtn" class="btn btn-primary">🖨️ Save PDF / पीडीएफ सेव करें</button>
+        </div>
+      </div>
+
+      <!-- Status Ribbon -->
+      <div id="statusRibbon" class="status-ribbon qualified">
+        <h2 id="statusTitle">🏆 QUALIFIED (उत्तीर्ण — 40%+)</h2>
+        <p id="statusDesc"></p>
+      </div>
+
+      <!-- Score / Percentage / Accuracy -->
+      <div class="hero-metrics">
+        <div class="metric-box score">
+          <div class="metric-label">Total Score / कुल अंक</div>
+          <div class="metric-value" id="resScore">0.00</div>
+          <div class="metric-sub">Out of 240.00 Marks</div>
+        </div>
+        <div class="metric-box pct">
+          <div class="metric-label">Percentage / प्रतिशत</div>
+          <div class="metric-value" id="resPct">0.00%</div>
+          <div class="metric-sub">Qualifying Cutoff: 40.00%</div>
+        </div>
+        <div class="metric-box acc">
+          <div class="metric-label">Accuracy / सटीकता</div>
+          <div class="metric-value" id="resAcc">0.00%</div>
+          <div class="metric-sub" id="resAccSub">Correct / Attempted (A–D)</div>
+        </div>
+      </div>
+
+      <!-- 4 Breakdown Cards -->
+      <div class="breakdown-cards">
+        <div class="b-card correct">
+          <div class="b-card-title">✅ Correct (सही)</div>
+          <div class="b-card-count" id="resCorrectCnt">0</div>
+          <div class="b-card-marks" id="resCorrectMarks">+0.00 marks (+2 each)</div>
+        </div>
+        <div class="b-card wrong">
+          <div class="b-card-title">❌ Wrong / Double (गलत/डबल)</div>
+          <div class="b-card-count" id="resWrongCnt">0</div>
+          <div class="b-card-marks" id="resWrongMarks">-0.00 marks (-2/3 each)</div>
+        </div>
+        <div class="b-card safe-e">
+          <div class="b-card-title">🟡 Option E (सुरक्षित छोड़ना)</div>
+          <div class="b-card-count" id="resECnt">0</div>
+          <div class="b-card-marks">0.00 marks (Safe Skip)</div>
+        </div>
+        <div class="b-card blank">
+          <div class="b-card-title">⬜ Blank (खाली / पेनल्टी)</div>
+          <div class="b-card-count" id="resBlankCnt">0</div>
+          <div class="b-card-marks" id="resBlankMarks">-0.00 marks (-2/3 each)</div>
+        </div>
+      </div>
+
+      <!-- Filterable Question-by-Question Breakdown (On-Screen Only) -->
+      <div class="q-breakdown-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong>📋 Question-by-Question Breakdown (1–120 प्रश्नवार विवरण)</strong>
+        </div>
+        <div class="filter-bar" id="resultFilterBar">
+          <button type="button" class="filter-chip active" data-filter="all">All (120)</button>
+          <button type="button" class="filter-chip" data-filter="correct">✅ Correct</button>
+          <button type="button" class="filter-chip" data-filter="wrong">❌ Wrong / Double</button>
+          <button type="button" class="filter-chip" data-filter="blank">⬜ Blank</button>
+          <button type="button" class="filter-chip" data-filter="e">🟡 Option E</button>
+        </div>
+        <div class="table-scroll">
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th>Q.No.</th>
+                <th>Your OMR / आपका उत्तर</th>
+                <th>Official Key / उत्तर कुंजी</th>
+                <th>Status / स्थिति</th>
+                <th>Marks / अंक</th>
+              </tr>
+            </thead>
+            <tbody id="resultTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Mandatory On-Screen Disclaimer -->
+    <section class="disclaimer-box" aria-label="Disclaimer">
+      <strong>⚠️ अस्वीकरण / Disclaimer:</strong>
+      यह एक स्वतंत्र शैक्षिक स्व-मूल्यांकन (Self-Evaluation) टूल है और इसका <strong>राजस्थान कर्मचारी चयन बोर्ड (RSSB)</strong> या <strong>राजस्थान सरकार</strong> से कोई आधिकारिक संबंध नहीं है। OMR स्कैनिंग, उत्तर कुंजी, अंक गणना या प्रिंटेड PDF में किसी भी संभावित त्रुटि के लिए यह वेबसाइट ज़िम्मेदार नहीं है। कृपया अंतिम पुष्टि केवल RSSB की आधिकारिक वेबसाइट और उत्तर कुंजी से करें।<br>
+      <em>This is an independent educational self-evaluation tool not affiliated with RSSB or the Government of Rajasthan. This website is not responsible for any errors in OMR scanning, answer keys, score calculation, or printed PDF. Always verify with the official RSSB answer key and result.</em>
+    </section>
+  </main>
+
+  <!-- 5. Dedicated Colorful 1-Page Summary-Only Print / Save PDF Layout -->
+  <section id="printScorecard" aria-hidden="true">
+    <div class="ps-banner">
+      <div>
+        <h1>RSSB CET (12th Level) Scorecard</h1>
+        <p>आरएसएसबी सीईटी (12वीं स्तर) ओएमआर स्व-मूल्यांकन स्कोरकार्ड</p>
+      </div>
+      <div class="ps-badge">
+        <div>1-Page Summary Report</div>
+        <div id="psDate">--</div>
+      </div>
+    </div>
+
+    <div class="ps-candidate">
+      <div class="ps-cand-item">
+        <span>Candidate Name / अभ्यर्थी का नाम</span>
+        <strong id="psName">--</strong>
+      </div>
+      <div class="ps-cand-item">
+        <span>Roll Number / रोल नंबर</span>
+        <strong id="psRoll">--</strong>
+      </div>
+      <div class="ps-cand-item">
+        <span>Exam Shift / परीक्षा शिफ्ट</span>
+        <strong id="psShift">--</strong>
+      </div>
+      <div class="ps-cand-item">
+        <span>Paper Code / Set (पेपर सेट)</span>
+        <strong id="psSet">--</strong>
+      </div>
+    </div>
+
+    <div id="psRibbon" class="ps-ribbon qualified">
+      <h2 id="psStatusTitle">🏆 QUALIFIED (उत्तीर्ण — 40%+)</h2>
+      <p id="psStatusDesc"></p>
+    </div>
+
+    <div class="ps-metrics">
+      <div class="ps-metric m-score">
+        <div class="lbl">Total Score / कुल अंक</div>
+        <div class="val" id="psScore">0.00</div>
+        <div class="sub">Out of 240.00 Marks</div>
+      </div>
+      <div class="ps-metric m-pct">
+        <div class="lbl">Percentage / प्रतिशत</div>
+        <div class="val" id="psPct">0.00%</div>
+        <div class="sub">Qualifying Cutoff: 40.00%</div>
+      </div>
+      <div class="ps-metric m-acc">
+        <div class="lbl">Accuracy / सटीकता</div>
+        <div class="val" id="psAcc">0.00%</div>
+        <div class="sub" id="psAccSub">Correct / Attempted (A–D)</div>
+      </div>
+    </div>
+
+    <div class="ps-breakdown">
+      <div class="ps-bcard c-green">
+        <div class="bt">✅ Correct / सही</div>
+        <div class="bc" id="psCorrectCnt">0</div>
+        <div class="bm" id="psCorrectMarks">+0.00 marks</div>
+      </div>
+      <div class="ps-bcard c-red">
+        <div class="bt">❌ Wrong &amp; Double</div>
+        <div class="bc" id="psWrongCnt">0</div>
+        <div class="bm" id="psWrongMarks">-0.00 marks</div>
+      </div>
+      <div class="ps-bcard c-gold">
+        <div class="bt">🟡 Option E Safe</div>
+        <div class="bc" id="psECnt">0</div>
+        <div class="bm">0.00 marks</div>
+      </div>
+      <div class="ps-bcard c-purple">
+        <div class="bt">⬜ Blank Penalty</div>
+        <div class="bc" id="psBlankCnt">0</div>
+        <div class="bm" id="psBlankMarks">-0.00 marks</div>
+      </div>
+    </div>
+
+    <div class="ps-rules">
+      <strong>RSSB CET (12th Level) Marking Rules Applied:</strong>
+      Correct (A–D) = <strong>+2.00</strong> | Wrong or Double Bubble = <strong>-2/3 (-0.67)</strong> | Option E = <strong>0.00 (Safe Skip)</strong> | Blank = <strong>-2/3 (-0.67)</strong> |
+      <strong>10% Blank Rule:</strong> &gt;12 Blank questions = Disqualified (अयोग्य) | <strong>Qualifying Rule:</strong> Blank &le; 12 &amp; Score &ge; 40% = Qualified (उत्तीर्ण).
+    </div>
+
+    <div class="ps-disclaimer">
+      <strong>⚠️ अस्वीकरण / Mandatory Disclaimer:</strong>
+      यह एक स्वतंत्र शैक्षिक स्व-मूल्यांकन टूल है और इसका <strong>RSSB (राजस्थान कर्मचारी चयन बोर्ड)</strong> या <strong>राजस्थान सरकार</strong> से कोई संबंध नहीं है। OMR स्कैनिंग, उत्तर कुंजी, अंक गणना या प्रिंटेड PDF में किसी भी त्रुटि के लिए यह वेबसाइट ज़िम्मेदार नहीं है।<br>
+      <em>This is an independent educational self-evaluation tool not affiliated with RSSB or the Government of Rajasthan, and the website is not responsible for any errors in OMR scanning, answer keys, score calculation, or printed PDF.</em>
+    </div>
+  </section>
+
+  <!-- Quick 1-Click Question Edit Modal -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="editModalTitle">Edit Question #1</div>
+      <div class="modal-body">सही विकल्प चुनें या खाली (Blank) करें • Select option or clear in 1 tap:</div>
+      <div class="edit-bubble-row" id="editModalOptions"></div>
+      <div class="modal-actions">
+        <button type="button" id="closeEditModalBtn" class="btn btn-secondary btn-sm">Close / बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="resetModalTitle">🗑️ Reset All 120 Answers? / रीसेट करें?</div>
+      <div class="modal-body">
+        क्या आप सभी 120 OMR उत्तर खाली (Blank) करना चाहते हैं?<br>
+        Are you sure you want to clear all 120 marked OMR answers?
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="btn btn-secondary btn-sm">Cancel / रद्द करें</button>
+        <button type="button" id="confirmResetBtn" class="btn btn-danger btn-sm">Yes, Reset / हाँ, रीसेट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. INTERNAL READ-ONLY RSSB OMR CATALOG (Master Paper + Set-01 to Set-24)
+       *    Users cannot upload or edit Answer Keys.
+       * ========================================================================= */
+      const DEMO_MASTER_KEY =
+        'ABCDABCDAB' + 'DCBACDABCA' + 'BDACABCDAB' + 'CADBDCABDA' +
+        'ABCDDCBAAB' + 'CDABBDCAAB' + 'DCABCDABDC' + 'ABCDABDCBA' +
+        'BACDABCDAB' + 'CDABDCBACD' + 'ABDCABCDAB' + 'CADBACBDAC'; // 120 chars
+
+      function buildShiftedSetKey(baseKey, setNum) {
+        const letters = ['A', 'B', 'C', 'D'];
+        let out = '';
+        for (let i = 0; i < 120; i++) {
+          const srcIdx = (i + setNum * 5) % 120;
+          const ch = baseKey[srcIdx];
+          const li = letters.indexOf(ch);
+          out += letters[(li + (setNum % 4)) % 4];
+        }
+        return out;
+      }
+
+      function buildShiftSets(isDemo) {
+        const sets = {};
+        sets['Master Paper'] = isDemo ? DEMO_MASTER_KEY : '';
+        for (let s = 1; s <= 24; s++) {
+          const label = 'Set-' + String(s).padStart(2, '0');
+          sets[label] = isDemo ? buildShiftedSetKey(DEMO_MASTER_KEY, s) : '';
+        }
+        return sets;
+      }
+
+      const RSSB_OMR_CATALOG = Object.freeze({
+        'dec1_morning': {
+          label: '1 Dec — Shift 1 (Morning / प्रातःकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'dec1_evening': {
+          label: '1 Dec — Shift 2 (Evening / सायंकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'dec2_morning': {
+          label: '2 Dec — Shift 3 (Morning / प्रातःकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'dec2_evening': {
+          label: '2 Dec — Shift 4 (Evening / सायंकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'dec3_morning': {
+          label: '3 Dec — Shift 5 (Morning / प्रातःकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'dec3_evening': {
+          label: '3 Dec — Shift 6 (Evening / सायंकालीन)',
+          status: 'pending',
+          sets: buildShiftSets(false)
+        },
+        'demo_shift': {
+          label: '🧪 Demo Shift (Testing / डेमो शिफ्ट — Sample Key Ready)',
+          status: 'ready',
+          sets: buildShiftSets(true)
+        }
+      });
+
+      /* =========================================================================
+       * 2. APPLICATION STATE & STORAGE
+       * ========================================================================= */
+      const STORAGE_KEY = 'rssb_cet_12th_omr_checker_v1';
+      const THEME_KEY = 'rssb_cet_12th_theme_v1';
+
+      const state = {
+        candidateName: '',
+        rollNumber: '',
+        examShift: 'demo_shift',
+        paperCode: 'Master Paper',
+        consent: false,
+        mode: 'photo', // 'photo' | 'manual'
+        manualTab: 0,  // 0..3
+        answers: new Array(120).fill(''), // '', 'A', 'B', 'C', 'D', 'E', 'DOUBLE'
+        sensitivity: 48,
+        layoutOverride: 'auto', // 'auto' | '30x4' | '25x5'
+        detectedLayout: '30x4',
+        resultFilter: 'all',
+        lastResult: null,
+        editingQIdx: null
+      };
+
+      // Photo Scan working buffers
+      const scanCtx = {
+        img: null,
+        displayScale: 1,
+        corners: [], // [{x,y} x 4] in image coordinates: TL, TR, BR, BL
+        draggingIdx: -1,
+        warpedCanvasOffscreen: null,
+        warpedW: 1000,
+        warpedH: 1320,
+        bubbleMetrics: null // cached per-question bubble scores for instant slider update
+      };
+
+      /* =========================================================================
+       * 3. DOM ELEMENTS
+       * ========================================================================= */
+      const el = {
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        savedBanner: document.getElementById('savedBanner'),
+        savedBannerMeta: document.getElementById('savedBannerMeta'),
+        directResultBtn: document.getElementById('directResultBtn'),
+
+        candidateName: document.getElementById('candidateName'),
+        rollNumber: document.getElementById('rollNumber'),
+        examShift: document.getElementById('examShift'),
+        paperCode: document.getElementById('paperCode'),
+        keyStatusNotice: document.getElementById('keyStatusNotice'),
+        consentCheck: document.getElementById('consentCheck'),
+        consentBox: document.getElementById('consentBox'),
+
+        modePhotoBtn: document.getElementById('modePhotoBtn'),
+        modeManualBtn: document.getElementById('modeManualBtn'),
+        photoModePanel: document.getElementById('photoModePanel'),
+        manualModePanel: document.getElementById('manualModePanel'),
+        saveOmrBtn: document.getElementById('saveOmrBtn'),
+
+        cntAD: document.getElementById('cntAD'),
+        cntE: document.getElementById('cntE'),
+        cntBlank: document.getElementById('cntBlank'),
+        cntDbl: document.getElementById('cntDbl'),
+
+        omrFileInput: document.getElementById('omrFileInput'),
+        omrCameraInput: document.getElementById('omrCameraInput'),
+        loadSampleOmrBtn: document.getElementById('loadSampleOmrBtn'),
+        alignStage: document.getElementById('alignStage'),
+        alignCanvas: document.getElementById('alignCanvas'),
+        autoCornersBtn: document.getElementById('autoCornersBtn'),
+        resetCornersBtn: document.getElementById('resetCornersBtn'),
+        runScanBtn: document.getElementById('runScanBtn'),
+
+        previewStage: document.getElementById('previewStage'),
+        detectedLayoutBadge: document.getElementById('detectedLayoutBadge'),
+        sensitivitySlider: document.getElementById('sensitivitySlider'),
+        sensitivityVal: document.getElementById('sensitivityVal'),
+        warpedCanvas: document.getElementById('warpedCanvas'),
+        verifyGrid: document.getElementById('verifyGrid'),
+
+        manualGrid: document.getElementById('manualGrid'),
+        resetOmrBtn: document.getElementById('resetOmrBtn'),
+        calculateResultBtn: document.getElementById('calculateResultBtn'),
+
+        resultSection: document.getElementById('resultSection'),
+        resultMetaLine: document.getElementById('resultMetaLine'),
+        printPdfBtn: document.getElementById('printPdfBtn'),
+        statusRibbon: document.getElementById('statusRibbon'),
+        statusTitle: document.getElementById('statusTitle'),
+        statusDesc: document.getElementById('statusDesc'),
+        resScore: document.getElementById('resScore'),
+        resPct: document.getElementById('resPct'),
+        resAcc: document.getElementById('resAcc'),
+        resAccSub: document.getElementById('resAccSub'),
+        resCorrectCnt: document.getElementById('resCorrectCnt'),
+        resCorrectMarks: document.getElementById('resCorrectMarks'),
+        resWrongCnt: document.getElementById('resWrongCnt'),
+        resWrongMarks: document.getElementById('resWrongMarks'),
+        resECnt: document.getElementById('resECnt'),
+        resBlankCnt: document.getElementById('resBlankCnt'),
+        resBlankMarks: document.getElementById('resBlankMarks'),
+        resultFilterBar: document.getElementById('resultFilterBar'),
+        resultTableBody: document.getElementById('resultTableBody'),
+
+        // Print scorecard elements
+        psDate: document.getElementById('psDate'),
+        psName: document.getElementById('psName'),
+        psRoll: document.getElementById('psRoll'),
+        psShift: document.getElementById('psShift'),
+        psSet: document.getElementById('psSet'),
+        psRibbon: document.getElementById('psRibbon'),
+        psStatusTitle: document.getElementById('psStatusTitle'),
+        psStatusDesc: document.getElementById('psStatusDesc'),
+        psScore: document.getElementById('psScore'),
+        psPct: document.getElementById('psPct'),
+        psAcc: document.getElementById('psAcc'),
+        psAccSub: document.getElementById('psAccSub'),
+        psCorrectCnt: document.getElementById('psCorrectCnt'),
+        psCorrectMarks: document.getElementById('psCorrectMarks'),
+        psWrongCnt: document.getElementById('psWrongCnt'),
+        psWrongMarks: document.getElementById('psWrongMarks'),
+        psECnt: document.getElementById('psECnt'),
+        psBlankCnt: document.getElementById('psBlankCnt'),
+        psBlankMarks: document.getElementById('psBlankMarks'),
+
+        editModal: document.getElementById('editModal'),
+        editModalTitle: document.getElementById('editModalTitle'),
+        editModalOptions: document.getElementById('editModalOptions'),
+        closeEditModalBtn: document.getElementById('closeEditModalBtn'),
+
+        resetModal: document.getElementById('resetModal'),
+        cancelResetBtn: document.getElementById('cancelResetBtn'),
+        confirmResetBtn: document.getElementById('confirmResetBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      /* =========================================================================
+       * 4. UTILITIES (Toast, Theme, Storage)
+       * ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg, type) {
+        el.toast.textContent = msg;
+        el.toast.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 3200);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        el.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        el.themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+
+      function loadTheme() {
+        let saved = 'light';
+        try {
+          const t = localStorage.getItem(THEME_KEY);
+          if (t === 'dark' || t === 'light') saved = t;
+        } catch (_) {}
+        applyTheme(saved);
+      }
+
+      function saveToStorage(silent) {
+        const payload = {
+          candidateName: state.candidateName,
+          rollNumber: state.rollNumber,
+          examShift: state.examShift,
+          paperCode: state.paperCode,
+          consent: state.consent,
+          answers: state.answers,
+          savedAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          if (!silent) {
+            showToast('💾 OMR और विवरण सुरक्षित सेव हो गए! / Saved to browser.', 'success');
+          }
+        } catch (_) {
+          if (!silent) {
+            showToast('⚠️ Browser storage unavailable.', 'error');
+          }
+        }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.answers) || data.answers.length !== 120) return false;
+          state.candidateName = typeof data.candidateName === 'string' ? data.candidateName : '';
+          state.rollNumber = typeof data.rollNumber === 'string' ? data.rollNumber : '';
+          if (data.examShift && RSSB_OMR_CATALOG[data.examShift]) {
+            state.examShift = data.examShift;
+          }
+          if (data.paperCode && RSSB_OMR_CATALOG[state.examShift].sets[data.paperCode] !== undefined) {
+            state.paperCode = data.paperCode;
+          }
+          state.consent = Boolean(data.consent);
+          state.answers = data.answers.map(v =>
+            (['', 'A', 'B', 'C', 'D', 'E', 'DOUBLE'].includes(v) ? v : '')
+          );
+
+          const markedCount = state.answers.filter(a => a !== '').length;
+          if (markedCount > 0 || state.candidateName || state.rollNumber) {
+            el.savedBanner.classList.add('show');
+            const shiftLabel = RSSB_OMR_CATALOG[state.examShift].label;
+            el.savedBannerMeta.textContent =
+              `${state.candidateName || 'Candidate'} • Marked: ${markedCount}/120 • ${shiftLabel} (${state.paperCode})`;
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /* =========================================================================
+       * 5. CATALOG DROPDOWNS & VALIDATION
+       * ========================================================================= */
+      function populateShifts() {
+        el.examShift.innerHTML = '';
+        Object.keys(RSSB_OMR_CATALOG).forEach(key => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = RSSB_OMR_CATALOG[key].label;
+          el.examShift.appendChild(opt);
+        });
+        el.examShift.value = state.examShift;
+      }
+
+      function populatePaperCodes() {
+        const shiftObj = RSSB_OMR_CATALOG[state.examShift];
+        el.paperCode.innerHTML = '';
+        Object.keys(shiftObj.sets).forEach(setCode => {
+          const opt = document.createElement('option');
+          opt.value = setCode;
+          opt.textContent = setCode;
+          el.paperCode.appendChild(opt);
+        });
+        if (shiftObj.sets[state.paperCode] === undefined) {
+          state.paperCode = 'Master Paper';
+        }
+        el.paperCode.value = state.paperCode;
+        updateKeyStatusNotice();
+      }
+
+      function getActiveAnswerKey() {
+        const shiftObj = RSSB_OMR_CATALOG[state.examShift];
+        if (!shiftObj) return '';
+        return shiftObj.sets[state.paperCode] || '';
+      }
+
+      function updateKeyStatusNotice() {
+        const keyStr = getActiveAnswerKey();
+        if (keyStr && keyStr.length === 120) {
+          el.keyStatusNotice.className = 'key-status-notice ready';
+          el.keyStatusNotice.innerHTML =
+            `<span>✅</span><div><strong>Answer Key Ready (${state.paperCode}):</strong> इस शिफ्ट के लिए आधिकारिक/डेमो 120-प्रश्नों की उत्तर कुंजी लोड है। आप तुरंत रिज़ल्ट निकाल सकते हैं।<br><em>120-question Answer Key is active for ${state.paperCode}. Keys are read-only from the internal catalog.</em></div>`;
+        } else {
+          el.keyStatusNotice.className = 'key-status-notice pending';
+          el.keyStatusNotice.innerHTML =
+            `<span>⏳</span><div><strong>Answer Key Pending (उत्तर कुंजी प्रतीक्षित):</strong> इस शिफ्ट की आधिकारिक उत्तर कुंजी जारी होते ही अपडेट कर दी जाएगी। आप अभी अपनी OMR स्कैन/भरकर सेव कर लें — बाद में सीधे रिज़ल्ट देख पाएंगे।<br><em>Official Answer Key will be updated once released by RSSB. You can scan &amp; save your OMR now, and check Direct Result later (Demo Shift is available for instant testing).</em></div>`;
+        }
+      }
+
+      function validateCandidateForm() {
+        el.candidateName.classList.remove('invalid');
+        el.rollNumber.classList.remove('invalid');
+        el.consentBox.classList.remove('invalid');
+
+        const nameOk = state.candidateName.trim().length >= 2;
+        const rollOk = /^[0-9]{4,15}$/.test(state.rollNumber.trim());
+        const consentOk = state.consent === true;
+
+        if (!nameOk) {
+          el.candidateName.classList.add('invalid');
+          el.candidateName.focus();
+          showToast('⚠️ कृपया अपना पूरा नाम दर्ज करें / Please enter your Candidate Name.', 'error');
+          return false;
+        }
+        if (!rollOk) {
+          el.rollNumber.classList.add('invalid');
+          el.rollNumber.focus();
+          showToast('⚠️ कृपया सही अंकों वाला रोल नंबर दर्ज करें (4–15 अंक) / Enter a valid numeric Roll Number.', 'error');
+          return false;
+        }
+        if (!consentOk) {
+          el.consentBox.classList.add('invalid');
+          el.consentCheck.focus();
+          showToast('⚠️ कृपया स्वैच्छिक सहमति (Consent Checkbox) टिक करें / Please tick Mandatory Consent.', 'error');
+          return false;
+        }
+        return true;
+      }
+
+      /* =========================================================================
+       * 6. LIVE COUNTS, MANUAL OMR, & VERIFICATION GRID
+       * ========================================================================= */
+      function updateLiveCounts() {
+        let ad = 0, e = 0, blank = 0, dbl = 0;
+        for (let i = 0; i < 120; i++) {
+          const v = state.answers[i];
+          if (v === 'A' || v === 'B' || v === 'C' || v === 'D') ad++;
+          else if (v === 'E') e++;
+          else if (v === 'DOUBLE') dbl++;
+          else blank++;
+        }
+        el.cntAD.textContent = ad;
+        el.cntE.textContent = e;
+        el.cntBlank.textContent = blank;
+        el.cntDbl.textContent = dbl;
+      }
+
+      function renderManualGrid() {
+        const start = state.manualTab * 30;
+        const end = start + 30;
+        const frag = document.createDocumentFragment();
+        const opts = ['A', 'B', 'C', 'D', 'E'];
+
+        for (let i = start; i < end; i++) {
+          const row = document.createElement('div');
+          row.className = 'omr-row';
+
+          const qno = document.createElement('div');
+          qno.className = 'omr-qno';
+          qno.textContent = (i + 1) + '.';
+          row.appendChild(qno);
+
+          const bubbles = document.createElement('div');
+          bubbles.className = 'omr-bubbles';
+
+          const cur = state.answers[i];
+          opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bubble-btn';
+            if (cur === opt) {
+              btn.classList.add(opt === 'E' ? 'sel-e' : 'sel-ad');
+            }
+            btn.textContent = opt;
+            btn.dataset.q = i;
+            btn.dataset.opt = opt;
+            bubbles.appendChild(btn);
+          });
+
+          const dblBtn = document.createElement('button');
+          dblBtn.type = 'button';
+          dblBtn.className = 'bubble-btn dbl-pill' + (cur === 'DOUBLE' ? ' sel-dbl' : '');
+          dblBtn.textContent = '2×';
+          dblBtn.title = 'Double Bubble / डबल बबल';
+          dblBtn.dataset.q = i;
+          dblBtn.dataset.opt = 'DOUBLE';
+          bubbles.appendChild(dblBtn);
+
+          row.appendChild(bubbles);
+          frag.appendChild(row);
+        }
+
+        el.manualGrid.innerHTML = '';
+        el.manualGrid.appendChild(frag);
+      }
+
+      function renderVerifyGrid() {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 120; i++) {
+          const v = state.answers[i];
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'verify-cell ' + (
+            v === 'E' ? 'st-e' :
+            v === 'DOUBLE' ? 'st-dbl' :
+            v ? 'st-ad' : 'st-blank'
+          );
+          cell.dataset.q = i;
+          cell.innerHTML = `<span class="qnum">Q${i + 1}</span><span class="qval">${v === 'DOUBLE' ? 'DBL' : (v || '—')}</span>`;
+          frag.appendChild(cell);
+        }
+        el.verifyGrid.innerHTML = '';
+        el.verifyGrid.appendChild(frag);
+      }
+
+      function setAnswer(qIdx, val) {
+        state.answers[qIdx] = val;
+        updateLiveCounts();
+        renderManualGrid();
+        renderVerifyGrid();
+        if (scanCtx.warpedCanvasOffscreen && scanCtx.bubbleMetrics) {
+          drawWarpedOverlay();
+        }
+        saveToStorage(true);
+      }
+
+      function openEditModal(qIdx) {
+        state.editingQIdx = qIdx;
+        el.editModalTitle.textContent = `Edit Question #${qIdx + 1} / प्रश्न ${qIdx + 1} बदलें`;
+        const cur = state.answers[qIdx];
+        const choices = [
+          { val: 'A', label: 'A', cls: cur === 'A' ? 'sel-ad' : '' },
+          { val: 'B', label: 'B', cls: cur === 'B' ? 'sel-ad' : '' },
+          { val: 'C', label: 'C', cls: cur === 'C' ? 'sel-ad' : '' },
+          { val: 'D', label: 'D', cls: cur === 'D' ? 'sel-ad' : '' },
+          { val: 'E', label: 'E', cls: cur === 'E' ? 'sel-e' : '' },
+          { val: 'DOUBLE', label: '2× DBL', cls: 'dbl-pill' + (cur === 'DOUBLE' ? ' sel-dbl' : '') },
+          { val: '', label: 'Blank', cls: 'dbl-pill' }
+        ];
+        el.editModalOptions.innerHTML = '';
+        choices.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bubble-btn ' + c.cls;
+          b.textContent = c.label;
+          b.addEventListener('click', () => {
+            setAnswer(qIdx, c.val);
+            el.editModal.classList.remove('show');
+          });
+          el.editModalOptions.appendChild(b);
+        });
+        el.editModal.classList.add('show');
+      }
+
+      /* =========================================================================
+       * 7. PHOTO SCANNER ENGINE (Pure JS Homography + Auto Layout + Blue Ink)
+       * ========================================================================= */
+
+      // 8-parameter Homography solver: maps dst (x,y) -> src (u,v)
+      function solveHomography(dstPts, srcPts) {
+        const A = [];
+        const b = [];
+        for (let i = 0; i < 4; i++) {
+          const x = dstPts[i].x, y = dstPts[i].y;
+          const u = srcPts[i].x, v = srcPts[i].y;
+          A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
+          b.push(u);
+          A.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
+          b.push(v);
+        }
+        // Gaussian elimination with partial pivoting (8x8)
+        const n = 8;
+        for (let col = 0; col < n; col++) {
+          let maxRow = col;
+          for (let r = col + 1; r < n; r++) {
+            if (Math.abs(A[r][col]) > Math.abs(A[maxRow][col])) maxRow = r;
+          }
+          const tmpA = A[col]; A[col] = A[maxRow]; A[maxRow] = tmpA;
+          const tmpB = b[col]; b[col] = b[maxRow]; b[maxRow] = tmpB;
+
+          const pivot = A[col][col];
+          if (Math.abs(pivot) < 1e-10) continue;
+          for (let r = col + 1; r < n; r++) {
+            const f = A[r][col] / pivot;
+            for (let c = col; c < n; c++) A[r][c] -= f * A[col][c];
+            b[r] -= f * b[col];
+          }
+        }
+        const h = new Array(8).fill(0);
+        for (let r = n - 1; r >= 0; r--) {
+          let sum = b[r];
+          for (let c = r + 1; c < n; c++) sum -= A[r][c] * h[c];
+          h[r] = Math.abs(A[r][r]) > 1e-10 ? sum / A[r][r] : 0;
+        }
+        return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+      }
+
+      function warpPerspective(srcImg, corners, outW, outH) {
+        // Draw source image onto offscreen canvas to read pixels
+        const srcC = document.createElement('canvas');
+        srcC.width = srcImg.naturalWidth || srcImg.width;
+        srcC.height = srcImg.naturalHeight || srcImg.height;
+        const sCtx = srcC.getContext('2d', { willReadFrequently: true });
+        sCtx.drawImage(srcImg, 0, 0);
+        const sData = sCtx.getImageData(0, 0, srcC.width, srcC.height);
+        const sp = sData.data;
+        const sw = srcC.width, sh = srcC.height;
+
+        const dstPts = [
+          { x: 0, y: 0 },
+          { x: outW - 1, y: 0 },
+          { x: outW - 1, y: outH - 1 },
+          { x: 0, y: outH - 1 }
+        ];
+        const H = solveHomography(dstPts, corners);
+
+        const outC = document.createElement('canvas');
+        outC.width = outW;
+        outC.height = outH;
+        const oCtx = outC.getContext('2d', { willReadFrequently: true });
+        const oData = oCtx.createImageData(outW, outH);
+        const op = oData.data;
+
+        for (let y = 0; y < outH; y++) {
+          for (let x = 0; x < outW; x++) {
+            const denom = H[6] * x + H[7] * y + H[8];
+            const u = (H[0] * x + H[1] * y + H[2]) / denom;
+            const v = (H[3] * x + H[4] * y + H[5]) / denom;
+            const di = (y * outW + x) * 4;
+
+            const x0 = Math.floor(u), y0 = Math.floor(v);
+            if (x0 >= 0 && x0 < sw - 1 && y0 >= 0 && y0 < sh - 1) {
+              const dx = u - x0, dy = v - y0;
+              const i00 = (y0 * sw + x0) * 4;
+              const i10 = i00 + 4;
+              const i01 = i00 + sw * 4;
+              const i11 = i01 + 4;
+              const w00 = (1 - dx) * (1 - dy);
+              const w10 = dx * (1 - dy);
+              const w01 = (1 - dx) * dy;
+              const w11 = dx * dy;
+              op[di]     = sp[i00] * w00 + sp[i10] * w10 + sp[i01] * w01 + sp[i11] * w11;
+              op[di + 1] = sp[i00 + 1] * w00 + sp[i10 + 1] * w10 + sp[i01 + 1] * w01 + sp[i11 + 1] * w11;
+              op[di + 2] = sp[i00 + 2] * w00 + sp[i10 + 2] * w10 + sp[i01 + 2] * w01 + sp[i11 + 2] * w11;
+              op[di + 3] = 255;
+            } else {
+              op[di] = op[di + 1] = op[di + 2] = 255;
+              op[di + 3] = 255;
+            }
+          }
+        }
+        oCtx.putImageData(oData, 0, 0);
+        return outC;
+      }
+
+      // Blue Carbon-Copy Ink Weighted Intensity: 0.65*R + 0.35*G
+      function blueInkVal(r, g) {
+        return 0.65 * r + 0.35 * g;
+      }
+
+      function isBlueInkPixel(r, g, b) {
+        const rg = 0.65 * r + 0.35 * g;
+        return b > 70 && (b - rg) > 13 && rg < 205;
+      }
+
+      // Auto-detect the 4 corners (TL, TR, BR, BL) of the 1-120 blue answer grid on full or cropped OMR photos
+      function autoDetectGridCorners(img) {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const fallback = [
+          { x: iw * 0.05, y: ih * 0.05 },
+          { x: iw * 0.95, y: ih * 0.05 },
+          { x: iw * 0.95, y: ih * 0.95 },
+          { x: iw * 0.05, y: ih * 0.95 }
+        ];
+
+        const maxDim = 560;
+        const scale = Math.min(1, maxDim / Math.max(iw, ih));
+        const sw = Math.max(80, Math.round(iw * scale));
+        const sh = Math.max(80, Math.round(ih * scale));
+
+        const c = document.createElement('canvas');
+        c.width = sw; c.height = sh;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, sw, sh);
+        const data = ctx.getImageData(0, 0, sw, sh).data;
+
+        // 1. Estimate paper horizontal span (px0..px1)
+        const colPaper = new Float32Array(sw);
+        const yP0 = Math.floor(sh * 0.25), yP1 = Math.floor(sh * 0.85);
+        for (let x = 0; x < sw; x++) {
+          let cnt = 0;
+          for (let y = yP0; y < yP1; y++) {
+            const idx = (y * sw + x) * 4;
+            if (data[idx + 2] > 115) cnt++;
+          }
+          colPaper[x] = cnt / Math.max(1, yP1 - yP0);
+        }
+        let px0 = 0, px1 = sw - 1;
+        for (let x = 0; x < sw; x++) { if (colPaper[x] > 0.5) { px0 = x; break; } }
+        for (let x = sw - 1; x >= 0; x--) { if (colPaper[x] > 0.5) { px1 = x; break; } }
+        if (px1 - px0 < sw * 0.35) { px0 = 0; px1 = sw - 1; }
+
+        // 2. Find contiguous vertical band where BOTH left & right halves of the paper have dense blue grid ink
+        const midX = Math.floor((px0 + px1) / 2);
+        const inset = Math.floor((px1 - px0) * 0.07);
+        const rowBoth = new Float32Array(sh);
+        for (let y = 0; y < sh; y++) {
+          let lCnt = 0, lTot = 0, rCnt = 0, rTot = 0;
+          for (let x = px0 + inset; x < midX; x++) {
+            const idx = (y * sw + x) * 4;
+            if (isBlueInkPixel(data[idx], data[idx + 1], data[idx + 2])) lCnt++;
+            lTot++;
+          }
+          for (let x = midX; x < px1 - inset; x++) {
+            const idx = (y * sw + x) * 4;
+            if (isBlueInkPixel(data[idx], data[idx + 1], data[idx + 2])) rCnt++;
+            rTot++;
+          }
+          rowBoth[y] = Math.min(lCnt / Math.max(1, lTot), rCnt / Math.max(1, rTot));
+        }
+
+        // Smooth vertical profile & pick longest contiguous band > 0.16
+        let bestLen = 0, gy0 = 0, gy1 = sh - 1, curStart = -1;
+        for (let y = 0; y < sh; y++) {
+          let sSum = 0, sCnt = 0;
+          for (let dy = -3; dy <= 3; dy++) {
+            const yy = y + dy;
+            if (yy >= 0 && yy < sh) { sSum += rowBoth[yy]; sCnt++; }
+          }
+          const val = sSum / sCnt;
+          if (val > 0.16 && curStart < 0) curStart = y;
+          else if (val <= 0.16 && curStart >= 0) {
+            if (y - curStart > bestLen) { bestLen = y - curStart; gy0 = curStart; gy1 = y - 1; }
+            curStart = -1;
+          }
+        }
+        if (curStart >= 0 && sh - curStart > bestLen) {
+          bestLen = sh - curStart; gy0 = curStart; gy1 = sh - 1;
+        }
+        if (bestLen < sh * 0.25) return fallback;
+
+        // 3. Find skewed left & right blue-column edges in top 25% vs bottom 25% of detected grid
+        function findLR(yA, yB) {
+          const cp = new Float32Array(sw);
+          for (let x = 0; x < sw; x++) {
+            let cnt = 0;
+            for (let y = yA; y < yB; y++) {
+              const idx = (y * sw + x) * 4;
+              if (isBlueInkPixel(data[idx], data[idx + 1], data[idx + 2])) cnt++;
+            }
+            cp[x] = cnt / Math.max(1, yB - yA);
+          }
+          const segs = [];
+          let st = -1;
+          for (let x = 0; x < sw; x++) {
+            if (cp[x] > 0.11 && st < 0) st = x;
+            else if (cp[x] <= 0.11 && st >= 0) {
+              if (x - st > sw * 0.08) segs.push([st, x - 1]);
+              st = -1;
+            }
+          }
+          if (st >= 0 && sw - st > sw * 0.08) segs.push([st, sw - 1]);
+          if (!segs.length) return [px0, px1];
+          return [segs[0][0], segs[segs.length - 1][1]];
+        }
+
+        const bandH = Math.max(12, Math.floor(bestLen * 0.25));
+        const [tlX, trX] = findLR(gy0 + 4, Math.min(gy1, gy0 + bandH));
+        const [blX, brX] = findLR(Math.max(gy0, gy1 - bandH), gy1 - 4);
+        if ((trX - tlX) < sw * 0.30 || (brX - blX) < sw * 0.30) return fallback;
+
+        const inv = 1 / scale;
+        return [
+          { x: Math.max(0, tlX * inv), y: Math.max(0, gy0 * inv) },
+          { x: Math.min(iw, trX * inv), y: Math.max(0, gy0 * inv) },
+          { x: Math.min(iw, brX * inv), y: Math.min(ih, gy1 * inv) },
+          { x: Math.max(0, blX * inv), y: Math.min(ih, gy1 * inv) }
+        ];
+      }
+
+      // Snap real blue-ink columns inside the warped image
+      function detectSnappedColumns(data, w, h, yTop, yBot) {
+        const cProf = new Float32Array(w);
+        const y0 = Math.max(0, Math.floor(yTop + 8));
+        const y1 = Math.min(h - 1, Math.floor(yBot - 8));
+        const rows = Math.max(1, Math.ceil((y1 - y0) / 2));
+
+        for (let x = 0; x < w; x++) {
+          let cnt = 0;
+          for (let y = y0; y < y1; y += 2) {
+            const idx = (y * w + x) * 4;
+            if (isBlueInkPixel(data[idx], data[idx + 1], data[idx + 2])) cnt++;
+          }
+          cProf[x] = cnt / rows;
+        }
+
+        const segs = [];
+        let st = -1;
+        for (let x = 0; x < w; x++) {
+          if (cProf[x] > 0.12 && st < 0) st = x;
+          else if (cProf[x] <= 0.12 && st >= 0) {
+            if (x - st > w * 0.12) segs.push({ left: st, right: x - 1 });
+            st = -1;
+          }
+        }
+        if (st >= 0 && w - st > w * 0.12) segs.push({ left: st, right: w - 1 });
+        return segs;
+      }
+
+      // Automatic Layout Detection: 30x4 vs 25x5 using snapped columns + vertical white-gutter brightness analysis
+      function autoDetectLayout(data, w, h, snappedCols) {
+        if (snappedCols.length === 5) return '25x5';
+        if (snappedCols.length === 4) return '30x4';
+
+        const yStart = Math.floor(h * 0.10);
+        const yEnd = Math.floor(h * 0.90);
+        const profile = new Float32Array(w);
+        for (let x = 0; x < w; x++) {
+          let sum = 0, cnt = 0;
+          for (let y = yStart; y < yEnd; y += 2) {
+            const idx = (y * w + x) * 4;
+            sum += blueInkVal(data[idx], data[idx + 1]);
+            cnt++;
+          }
+          profile[x] = cnt ? sum / cnt : 255;
+        }
+
+        function scoreSplit(numCols) {
+          let gutterScore = 0;
+          const win = Math.max(4, Math.floor(w * 0.018));
+          for (let c = 1; c < numCols; c++) {
+            const cx = Math.floor((c / numCols) * w);
+            let maxGutter = 0;
+            for (let dx = -win; dx <= win; dx++) {
+              const px = Math.min(w - 1, Math.max(0, cx + dx));
+              if (profile[px] > maxGutter) maxGutter = profile[px];
+            }
+            const leftInt = profile[Math.floor(((c - 0.5) / numCols) * w)] || 200;
+            const rightInt = profile[Math.floor(((c + 0.5) / numCols) * w)] || 200;
+            gutterScore += (maxGutter - (leftInt + rightInt) * 0.5);
+          }
+          return gutterScore / (numCols - 1);
+        }
+
+        return scoreSplit(5) > scoreSplit(4) + 2.5 ? '25x5' : '30x4';
+      }
+
+      function percentile(arr, p) {
+        if (!arr.length) return 0;
+        const s = arr.slice().sort((a, b) => a - b);
+        const idx = Math.min(s.length - 1, Math.max(0, Math.floor((s.length - 1) * p)));
+        return s[idx];
+      }
+
+      // Detect top header line ("Q.No. | ANSWER"), snap column & Q.No. dividers, and normalize bubble scores
+      function analyzeWarpedOMR() {
+        const offC = scanCtx.warpedCanvasOffscreen;
+        if (!offC) return;
+        const w = offC.width, h = offC.height;
+        const ctx = offC.getContext('2d', { willReadFrequently: true });
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        // 1. Snap top header line (darkest horizontal blue line in 2.2%..9.5% of height)
+        let headerY = Math.floor(h * 0.045);
+        let minRowBright = 999;
+        for (let y = Math.floor(h * 0.022); y <= Math.floor(h * 0.095); y++) {
+          let sum = 0, cnt = 0;
+          for (let x = 12; x < w - 12; x += 3) {
+            const idx = (y * w + x) * 4;
+            sum += blueInkVal(data[idx], data[idx + 1]);
+            cnt++;
+          }
+          const avg = sum / Math.max(cnt, 1);
+          if (avg < minRowBright) {
+            minRowBright = avg;
+            headerY = y;
+          }
+        }
+
+        const gridTop = headerY + 4;
+        const gridBottom = h - 6;
+
+        // 2. Snap actual blue columns & auto-detect 30x4 vs 25x5
+        const snappedCols = detectSnappedColumns(data, w, h, gridTop, gridBottom);
+        const autoLayout = autoDetectLayout(data, w, h, snappedCols);
+        state.detectedLayout = state.layoutOverride === 'auto' ? autoLayout : state.layoutOverride;
+
+        const is25x5 = state.detectedLayout === '25x5';
+        const numCols = is25x5 ? 5 : 4;
+        const numRows = is25x5 ? 25 : 30;
+
+        el.detectedLayoutBadge.textContent =
+          (state.layoutOverride === 'auto' ? 'Auto-Detected: ' : 'Manual Override: ') +
+          (is25x5 ? '25×5 (5 Cols × 25 Rows)' : '30×4 (4 Cols × 30 Rows)');
+
+        // Use snapped column boundaries when count matches, else uniform fallback
+        let colBounds;
+        if (snappedCols.length === numCols) {
+          colBounds = snappedCols;
+        } else {
+          const leftEdge = snappedCols.length ? snappedCols[0].left : 4;
+          const rightEdge = snappedCols.length ? snappedCols[snappedCols.length - 1].right : w - 4;
+          const span = rightEdge - leftEdge;
+          const baseW = span / numCols;
+          colBounds = [];
+          for (let c = 0; c < numCols; c++) {
+            colBounds.push({
+              left: leftEdge + c * baseW + (c === 0 ? 0 : baseW * 0.025),
+              right: leftEdge + (c + 1) * baseW - (c === numCols - 1 ? 0 : baseW * 0.025)
+            });
+          }
+        }
+
+        const rowH = (gridBottom - gridTop) / numRows;
+
+        // 3. Snap vertical Q.No. | ANSWER divider inside each column & extract darkest-40% blue-ink coreAvg
+        const rawAvgs = new Array(120);
+        const centersAll = new Array(120);
+
+        for (let c = 0; c < numCols; c++) {
+          const cb = colBounds[c];
+          const cw = cb.right - cb.left;
+
+          // Find darkest vertical line in 18%..33% of column width (divider between Q.No. and ANSWER)
+          const xA = Math.floor(cb.left + cw * 0.18);
+          const xB = Math.floor(cb.left + cw * 0.33);
+          let divX = Math.floor(cb.left + cw * 0.25);
+          let minColVal = 999;
+          for (let x = xA; x <= xB; x++) {
+            let sum = 0, cnt = 0;
+            for (let y = Math.floor(gridTop + 10); y < Math.floor(gridBottom - 10); y += 3) {
+              const idx = (y * w + x) * 4;
+              sum += blueInkVal(data[idx], data[idx + 1]);
+              cnt++;
+            }
+            const avg = sum / Math.max(cnt, 1);
+            if (avg < minColVal) { minColVal = avg; divX = x; }
+          }
+
+          const ansL = divX + Math.max(4, cw * 0.02);
+          const ansR = cb.right - Math.max(4, cw * 0.02);
+          const ansW = Math.max(20, ansR - ansL);
+          const bubbleR = Math.max(5, Math.min(rowH * 0.30, (ansW / 5) * 0.35));
+
+          for (let rIdx = 0; rIdx < numRows; rIdx++) {
+            const q = c * numRows + rIdx;
+            if (q >= 120) break;
+            const cy = gridTop + (rIdx + 0.5) * rowH;
+            const centers = [];
+            const coreAvgs = [];
+
+            for (let b = 0; b < 5; b++) {
+              const cx = ansL + ((b + 0.5) / 5) * ansW;
+              centers.push({ x: cx, y: cy, r: bubbleR });
+
+              const vals = [];
+              const rInt = Math.max(3, Math.floor(bubbleR * 0.80));
+              const r2 = rInt * rInt;
+              const xMin = Math.max(0, Math.floor(cx - rInt));
+              const xMax = Math.min(w - 1, Math.ceil(cx + rInt));
+              const yMin = Math.max(0, Math.floor(cy - rInt));
+              const yMax = Math.min(h - 1, Math.ceil(cy + rInt));
+
+              for (let py = yMin; py <= yMax; py++) {
+                const dy = py - cy;
+                for (let px = xMin; px <= xMax; px++) {
+                  const dx = px - cx;
+                  if (dx * dx + dy * dy <= r2) {
+                    const idx = (py * w + px) * 4;
+                    vals.push(blueInkVal(data[idx], data[idx + 1]));
+                  }
+                }
+              }
+              vals.sort((a, bVal) => a - bVal);
+              const take = Math.max(1, Math.floor(vals.length * 0.40));
+              let sum = 0;
+              for (let k = 0; k < take; k++) sum += vals[k];
+              coreAvgs.push(sum / take);
+            }
+
+            rawAvgs[q] = coreAvgs;
+            centersAll[q] = centers;
+          }
+        }
+
+        // 4. Normalize per (column, bubble-slot) 75th percentile + row's 3 brightest bubbles
+        //    Cancels both left-right lighting/shadow gradients AND alternating row stripes!
+        const metrics = new Array(120);
+        for (let c = 0; c < numCols; c++) {
+          const q0 = c * numRows;
+          const q1 = Math.min(120, (c + 1) * numRows);
+          const colBase = [0, 0, 0, 0, 0];
+          for (let b = 0; b < 5; b++) {
+            const slotVals = [];
+            for (let q = q0; q < q1; q++) slotVals.push(rawAvgs[q][b]);
+            colBase[b] = percentile(slotVals, 0.75);
+          }
+
+          for (let q = q0; q < q1; q++) {
+            const adj = rawAvgs[q].map((v, b) => colBase[b] - v);
+            const sortedAsc = adj.slice().sort((a, bVal) => a - bVal);
+            const rowRef = (sortedAsc[0] + sortedAsc[1] + sortedAsc[2]) / 3;
+            const drops = adj.map(v => Math.max(0, v - rowRef));
+            metrics[q] = { centers: centersAll[q], coreAvgs: rawAvgs[q], drops };
+          }
+        }
+
+        scanCtx.bubbleMetrics = metrics;
+        classifyBubblesFromMetrics();
+      }
+
+      function classifyBubblesFromMetrics() {
+        if (!scanCtx.bubbleMetrics) return;
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        // Slider 10..90: at default 48% => threshold ~ 20.8 intensity units
+        const dropThreshold = 40 - (state.sensitivity * 0.40);
+
+        for (let q = 0; q < 120; q++) {
+          const m = scanCtx.bubbleMetrics[q];
+          const ranked = m.drops
+            .map((d, idx) => ({ d, idx }))
+            .sort((a, b) => b.d - a.d);
+
+          const top1 = ranked[0];
+          const top2 = ranked[1];
+
+          if (top1.d < dropThreshold) {
+            state.answers[q] = '';
+          } else if (top2.d >= dropThreshold && top2.d >= top1.d * 0.65) {
+            state.answers[q] = 'DOUBLE';
+          } else {
+            state.answers[q] = letters[top1.idx];
+          }
+        }
+
+        updateLiveCounts();
+        renderManualGrid();
+        renderVerifyGrid();
+        drawWarpedOverlay();
+        saveToStorage(true);
+      }
+
+      function drawWarpedOverlay() {
+        const offC = scanCtx.warpedCanvasOffscreen;
+        if (!offC || !scanCtx.bubbleMetrics) return;
+        const canvas = el.warpedCanvas;
+        canvas.width = offC.width;
+        canvas.height = offC.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(offC, 0, 0);
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        for (let q = 0; q < 120; q++) {
+          const ans = state.answers[q];
+          const m = scanCtx.bubbleMetrics[q];
+          if (!m) continue;
+
+          if (ans === 'DOUBLE') {
+            // Highlight top 2 darkest bubbles in red
+            const ranked = m.drops.map((d, i) => ({ d, i })).sort((a, b) => b.d - a.d).slice(0, 2);
+            ranked.forEach(item => {
+              const c = m.centers[item.i];
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, c.r + 3, 0, Math.PI * 2);
+              ctx.strokeStyle = '#dc2626';
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            });
+            const c0 = m.centers[0];
+            ctx.fillStyle = '#dc2626';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('DBL', c0.x - 36, c0.y + 4);
+          } else if (ans) {
+            const idx = letters.indexOf(ans);
+            if (idx >= 0) {
+              const c = m.centers[idx];
+              const color = ans === 'E' ? '#d97706' : '#16a34a';
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, c.r + 3, 0, Math.PI * 2);
+              ctx.strokeStyle = color;
+              ctx.lineWidth = 3;
+              ctx.stroke();
+              ctx.fillStyle = color;
+              ctx.font = 'bold 12px sans-serif';
+              ctx.fillText(ans, c.x - 4, c.y - c.r - 4);
+            }
+          }
+        }
+      }
+
+      // Alignment Canvas Drawing & Touch/Pointer Dragging
+      function initAlignmentImage(img, forceDefault) {
+        scanCtx.img = img;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        scanCtx.corners = forceDefault
+          ? [
+              { x: iw * 0.05, y: ih * 0.05 },
+              { x: iw * 0.95, y: ih * 0.05 },
+              { x: iw * 0.95, y: ih * 0.95 },
+              { x: iw * 0.05, y: ih * 0.95 }
+            ]
+          : autoDetectGridCorners(img);
+        el.alignStage.classList.add('show');
+        el.previewStage.classList.remove('show');
+        drawAlignCanvas();
+      }
+
+      function drawAlignCanvas() {
+        const img = scanCtx.img;
+        if (!img) return;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const maxDisplayW = 900;
+        const scale = Math.min(1, maxDisplayW / iw);
+        scanCtx.displayScale = scale;
+
+        const cw = Math.round(iw * scale);
+        const ch = Math.round(ih * scale);
+        el.alignCanvas.width = cw;
+        el.alignCanvas.height = ch;
+
+        const ctx = el.alignCanvas.getContext('2d');
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+
+        const pts = scanCtx.corners.map(p => ({ x: p.x * scale, y: p.y * scale }));
+
+        // Translucent quad overlay
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Corner handles
+        const labels = ['TL', 'TR', 'BR', 'BL'];
+        pts.forEach((p, i) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 16, 0, Math.PI * 2);
+          ctx.fillStyle = '#2563eb';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(labels[i], p.x, p.y);
+        });
+      }
+
+      function getCanvasPointerPos(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function setupCornerDragging() {
+        const c = el.alignCanvas;
+        function onDown(e) {
+          if (!scanCtx.img) return;
+          const pos = getCanvasPointerPos(c, e);
+          const scale = scanCtx.displayScale;
+          let best = -1, bestDist = 42;
+          scanCtx.corners.forEach((pt, i) => {
+            const dx = pt.x * scale - pos.x;
+            const dy = pt.y * scale - pos.y;
+            const d = Math.hypot(dx, dy);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          if (best >= 0) {
+            scanCtx.draggingIdx = best;
+            e.preventDefault();
+          }
+        }
+        function onMove(e) {
+          if (scanCtx.draggingIdx < 0 || !scanCtx.img) return;
+          e.preventDefault();
+          const pos = getCanvasPointerPos(c, e);
+          const iw = scanCtx.img.naturalWidth || scanCtx.img.width;
+          const ih = scanCtx.img.naturalHeight || scanCtx.img.height;
+          const scale = scanCtx.displayScale;
+          scanCtx.corners[scanCtx.draggingIdx] = {
+            x: Math.max(0, Math.min(iw, pos.x / scale)),
+            y: Math.max(0, Math.min(ih, pos.y / scale))
+          };
+          drawAlignCanvas();
+        }
+        function onUp() {
+          scanCtx.draggingIdx = -1;
+        }
+        c.addEventListener('pointerdown', onDown);
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      }
+
+      // Generate a realistic synthetic blue carbon-copy RSSB OMR sheet for Demo testing
+      function generateDemoOMRImage() {
+        const w = 1040, h = 1360;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+
+        // Light off-white carbon paper
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = 36, padY = 36;
+        const gw = w - padX * 2, gh = h - padY * 2;
+
+        // Outer blue frame
+        ctx.strokeStyle = '#1e40af';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(padX, padY, gw, gh);
+
+        // Header line
+        const headerH = 56;
+        ctx.beginPath();
+        ctx.moveTo(padX, padY + headerH);
+        ctx.lineTo(padX + gw, padY + headerH);
+        ctx.stroke();
+
+        const numCols = 4, numRows = 30;
+        const colW = gw / numCols;
+        const rowH = (gh - headerH) / numRows;
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        ctx.font = 'bold 15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let col = 0; col < numCols; col++) {
+          const x0 = padX + col * colW;
+          if (col > 0) {
+            // White gutter + blue borders
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x0 - 5, padY + 2, 10, gh - 4);
+            ctx.strokeStyle = '#1e40af';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x0 - 5, padY); ctx.lineTo(x0 - 5, padY + gh);
+            ctx.moveTo(x0 + 5, padY); ctx.lineTo(x0 + 5, padY + gh);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#1e3a8a';
+          ctx.fillText('Q.No. |  A   B   C   D   E', x0 + colW / 2, padY + headerH / 2);
+        }
+
+        const key = DEMO_MASTER_KEY;
+        for (let q = 0; q < 120; q++) {
+          const col = Math.floor(q / numRows);
+          const row = q % numRows;
+          const x0 = padX + col * colW + (col === 0 ? 4 : 8);
+          const cw = colW - 12;
+          const cy = padY + headerH + (row + 0.5) * rowH;
+
+          // Q number
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(q + 1), x0 + cw * 0.18, cy);
+
+          // Decide synthetic mark: ~72% correct, ~12% wrong, ~8% E, ~5% blank, ~3% double
+          let mark = key[q];
+          if (q % 19 === 0) mark = 'E';
+          else if (q % 23 === 0) mark = '';
+          else if (q % 37 === 0) mark = 'DOUBLE';
+          else if (q % 9 === 0) mark = letters[(letters.indexOf(key[q]) + 1) % 4];
+
+          const bubStart = x0 + cw * 0.23;
+          const bubSpan = cw * 0.73;
+
+          for (let b = 0; b < 5; b++) {
+            const cx = bubStart + ((b + 0.5) / 5) * bubSpan;
+            const r = 11;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            const isFilled =
+              mark === letters[b] ||
+              (mark === 'DOUBLE' && (b === 0 || b === 2));
+
+            if (isFilled) {
+              // Dark blue carbon-copy filled bubble
+              ctx.fillStyle = '#172554';
+              ctx.fill();
+            } else {
+              ctx.strokeStyle = '#60a5fa';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.fillStyle = '#93c5fd';
+              ctx.font = '10px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(letters[b], cx, cy + 0.5);
+            }
+          }
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          initAlignmentImage(img);
+          showToast('🧪 Demo OMR sheet loaded! Tap "Scan & Detect Bubbles".', 'success');
+        };
+        img.src = c.toDataURL('image/png');
+      }
+
+      /* =========================================================================
+       * 8. EXACT RSSB CET 12TH LEVEL MARKING & QUALIFICATION ENGINE
+       * ========================================================================= */
+      function calculateAndRenderResult(scrollToResult) {
+        if (!validateCandidateForm()) return;
+
+        const keyStr = getActiveAnswerKey();
+        if (!keyStr || keyStr.length !== 120) {
+          showToast('⏳ इस शिफ्ट की Answer Key अभी जारी नहीं हुई है। टेस्ट के लिए Demo Shift चुनें। / Answer Key pending.', 'error');
+          return;
+        }
+
+        let correct = 0, wrong = 0, dbl = 0, safeE = 0, blank = 0;
+        const rows = [];
+
+        for (let i = 0; i < 120; i++) {
+          const ans = state.answers[i];
+          const key = keyStr[i];
+          let status = 'blank';
+          let marks = -(2 / 3);
+
+          if (ans === 'E') {
+            safeE++;
+            status = 'e';
+            marks = 0;
+          } else if (ans === 'DOUBLE') {
+            dbl++;
+            status = 'wrong';
+            marks = -(2 / 3);
+          } else if (ans === '') {
+            blank++;
+            status = 'blank';
+            marks = -(2 / 3);
+          } else if (ans === key) {
+            correct++;
+            status = 'correct';
+            marks = 2;
+          } else {
+            wrong++;
+            status = 'wrong';
+            marks = -(2 / 3);
+          }
+
+          rows.push({
+            q: i + 1,
+            ans: ans || 'Blank',
+            key,
+            status,
+            isDouble: ans === 'DOUBLE',
+            marks
+          });
+        }
+
+        const wrongTotal = wrong + dbl;
+        const positiveMarks = correct * 2;
+        const wrongPenalty = wrongTotal * (2 / 3);
+        const blankPenalty = blank * (2 / 3);
+        const totalScore = positiveMarks - wrongPenalty - blankPenalty;
+        const percentage = (totalScore / 240) * 100;
+        const attemptedAD = correct + wrongTotal;
+        const accuracy = attemptedAD > 0 ? (correct / attemptedAD) * 100 : 0;
+
+        // Exact RSSB Qualification & 10% Blank Rule
+        let qualType = 'not-qualified';
+        let qualTitle = '❌ NOT QUALIFIED (अनुत्तीर्ण)';
+        let qualDesc = `40% न्यूनतम अंक आवश्यक हैं (आपका प्रतिशत: ${percentage.toFixed(2)}%) • Minimum 40% required to qualify.`;
+
+        if (blank > 12) {
+          qualType = 'disqualified';
+          qualTitle = '⚠️ DISQUALIFIED (अयोग्य — >10% Blank Rule)';
+          qualDesc = `आपने ${blank} प्रश्न खाली छोड़े हैं (12 से अधिक / >10%), इसलिए RSSB नियम अनुसार अयोग्य। • Left ${blank} questions blank (>12 limit).`;
+        } else if (percentage >= 40) {
+          qualType = 'qualified';
+          qualTitle = '🏆 QUALIFIED (उत्तीर्ण — 40%+)';
+          qualDesc = `बधाई हो! Blank (${blank}/120 ≤ 12) और प्रतिशत (${percentage.toFixed(2)}% ≥ 40%) दोनों मानदंड पूरे हैं। • Both 10% blank & 40% score criteria met.`;
+        }
+
+        state.lastResult = {
+          rows, correct, wrong, dbl, wrongTotal, safeE, blank,
+          positiveMarks, wrongPenalty, blankPenalty,
+          totalScore, percentage, accuracy, attemptedAD,
+          qualType, qualTitle, qualDesc
+        };
+
+        // Update On-Screen Result UI
+        const shiftLabel = RSSB_OMR_CATALOG[state.examShift].label;
+        el.resultMetaLine.textContent =
+          `${state.candidateName} • Roll: ${state.rollNumber} • ${shiftLabel} • ${state.paperCode}`;
+
+        el.statusRibbon.className = 'status-ribbon ' + qualType;
+        el.statusTitle.textContent = qualTitle;
+        el.statusDesc.textContent = qualDesc;
+
+        el.resScore.textContent = totalScore.toFixed(2);
+        el.resPct.textContent = percentage.toFixed(2) + '%';
+        el.resAcc.textContent = accuracy.toFixed(2) + '%';
+        el.resAccSub.textContent = `${correct} Correct / ${attemptedAD} Attempted (A–D)`;
+
+        el.resCorrectCnt.textContent = correct;
+        el.resCorrectMarks.textContent = `+${positiveMarks.toFixed(2)} marks (+2 each)`;
+        el.resWrongCnt.textContent = wrongTotal + (dbl > 0 ? ` (${dbl} Dbl)` : '');
+        el.resWrongMarks.textContent = `-${wrongPenalty.toFixed(2)} marks (-2/3 each)`;
+        el.resECnt.textContent = safeE;
+        el.resBlankCnt.textContent = blank;
+        el.resBlankMarks.textContent = `-${blankPenalty.toFixed(2)} marks (-2/3 each)`;
+
+        // Update filter button counts
+        const fBtns = el.resultFilterBar.querySelectorAll('.filter-chip');
+        fBtns.forEach(btn => {
+          const f = btn.dataset.filter;
+          if (f === 'all') btn.textContent = `All (120)`;
+          else if (f === 'correct') btn.textContent = `✅ Correct (${correct})`;
+          else if (f === 'wrong') btn.textContent = `❌ Wrong / Dbl (${wrongTotal})`;
+          else if (f === 'blank') btn.textContent = `⬜ Blank (${blank})`;
+          else if (f === 'e') btn.textContent = `🟡 Option E (${safeE})`;
+        });
+
+        renderResultTable();
+
+        // Populate Dedicated 1-Page Print Scorecard
+        el.psDate.textContent = new Date().toLocaleDateString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        });
+        el.psName.textContent = state.candidateName;
+        el.psRoll.textContent = state.rollNumber;
+        el.psShift.textContent = shiftLabel;
+        el.psSet.textContent = state.paperCode;
+
+        el.psRibbon.className = 'ps-ribbon ' + qualType;
+        el.psStatusTitle.textContent = qualTitle;
+        el.psStatusDesc.textContent = qualDesc;
+
+        el.psScore.textContent = totalScore.toFixed(2);
+        el.psPct.textContent = percentage.toFixed(2) + '%';
+        el.psAcc.textContent = accuracy.toFixed(2) + '%';
+        el.psAccSub.textContent = `${correct} / ${attemptedAD} Attempted`;
+
+        el.psCorrectCnt.textContent = correct;
+        el.psCorrectMarks.textContent = `+${positiveMarks.toFixed(2)} marks`;
+        el.psWrongCnt.textContent = wrongTotal + (dbl > 0 ? ` (${dbl} Dbl)` : '');
+        el.psWrongMarks.textContent = `-${wrongPenalty.toFixed(2)} marks`;
+        el.psECnt.textContent = safeE;
+        el.psBlankCnt.textContent = blank;
+        el.psBlankMarks.textContent = `-${blankPenalty.toFixed(2)} marks`;
+
+        el.resultSection.classList.add('show');
+        saveToStorage(true);
+
+        if (scrollToResult) {
+          el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderResultTable() {
+        if (!state.lastResult) return;
+        const filter = state.resultFilter;
+        const frag = document.createDocumentFragment();
+
+        state.lastResult.rows.forEach(r => {
+          if (filter !== 'all' && r.status !== filter) return;
+          const tr = document.createElement('tr');
+          const tagCls =
+            r.status === 'correct' ? 'tag-correct' :
+            r.status === 'wrong' ? 'tag-wrong' :
+            r.status === 'e' ? 'tag-e' : 'tag-blank';
+          const statusLbl =
+            r.status === 'correct' ? 'Correct' :
+            r.isDouble ? 'Double Bubble' :
+            r.status === 'wrong' ? 'Wrong' :
+            r.status === 'e' ? 'E (Safe)' : 'Blank';
+          const marksStr =
+            r.marks > 0 ? '+2.00' :
+            r.marks === 0 ? '0.00' : '-0.67';
+
+          tr.innerHTML = `
+            <td><strong>#${r.q}</strong></td>
+            <td><strong>${r.ans}</strong></td>
+            <td><strong>${r.key}</strong></td>
+            <td><span class="tag ${tagCls}">${statusLbl}</span></td>
+            <td><strong>${marksStr}</strong></td>
+          `;
+          frag.appendChild(tr);
+        });
+
+        el.resultTableBody.innerHTML = '';
+        el.resultTableBody.appendChild(frag);
+      }
+
+      /* =========================================================================
+       * 9. EVENT LISTENERS & INITIALIZATION
+       * ========================================================================= */
+      function bindEvents() {
+        // Theme Toggle
+        el.themeToggleBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+
+        // Direct Result Banner
+        el.directResultBtn.addEventListener('click', () => {
+          calculateAndRenderResult(true);
+        });
+
+        // Candidate Form Sync & Auto-Save
+        el.candidateName.addEventListener('input', () => {
+          state.candidateName = el.candidateName.value;
+          el.candidateName.classList.remove('invalid');
+          saveToStorage(true);
+        });
+
+        el.rollNumber.addEventListener('input', () => {
+          el.rollNumber.value = el.rollNumber.value.replace(/[^0-9]/g, '');
+          state.rollNumber = el.rollNumber.value;
+          el.rollNumber.classList.remove('invalid');
+          saveToStorage(true);
+        });
+
+        el.examShift.addEventListener('change', () => {
+          state.examShift = el.examShift.value;
+          populatePaperCodes();
+          saveToStorage(true);
+        });
+
+        el.paperCode.addEventListener('change', () => {
+          state.paperCode = el.paperCode.value;
+          updateKeyStatusNotice();
+          saveToStorage(true);
+        });
+
+        el.consentCheck.addEventListener('change', () => {
+          state.consent = el.consentCheck.checked;
+          el.consentBox.classList.remove('invalid');
+          saveToStorage(true);
+        });
+
+        // Save OMR button
+        el.saveOmrBtn.addEventListener('click', () => saveToStorage(false));
+
+        // Mode Switcher
+        function switchMode(mode) {
+          state.mode = mode;
+          el.modePhotoBtn.classList.toggle('active', mode === 'photo');
+          el.modePhotoBtn.setAttribute('aria-selected', mode === 'photo');
+          el.modeManualBtn.classList.toggle('active', mode === 'manual');
+          el.modeManualBtn.setAttribute('aria-selected', mode === 'manual');
+          el.photoModePanel.style.display = mode === 'photo' ? 'block' : 'none';
+          el.manualModePanel.style.display = mode === 'manual' ? 'block' : 'none';
+        }
+        el.modePhotoBtn.addEventListener('click', () => switchMode('photo'));
+        el.modeManualBtn.addEventListener('click', () => switchMode('manual'));
+
+        // File / Camera upload
+        function handleImageFile(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => initAlignmentImage(img);
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+        el.omrFileInput.addEventListener('change', e => handleImageFile(e.target.files[0]));
+        el.omrCameraInput.addEventListener('change', e => handleImageFile(e.target.files[0]));
+        el.loadSampleOmrBtn.addEventListener('click', generateDemoOMRImage);
+
+        // Auto-Detect Grid Corners & Reset Corners
+        el.autoCornersBtn.addEventListener('click', () => {
+          if (scanCtx.img) {
+            initAlignmentImage(scanCtx.img, false);
+            showToast('🎯 1–120 OMR Grid auto-detected! Fine-tune if needed.', 'success');
+          }
+        });
+        el.resetCornersBtn.addEventListener('click', () => {
+          if (scanCtx.img) initAlignmentImage(scanCtx.img, true);
+        });
+
+        // Run Scan (Blocked until Name, Roll, Consent are filled)
+        el.runScanBtn.addEventListener('click', () => {
+          if (!validateCandidateForm()) return;
+          if (!scanCtx.img) {
+            showToast('⚠️ कृपया पहले OMR फोटो अपलोड करें / Upload an OMR photo first.', 'error');
+            return;
+          }
+          scanCtx.warpedCanvasOffscreen = warpPerspective(
+            scanCtx.img, scanCtx.corners, scanCtx.warpedW, scanCtx.warpedH
+          );
+          el.previewStage.classList.add('show');
+          analyzeWarpedOMR();
+          showToast('✅ OMR स्कैन पूरा हुआ! नीचे प्रीव्यू में जाँच लें। / Scan complete!', 'success');
+        });
+
+        // Sensitivity Slider
+        el.sensitivitySlider.addEventListener('input', () => {
+          state.sensitivity = Number(el.sensitivitySlider.value);
+          el.sensitivityVal.textContent = state.sensitivity + '%';
+          if (scanCtx.bubbleMetrics) {
+            classifyBubblesFromMetrics();
+          }
+        });
+
+        // Fallback Layout Chips
+        document.querySelectorAll('.layout-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('.layout-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            state.layoutOverride = chip.dataset.layout;
+            if (scanCtx.warpedCanvasOffscreen) {
+              analyzeWarpedOMR();
+            }
+          });
+        });
+
+        // 1-120 Verification Grid Click -> 1-Click Edit Modal
+        el.verifyGrid.addEventListener('click', e => {
+          const cell = e.target.closest('.verify-cell');
+          if (!cell) return;
+          openEditModal(Number(cell.dataset.q));
+        });
+
+        el.closeEditModalBtn.addEventListener('click', () => el.editModal.classList.remove('show'));
+        el.editModal.addEventListener('click', e => {
+          if (e.target === el.editModal) el.editModal.classList.remove('show');
+        });
+
+        // Manual OMR Tabs
+        document.querySelectorAll('.q-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.q-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            state.manualTab = Number(tab.dataset.range);
+            renderManualGrid();
+          });
+        });
+
+        // Manual OMR Bubble Click (Tap-again-to-clear)
+        el.manualGrid.addEventListener('click', e => {
+          const btn = e.target.closest('.bubble-btn');
+          if (!btn) return;
+          const q = Number(btn.dataset.q);
+          const opt = btn.dataset.opt;
+          const nextVal = state.answers[q] === opt ? '' : opt;
+          setAnswer(q, nextVal);
+        });
+
+        // Reset All 120 Modal
+        el.resetOmrBtn.addEventListener('click', () => el.resetModal.classList.add('show'));
+        el.cancelResetBtn.addEventListener('click', () => el.resetModal.classList.remove('show'));
+        el.resetModal.addEventListener('click', e => {
+          if (e.target === el.resetModal) el.resetModal.classList.remove('show');
+        });
+        el.confirmResetBtn.addEventListener('click', () => {
+          state.answers = new Array(120).fill('');
+          updateLiveCounts();
+          renderManualGrid();
+          renderVerifyGrid();
+          if (scanCtx.warpedCanvasOffscreen && scanCtx.bubbleMetrics) drawWarpedOverlay();
+          el.resultSection.classList.remove('show');
+          el.resetModal.classList.remove('show');
+          saveToStorage(true);
+          showToast('🗑️ सभी 120 उत्तर रीसेट कर दिए गए / All 120 answers cleared.', 'success');
+        });
+
+        // Calculate Result
+        el.calculateResultBtn.addEventListener('click', () => calculateAndRenderResult(true));
+
+        // Result Table Filters
+        el.resultFilterBar.addEventListener('click', e => {
+          const chip = e.target.closest('.filter-chip');
+          if (!chip) return;
+          el.resultFilterBar.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.resultFilter = chip.dataset.filter;
+          renderResultTable();
+        });
+
+        // Save PDF (Colorful 1-Page Summary-Only Print)
+        el.printPdfBtn.addEventListener('click', () => {
+          if (!state.lastResult) {
+            calculateAndRenderResult(false);
+          }
+          if (state.lastResult) {
+            window.print();
+          }
+        });
+      }
+
+      function init() {
+        loadTheme();
+        populateShifts();
+        loadFromStorage();
+
+        el.candidateName.value = state.candidateName;
+        el.rollNumber.value = state.rollNumber;
+        el.examShift.value = state.examShift;
+        populatePaperCodes();
+        el.consentCheck.checked = state.consent;
+
+        updateLiveCounts();
+        renderManualGrid();
+        renderVerifyGrid();
+        setupCornerDragging();
+        bindEvents();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
