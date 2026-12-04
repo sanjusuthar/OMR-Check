@@ -754,7 +754,17 @@
     };
 
     const RSSB_OMR_CATALOG = {
-      dec1_s1: { label: "1 Dec — Shift 1 (Morning)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
+      dec1_s1: {
+        label: "1 Dec — Shift 1 (Morning)",
+        totalQuestions: 120,
+        codes: Object.assign(DEFAULT_PENDING_CODES(), {
+          "Master Paper": {
+            status: "READY",
+            releaseNote: "✅ 1 Dec Shift 1 (Master Paper — Booklet D347 / EFOU) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "BCDDABCAAAACCAACADAACDACBBBAADAADDBACDDDCBBDDCADDDBBDDCDABDDCCCDDDCCDBBCDDCCDABAADDDCDBBACDAAACBDCCDBADADABACBDBDDDDBDDD"
+          }
+        })
+      },
       dec1_s2: { label: "1 Dec — Shift 2 (Evening)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
       dec2_s1: { label: "2 Dec — Shift 1 (Morning)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
       dec2_s2: { label: "2 Dec — Shift 2 (Evening)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
