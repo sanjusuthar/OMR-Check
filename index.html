@@ -241,6 +241,158 @@
       cursor: pointer;
     }
 
+    /* Booklet Symbol / Icon Picker UI (6 Codes x 24 Symbols) */
+    .shift-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--cyan);
+    }
+    body.light-theme .shift-code-pill {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      color: #0369A1;
+    }
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .sym-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sym-card.live-wide {
+      grid-column: 1 / -1;
+    }
+    .sym-card:hover {
+      border-color: var(--sky);
+    }
+    .sym-card.active {
+      border-color: var(--green);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.12));
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.28);
+    }
+    body.light-theme .sym-card.active {
+      background: linear-gradient(135deg, #ECFDF5, #E0F2FE);
+      border-color: #059669;
+    }
+    .sym-card.pending-card {
+      opacity: 0.78;
+      padding: 7px 9px;
+      gap: 7px;
+    }
+    .sym-card.pending-card.active {
+      opacity: 1;
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .sym-icon-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0F172A;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .sym-card.pending-card .sym-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .sym-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .sym-title {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .sym-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .sym-badge {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    .sym-badge.ready {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: var(--green);
+    }
+    body.light-theme .sym-badge.ready {
+      background: #D1FAE5;
+      color: #047857;
+    }
+    .sym-badge.pending {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+    }
+    .sym-more-toggle {
+      width: 100%;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .sym-more-toggle:hover {
+      border-color: var(--sky);
+      color: var(--cyan);
+    }
+    .sym-pending-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
     /* Notice Banner (Gold Pending / Emerald Ready) */
     .key-pill-notice {
       display: flex;
@@ -719,13 +871,64 @@
     };
 
     // ==================== RSSB CET 12TH OMR CHECKER (UNCHANGED CORE LOGIC) ====================
-    const DEFAULT_PENDING_CODES = () => {
-      const obj = {
-        "Master Paper": { status: "PENDING", releaseNote: "इस शिफ्ट की Official Answer Key जारी होते ही अपडेट होगी!", key: "" }
-      };
-      for (let i = 1; i <= 24; i++) {
-        const code = "Set-" + String(i).padStart(2, "0");
-        obj[code] = { status: "PENDING", releaseNote: "इस शिफ्ट की Official Answer Key जारी होते ही अपडेट होगी!", key: "" };
+    // Exact SVG icons matching the official printed RSSB CET (12th Level) booklet symbols
+    const BOOKLET_SYMBOL_SVGS = {
+      loop_square: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 10H18V18H10V10Z"/>
+        <path d="M10 10V7.2A3.2 3.2 0 1 0 6.8 10H10Z"/>
+        <path d="M18 10H21.2A3.2 3.2 0 1 0 18 6.8V10Z"/>
+        <path d="M18 18V21.2A3.2 3.2 0 1 0 21.2 18H18Z"/>
+        <path d="M10 18H6.8A3.2 3.2 0 1 0 10 21.2V18Z"/>
+      </svg>`,
+      left_triangle: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="21,6 6,14 21,22"/>
+      </svg>`,
+      circled_dot: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <circle cx="14" cy="14" r="9.5"/>
+        <circle cx="14" cy="14" r="2.8" fill="currentColor" stroke="none"/>
+      </svg>`,
+      left_arrow: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="23" y1="14" x2="6" y2="14"/>
+        <polyline points="12,8 5.5,14 12,20"/>
+      </svg>`,
+      open_hand: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.5 14.5V6.8a1.3 1.3 0 0 1 2.6 0v6.2"/>
+        <path d="M12.1 13V5.2a1.35 1.35 0 0 1 2.7 0v7.8"/>
+        <path d="M14.8 13V6.2a1.3 1.3 0 0 1 2.6 0v7.3"/>
+        <path d="M17.4 13.5V9a1.25 1.25 0 0 1 2.5 0v7.2c0 4-2.7 6.8-6.4 6.8-3 0-5.1-1.6-6.2-4.2l-1.9-4.5a1.35 1.35 0 0 1 2.4-1.2l1.7 2.4"/>
+      </svg>`,
+      eight_flower: `<svg width="26" height="26" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <circle cx="14" cy="14" r="2.2"/>
+        <ellipse cx="14" cy="6.6" rx="1.9" ry="3.6"/>
+        <ellipse cx="14" cy="21.4" rx="1.9" ry="3.6"/>
+        <ellipse cx="6.6" cy="14" rx="3.6" ry="1.9"/>
+        <ellipse cx="21.4" cy="14" rx="3.6" ry="1.9"/>
+        <ellipse cx="8.8" cy="8.8" rx="1.8" ry="3.4" transform="rotate(-45 8.8 8.8)"/>
+        <ellipse cx="19.2" cy="19.2" rx="1.8" ry="3.4" transform="rotate(-45 19.2 19.2)"/>
+        <ellipse cx="19.2" cy="8.8" rx="1.8" ry="3.4" transform="rotate(45 19.2 8.8)"/>
+        <ellipse cx="8.8" cy="19.2" rx="1.8" ry="3.4" transform="rotate(45 8.8 19.2)"/>
+      </svg>`,
+      demo_star: `<svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="14,4 17,10.5 24,11.3 18.8,16 20.2,23 14,19.5 7.8,23 9.2,16 4,11.3 11,10.5"/>
+      </svg>`,
+      pending_slot: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4"/>
+      </svg>`
+    };
+
+    const buildShift24Symbols = (paperCode, liveSymbolEntry) => {
+      const obj = {};
+      obj[liveSymbolEntry.codeKey] = liveSymbolEntry;
+      for (let i = 2; i <= 24; i++) {
+        const slotName = `Symbol-${String(i).padStart(2, "0")}`;
+        obj[slotName] = {
+          symbolId: "pending_slot",
+          symbolNameHi: `सिंबल #${String(i).padStart(2, "0")}`,
+          symbolNameEn: `${paperCode} • Pending`,
+          status: "PENDING",
+          releaseNote: `⏳ Code ${paperCode} के इस सिंबल (${slotName}) की Answer Key पेपर/मैपिंग मिलते ही लाइव होगी।`,
+          key: ""
+        };
       }
       return obj;
     };
@@ -733,18 +936,24 @@
     const DEMO_BASE_KEY = "ABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCDABCD";
     const buildDemoCodes = () => {
       const obj = {
-        "Demo Master Paper": {
+        "Demo Master Symbol": {
+          symbolId: "demo_star",
+          symbolNameHi: "डेमो सिंबल (टेस्टिंग)",
+          symbolNameEn: "Demo Star • Test Key",
           status: "READY",
           releaseNote: "यह केवल OMR Auto-Scan और RSSB मार्किंग नियम टेस्ट करने के लिए डेमो Key है।",
           key: DEMO_BASE_KEY
         }
       };
       const letters = ["A", "B", "C", "D"];
-      for (let s = 1; s <= 24; s++) {
-        const code = "Set-" + String(s).padStart(2, "0");
+      for (let s = 2; s <= 24; s++) {
+        const code = "Demo-Sym-" + String(s).padStart(2, "0");
         let k = "";
         for (let i = 0; i < 120; i++) k += letters[(i + s) % 4];
         obj[code] = {
+          symbolId: "demo_star",
+          symbolNameHi: `डेमो सिंबल #${String(s).padStart(2, "0")}`,
+          symbolNameEn: "Demo Test Key",
           status: "READY",
           releaseNote: `यह केवल टेस्टिंग के लिए डेमो Key (${code}) है।`,
           key: k
@@ -755,73 +964,92 @@
 
     const RSSB_OMR_CATALOG = {
       dec1_s1: {
-        label: "1 Dec — Shift 1 (Morning)",
+        label: "1 Dec — Shift 1 (Morning) • Code: D347",
+        paperCode: "D347",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 1 Dec Shift 1 (Master Paper — Booklet D347 / EFOU) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "BCDDABCAAAACCAACADAACDACBBBAADAADDBACDDDCBBDDCADDDBBDDCDABDDCCCDDDCCDBBCDDCCDABAADDDCDBBACDAAACBDCCDBADADABACBDBDDDDBDDD"
-          }
+        codes: buildShift24Symbols("D347", {
+          codeKey: "⌘ लूप स्क्वायर (D347)",
+          symbolId: "loop_square",
+          symbolNameHi: "लूप स्क्वायर (चौकोर गाँठ)",
+          symbolNameEn: "Looped Square • D347 / EFOU",
+          status: "READY",
+          releaseNote: "✅ 1 Dec Shift 1 • Code D347 (लूप स्क्वायर सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "BCDDABCAAAACCAACADAACDACBBBAADAADDBACDDDCBBDDCADDDBBDDCDABDDCCCDDDCCDBBCDDCCDABAADDDCDBBACDAAACBDCCDBADADABACBDBDDDDBDDD"
         })
       },
       dec1_s2: {
-        label: "1 Dec — Shift 2 (Evening)",
+        label: "1 Dec — Shift 2 (Evening) • Code: 601P",
+        paperCode: "601P",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 1 Dec Shift 2 (Master Paper — Booklet 601P) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "ABAADACCDDACADBDBACCCDDCCACABDBCACDADCBADCDBABDDCCCBDDCBADDDCBAACDADDBABBACBBCDDBBDCAACDDDDBCBBDCADCAADDADCDADAADACBDCCA"
-          }
+        codes: buildShift24Symbols("601P", {
+          codeKey: "◁ बायां त्रिभुज (601P)",
+          symbolId: "left_triangle",
+          symbolNameHi: "बायां त्रिभुज",
+          symbolNameEn: "Left Triangle • Code 601P",
+          status: "READY",
+          releaseNote: "✅ 1 Dec Shift 2 • Code 601P (बायां त्रिभुज सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "ABAADACCDDACADBDBACCCDDCCACABDBCACDADCBADCDBABDDCCCBDDCBADDDCBAACDADDBABBACBBCDDBBDCAACDDDDBCBBDCADCAADDADCDADAADACBDCCA"
         })
       },
       dec2_s1: {
-        label: "2 Dec — Shift 1 (Morning)",
+        label: "2 Dec — Shift 1 (Morning) • Code: 56Z",
+        paperCode: "56Z",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 2 Dec Shift 1 (Master Paper — Booklet 56Z / PQR) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "BDACDACBABAADADABACABABAADBDACDDCDDBBBDCADDABBADCBBCBDADAABACCCDDACCAAADAADCCDDACABDDBADABDBABBCBCACDCAADDCDBCCBCADBDBAB"
-          }
+        codes: buildShift24Symbols("56Z", {
+          codeKey: "☉ बिंदु वृत्त (56Z)",
+          symbolId: "circled_dot",
+          symbolNameHi: "बिंदु वृत्त (केंद्र बिंदु गोला)",
+          symbolNameEn: "Circled Dot • 56Z / PQR",
+          status: "READY",
+          releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (बिंदु वृत्त सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "BDACDACBABAADADABACABABAADBDACDDCDDBBBDCADDABBADCBBCBDADAABACCCDDACCAAADAADCCDDACABDDBADABDBABBCBCACDCAADDCDBCCBCADBDBAB"
         })
       },
       dec2_s2: {
-        label: "2 Dec — Shift 2 (Evening)",
+        label: "2 Dec — Shift 2 (Evening) • Code: K1K2",
+        paperCode: "K1K2",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 2 Dec Shift 2 (Master Paper — Booklet K1K2) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "BACCBDBABBDCABDCADBBCDDBCCCDCDCBCDDADAAAADACCDBDDCBACDCACDDCADDDCAAAAACDACDCBBDBAACDCAAADADBDBDDCAADCABBADDCACDCCACDDAAD"
-          }
+        codes: buildShift24Symbols("K1K2", {
+          codeKey: "← बायां तीर (K1K2)",
+          symbolId: "left_arrow",
+          symbolNameHi: "बायां तीर",
+          symbolNameEn: "Left Arrow • Code K1K2",
+          status: "READY",
+          releaseNote: "✅ 2 Dec Shift 2 • Code K1K2 (बायां तीर सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "BACCBDBABBDCABDCADBBCDDBCCCDCDCBCDDADAAAADACCDBDDCBACDCACDDCADDDCAAAAACDACDCBBDBAACDCAAADADBDBDDCAADCABBADDCACDCCACDDAAD"
         })
       },
       dec3_s1: {
-        label: "3 Dec — Shift 1 (Morning)",
+        label: "3 Dec — Shift 1 (Morning) • Code: X16Y",
+        paperCode: "X16Y",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 3 Dec Shift 1 (Master Paper — Booklet X16Y / MNOP) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "ADCDBABDBACCDBCBBCDBAAACBDADCADCBABBCDAACBBBCBBDDBBCBABBCBDCCDDDBBDCBCCBDCABDCAABDCAAAACCABCCCDDBBABDACAAACDBBDBBCCBBBAB"
-          }
+        codes: buildShift24Symbols("X16Y", {
+          codeKey: "🖐 खुली हथेली (X16Y)",
+          symbolId: "open_hand",
+          symbolNameHi: "खुली हथेली",
+          symbolNameEn: "Open Hand • X16Y / MNOP",
+          status: "READY",
+          releaseNote: "✅ 3 Dec Shift 1 • Code X16Y (खुली हथेली सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "ADCDBABDBACCDBCBBCDBAAACBDADCADCBABBCDAACBBBCBBDDBBCBABBCBDCCDDDBBDCBCCBDCABDCAABDCAAAACCABCCCDDBBABDACAAACDBBDBBCCBBBAB"
         })
       },
       dec3_s2: {
-        label: "3 Dec — Shift 2 (Evening)",
+        label: "3 Dec — Shift 2 (Evening) • Code: 9KK",
+        paperCode: "9KK",
         totalQuestions: 120,
-        codes: Object.assign(DEFAULT_PENDING_CODES(), {
-          "Master Paper": {
-            status: "READY",
-            releaseNote: "✅ 3 Dec Shift 2 (Master Paper — Booklet 9KK) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-            key: "DCCCBDCDBADCCDDCADDCDCDACDABDCDCDCCCDDCADDACBACBACDDAAAACDDABDAADDCACDBABCDADDBDBAACCDDCBABDBDADDCCBAAAABDDDDCBBAADCABCC"
-          }
+        codes: buildShift24Symbols("9KK", {
+          codeKey: "❋ आठ-पंखुड़ी फूल (9KK)",
+          symbolId: "eight_flower",
+          symbolNameHi: "आठ-पंखुड़ी फूल",
+          symbolNameEn: "Eight-Petal Flower • Code 9KK",
+          status: "READY",
+          releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (आठ-पंखुड़ी फूल सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+          key: "DCCCBDCDBADCCDDCADDCDCDACDABDCDCDCCCDDCADDACBACBACDDAAAACDDABDAADDCACDBABCDADDBDBAACCDDCBABDBDADDCCBAAAABDDDDCBBAADCABCC"
         })
       },
       demo_test: {
         label: "🧪 Demo Shift (Scanner व Result टेस्ट करने के लिए)",
+        paperCode: "DEMO",
         totalQuestions: 120,
         codes: buildDemoCodes()
       }
@@ -837,7 +1065,8 @@
       rollNumber: "",
       consentChecked: false,
       shiftId: "dec1_s1",
-      paperCode: "Master Paper",
+      paperCode: "⌘ लूप स्क्वायर (D347)",
+      showAllSymbols: false,
       detectedLayout: "30x4",
       autoDetectNote: "",
       mode: "MANUAL",
@@ -1688,14 +1917,48 @@
           <div class="field-block" style="margin-bottom:4px;">
             <div class="field-head">
               <span class="field-badge-icon">${ICONS.doc}</span>
-              <label class="field-label">4. इस शिफ्ट का Paper Code / Set चुनें</label>
+              <label class="field-label">4. बुकलेट का Symbol / Icon चुनें (24 में से)</label>
+              <span class="shift-code-pill">Code: ${escHtml(sh.paperCode || "SET")}</span>
             </div>
-            <div class="input-wrap">
-              <span class="input-lead-icon">${ICONS.doc}</span>
-              <select class="input" onchange="onOmrCodeChange(this.value)">
-                ${codeKeys.map(k => `<option value="${escHtml(k)}" ${omrState.paperCode === k ? "selected" : ""}>${escHtml(k)}</option>`).join("")}
-              </select>
-            </div>
+            ${(() => {
+              const readyEntries = codeKeys.filter(k => sh.codes[k].status === "READY");
+              const pendingEntries = codeKeys.filter(k => sh.codes[k].status !== "READY");
+              const liveCards = readyEntries.slice(0, omrState.shiftId === "demo_test" ? 2 : readyEntries.length).map(k => {
+                const item = sh.codes[k];
+                const isAct = omrState.paperCode === k;
+                const svg = BOOKLET_SYMBOL_SVGS[item.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
+                const wideCls = readyEntries.length === 1 ? "live-wide" : "";
+                return `<button type="button" class="sym-card ${wideCls} ${isAct ? "active" : ""}" onclick="onOmrCodeChange('${escHtml(k)}')">
+                  <span class="sym-icon-box">${svg}</span>
+                  <span class="sym-info">
+                    <div class="sym-title">${escHtml(item.symbolNameHi || k)}</div>
+                    <div class="sym-sub">${escHtml(item.symbolNameEn || "")}</div>
+                  </span>
+                  <span class="sym-badge ready">✓ LIVE</span>
+                </button>`;
+              }).join("");
+              const extraList = omrState.shiftId === "demo_test" ? readyEntries.slice(2) : pendingEntries;
+              const moreBtn = extraList.length ? `
+                <button type="button" class="sym-more-toggle" onclick="toggleShowAllSymbols()">
+                  <span>${omrState.shiftId === "demo_test" ? `बाकी ${extraList.length} डेमो सिंबल स्लॉट` : `बाकी ${extraList.length} सिंबल स्लॉट (Coming Soon • ${readyEntries.length}/24 Live)`}</span>
+                  <span>${omrState.showAllSymbols ? "▲ छिपाएं" : "▼ देखें"}</span>
+                </button>
+                ${omrState.showAllSymbols ? `<div class="sym-pending-grid">
+                  ${extraList.map(k => {
+                    const item = sh.codes[k];
+                    const isAct = omrState.paperCode === k;
+                    const svg = BOOKLET_SYMBOL_SVGS[item.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
+                    return `<button type="button" class="sym-card pending-card ${isAct ? "active" : ""}" onclick="onOmrCodeChange('${escHtml(k)}')">
+                      <span class="sym-icon-box">${svg}</span>
+                      <span class="sym-info">
+                        <div class="sym-title" style="font-size:11px;">${escHtml(item.symbolNameHi || k)}</div>
+                        <div class="sym-sub" style="font-size:9.5px;">${item.status === "READY" ? "Demo Ready" : "Pending"}</div>
+                      </span>
+                    </button>`;
+                  }).join("")}
+                </div>` : ""}` : "";
+              return `<div class="sym-grid">${liveCards}</div>${moreBtn}`;
+            })()}
           </div>
 
           <div class="key-pill-notice ${codeObj.status === "READY" ? "ready" : "pending"}">
@@ -1753,10 +2016,15 @@
 
     window.onOmrConsentToggle = (checked) => { omrState.consentChecked = Boolean(checked); saveOmrToLocal(false); render(); };
     window.saveOmrManually = () => { if (validateOmrDetails()) { saveOmrToLocal(true); render(); } };
+    window.toggleShowAllSymbols = () => {
+      omrState.showAllSymbols = !omrState.showAllSymbols;
+      render();
+    };
     window.onOmrShiftChange = (id) => {
       omrState.shiftId = id;
       const sh = getActiveOmrShift();
       omrState.paperCode = Object.keys(sh.codes)[0];
+      omrState.showAllSymbols = false;
       omrState.activeCol = 0;
       if (omrState.mode === "RESULT") omrState.mode = "MANUAL";
       saveOmrToLocal(false);
