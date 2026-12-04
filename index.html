@@ -393,6 +393,99 @@
       margin-top: 8px;
     }
 
+    /* Solved Paper PDFs Download Section */
+    .pdf-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      margin: -4px 0 12px 0;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      flex-wrap: wrap;
+    }
+    body.light-theme .pdf-quick-bar {
+      background: #F0F9FF;
+      border-color: #38BDF8;
+      color: #0369A1;
+    }
+    .pdf-btn-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pdf-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .pdf-link-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .pdf-link-btn.view {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: var(--green);
+    }
+    body.light-theme .pdf-link-btn.view {
+      background: #D1FAE5;
+      color: #047857;
+    }
+    .pdf-link-btn.dl {
+      background: linear-gradient(90deg, #0284C7, #2563EB);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #FFFFFF;
+    }
+    .pdf-library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 460px) {
+      .pdf-library-grid { grid-template-columns: 1fr; }
+    }
+    .pdf-shift-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .pdf-shift-card .sym-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+    .pdf-shift-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .pdf-shift-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .pdf-shift-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
     /* Notice Banner (Gold Pending / Emerald Ready) */
     .key-pill-notice {
       display: flex;
@@ -966,6 +1059,8 @@
       dec1_s1: {
         label: "1 Dec — Shift 1 (Morning) • Code: D347",
         paperCode: "D347",
+        symbolId: "loop_square",
+        pdfFile: "./CET_01_Dec_Shift1_D347_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("D347", {
           codeKey: "⌘ लूप स्क्वायर (D347)",
@@ -980,6 +1075,8 @@
       dec1_s2: {
         label: "1 Dec — Shift 2 (Evening) • Code: 601P",
         paperCode: "601P",
+        symbolId: "left_triangle",
+        pdfFile: "./CET_01_Dec_Shift2_601P_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("601P", {
           codeKey: "◁ बायां त्रिभुज (601P)",
@@ -994,6 +1091,8 @@
       dec2_s1: {
         label: "2 Dec — Shift 1 (Morning) • Code: 56Z",
         paperCode: "56Z",
+        symbolId: "circled_dot",
+        pdfFile: "./CET_02_Dec_Shift1_56Z_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("56Z", {
           codeKey: "☉ बिंदु वृत्त (56Z)",
@@ -1008,6 +1107,8 @@
       dec2_s2: {
         label: "2 Dec — Shift 2 (Evening) • Code: K1K2",
         paperCode: "K1K2",
+        symbolId: "left_arrow",
+        pdfFile: "./CET_02_Dec_Shift2_K1K2_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("K1K2", {
           codeKey: "← बायां तीर (K1K2)",
@@ -1022,6 +1123,8 @@
       dec3_s1: {
         label: "3 Dec — Shift 1 (Morning) • Code: X16Y",
         paperCode: "X16Y",
+        symbolId: "open_hand",
+        pdfFile: "./CET_03_Dec_Shift1_X16Y_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("X16Y", {
           codeKey: "🖐 खुली हथेली (X16Y)",
@@ -1036,6 +1139,8 @@
       dec3_s2: {
         label: "3 Dec — Shift 2 (Evening) • Code: 9KK",
         paperCode: "9KK",
+        symbolId: "eight_flower",
+        pdfFile: "./CET_03_Dec_Shift2_9KK_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift24Symbols("9KK", {
           codeKey: "❋ आठ-पंखुड़ी फूल (9KK)",
@@ -1966,6 +2071,15 @@
             <span>${escHtml(codeObj.releaseNote)}</span>
           </div>
 
+          ${sh.pdfFile ? `
+            <div class="pdf-quick-bar">
+              <span>📄 ${escHtml(sh.paperCode)} हाइलाइटेड पेपर PDF</span>
+              <span class="pdf-btn-row">
+                <a class="pdf-link-btn view" href="${escHtml(sh.pdfFile)}" target="_blank" rel="noopener">👁️ देखें</a>
+                <a class="pdf-link-btn dl" href="${escHtml(sh.pdfFile)}" download>⬇️ डाउनलोड</a>
+              </span>
+            </div>` : ""}
+
           <label class="consent-card ${omrState.consentChecked ? "checked" : ""}">
             <input type="checkbox" ${omrState.consentChecked ? "checked" : ""} onchange="onOmrConsentToggle(this.checked)" />
             <span>मैं अपनी स्वेच्छा (अपनी मर्जी) से अपनी OMR शीट और विवरण (नाम व रोल नंबर) स्कोर चेक करने के लिए इस वेबसाइट पर दे रहा/रही हूँ। (यह फोटो व विवरण केवल मेरे ब्राउज़र में प्रोसेस होंगे।)</span>
@@ -2002,6 +2116,32 @@
         </div>
 
         ${bodyHtml}
+
+        <!-- All 6 Shifts Highlighted Answer-Key PDFs Section -->
+        <section class="card-box" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:14px;font-weight:900;color:var(--text);">📚 सभी 6 शिफ्ट्स के Solved Paper PDFs</div>
+            <span class="sym-badge ready">6/6 Highlighted</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">हर पेपर में सभी 120 प्रश्नों के सही उत्तर हरे रंग से हाइलाइट किए गए हैं — सीधे देखें या डाउनलोड करें:</div>
+          <div class="pdf-library-grid">
+            ${Object.entries(RSSB_OMR_CATALOG).filter(([id, obj]) => obj.pdfFile).map(([id, obj]) => {
+              const svg = BOOKLET_SYMBOL_SVGS[obj.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
+              const shortLabel = obj.label.split(" • ")[0];
+              return `<div class="pdf-shift-card">
+                <span class="sym-icon-box">${svg}</span>
+                <div class="pdf-shift-meta">
+                  <div class="pdf-shift-title">${escHtml(shortLabel)}</div>
+                  <div class="pdf-shift-sub">Code: ${escHtml(obj.paperCode)} • 120 Qs</div>
+                </div>
+                <div class="pdf-btn-row">
+                  <a class="pdf-link-btn view" href="${escHtml(obj.pdfFile)}" target="_blank" rel="noopener" title="PDF देखें">👁️</a>
+                  <a class="pdf-link-btn dl" href="${escHtml(obj.pdfFile)}" download title="PDF डाउनलोड करें">⬇️ PDF</a>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        </section>
 
         <!-- Mandatory Disclaimer -->
         <div class="card-box" style="margin-top:14px;border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.08);font-size:11.5px;line-height:1.55;color:var(--muted);">
