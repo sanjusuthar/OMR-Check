@@ -241,7 +241,7 @@
       cursor: pointer;
     }
 
-    /* Booklet Symbol / Icon Picker UI (6 Codes x 24 Symbols) */
+    /* Booklet Symbol / Icon Picker UI (6 Codes x 12 Symbols = 72 Sets) */
     .shift-code-pill {
       display: inline-flex;
       align-items: center;
@@ -1142,6 +1142,189 @@
     }
     body.light-theme .app-footer-title { color: #334155; }
 
+
+    /* ==================== CLEAN PROFESSIONAL UI POLISH (v2) ==================== */
+    .shift-live-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.14);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      margin-left: 4px;
+    }
+    .shift-live-pill.complete {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    body.light-theme {
+      --bg-top: #F8FAFC;
+      --bg-mid: #F8FAFC;
+      --bg-bot: #F1F5F9;
+      background: #F8FAFC;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    body.light-theme .app-shell {
+      max-width: 960px;
+      padding-top: 18px;
+      padding-bottom: 42px;
+    }
+    body.light-theme .hero-banner {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    body.light-theme .hero-banner::after {
+      height: 3px;
+      background: linear-gradient(90deg, #2563EB 0%, #0284C7 55%, #059669 100%);
+      opacity: 0.9;
+    }
+    body.light-theme .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.035);
+    }
+    body.light-theme .input,
+    body.light-theme select.input {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      color: #0F172A;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    body.light-theme .input:hover,
+    body.light-theme select.input:hover {
+      border-color: #94A3B8;
+    }
+    body.light-theme .input:focus,
+    body.light-theme select.input:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      outline: none;
+    }
+    body.light-theme .shift-code-pill {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-weight: 800;
+    }
+    body.light-theme .shift-live-pill {
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    body.light-theme .shift-live-pill.complete {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+    body.light-theme .sym-grid {
+      gap: 10px;
+    }
+    body.light-theme .sym-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    body.light-theme .sym-card:hover {
+      border-color: #93C5FD;
+      background: #F8FAFC;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    body.light-theme .sym-card.active {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+    }
+    body.light-theme .sym-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+    }
+    body.light-theme .sym-card.active .sym-icon-box {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+    }
+    body.light-theme .sym-title {
+      color: #0F172A;
+      font-weight: 700;
+    }
+    body.light-theme .sym-sub {
+      color: #64748B;
+    }
+    body.light-theme .sym-badge.ready {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+      font-weight: 800;
+    }
+    body.light-theme .sym-more-toggle {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      color: #475569;
+    }
+    body.light-theme .sym-more-toggle:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+    body.light-theme .key-pill-notice.ready {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      border-radius: 11px;
+    }
+    body.light-theme .pdf-quick-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      color: #1E293B;
+    }
+    body.light-theme .btn-emerald {
+      border-radius: 11px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    body.light-theme .btn-emerald:hover {
+      background: #047857;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+    body.light-theme .btn-sky,
+    body.light-theme .btn-primary {
+      border-radius: 11px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    body.light-theme .btn-sky:hover,
+    body.light-theme .btn-primary:hover {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+    body.light-theme .omr-bbl {
+      transition: all 0.12s ease;
+    }
+    body.light-theme .omr-bbl:hover {
+      background: #EFF6FF;
+    }
   </style>
 </head>
 <body>
@@ -1304,18 +1487,28 @@
       hollow_two_way_bent_arrow: `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
         <path d="M18.5 5L23.5 10.5H20.5V20.5H10.5V23.5L5 18.5L10.5 13.5V16.5H16.5V10.5H13.5L18.5 5Z"/>
       </svg>`,
+      checkbox_tick: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5.5" width="18" height="18" rx="1.5"/><path d="M8.5 14.5 L12.2 19 L23.5 5.5" stroke-width="2.5"/></svg>`,
+      outline_pen: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5 L23.5 8.5 L11 21 L5.5 22.5 L7 17 Z"/><path d="M16.5 7.5 L20.5 11.5"/><path d="M18.5 6 L21.5 3.5 C22.5 2.7 24 3.5 23.5 4.8 L21.8 6.8"/><circle cx="6.2" cy="21.8" r="1.1" fill="currentColor" stroke="none"/></svg>`,
+      asterism: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g transform="translate(14,8.5)"><line x1="0" y1="-4.5" x2="0" y2="4.5"/><line x1="-3.9" y1="-2.25" x2="3.9" y2="2.25"/><line x1="-3.9" y1="2.25" x2="3.9" y2="-2.25"/></g><g transform="translate(8.5,19)"><line x1="0" y1="-4.5" x2="0" y2="4.5"/><line x1="-3.9" y1="-2.25" x2="3.9" y2="2.25"/><line x1="-3.9" y1="2.25" x2="3.9" y2="-2.25"/></g><g transform="translate(19.5,19)"><line x1="0" y1="-4.5" x2="0" y2="4.5"/><line x1="-3.9" y1="-2.25" x2="3.9" y2="2.25"/><line x1="-3.9" y1="2.25" x2="3.9" y2="-2.25"/></g></svg>`,
+      scissors: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8.5" r="3.2"/><circle cx="7.5" cy="19.5" r="3.2"/><path d="M10.4 10.1 L23.5 18.5"/><path d="M10.4 17.9 L23.5 9.5"/><circle cx="15" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      prohibited_circle: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="9.5"/><line x1="7.3" y1="7.3" x2="20.7" y2="20.7"/></svg>`,
+      reference_mark: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="6.5" y1="6.5" x2="21.5" y2="21.5"/><line x1="21.5" y1="6.5" x2="6.5" y2="21.5"/><rect x="12.7" y="4.5" width="2.6" height="2.6" fill="currentColor" stroke="none"/><rect x="12.7" y="20.9" width="2.6" height="2.6" fill="currentColor" stroke="none"/><rect x="4.5" y="12.7" width="2.6" height="2.6" fill="currentColor" stroke="none"/><rect x="20.9" y="12.7" width="2.6" height="2.6" fill="currentColor" stroke="none"/></svg>`,
+      ornamental_flourish: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5 C3 14.5 5 12 7.5 13 C10.5 14.2 13 18 17.5 18 C21 18 23.5 15.5 23.5 12.5 C23.5 10.2 21.8 9 20 9.8"/><path d="M7.5 16 C11 15 13 10.5 16.8 10.5 C19 10.5 20.5 12 19.5 13.8 C18.5 15.4 16 14.8 15.5 13.2"/><path d="M13.5 16.8 C15.8 19.8 19.5 21 22 19.5"/></svg>`,
+      diamond_dot: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"><polygon points="14,3.5 24.5,14 14,24.5 3.5,14"/><polygon points="14,10.8 17.2,14 14,17.2 10.8,14" fill="currentColor" stroke="none"/></svg>`,
+      paintbrush: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 4.5 C21 7 15.5 12.2 12.2 15.2 L10.2 13.2 C13.2 9.9 18.5 4.5 23.5 4.5 Z"/><path d="M10.2 13.2 L12.2 15.2 L10.4 17.2 L8.2 15.0 Z" fill="currentColor"/><path d="M8.4 15.2 C6.2 16 5.2 18.2 4.5 22.8 C8.5 22 10.5 20.2 10.6 17.2 Z" fill="currentColor"/></svg>`,
+      boxed_cross: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="19" height="19" rx="1.5"/><line x1="9" y1="9" x2="19" y2="19"/><line x1="19" y1="9" x2="9" y2="19"/></svg>`,
       pending_slot: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4"/>
       </svg>`
     };
 
-    const buildShift24Symbols = (paperCode, liveSymbolEntry) => {
+    const buildShift12Symbols = (paperCode, liveSymbolEntry) => {
       const obj = {};
       const entries = Array.isArray(liveSymbolEntry) ? liveSymbolEntry : [liveSymbolEntry];
       entries.forEach((entry) => {
         obj[entry.codeKey] = entry;
       });
-      for (let i = entries.length + 1; i <= 24; i++) {
+      for (let i = entries.length + 1; i <= 12; i++) {
         const slotName = `Symbol-${String(i).padStart(2, "0")}`;
         obj[slotName] = {
           symbolId: "pending_slot",
@@ -1342,7 +1535,7 @@
         }
       };
       const letters = ["A", "B", "C", "D"];
-      for (let s = 2; s <= 24; s++) {
+      for (let s = 2; s <= 12; s++) {
         const code = "Demo-Sym-" + String(s).padStart(2, "0");
         let k = "";
         for (let i = 0; i < 120; i++) k += letters[(i + s) % 4];
@@ -1365,7 +1558,7 @@
         symbolId: "loop_square",
         pdfFile: "./CET_01_Dec_Shift1_D347_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("D347", [
+        codes: buildShift12Symbols("D347", [
           {
           codeKey: "⌘ लूप स्क्वायर (D347)",
           symbolId: "loop_square",
@@ -1464,7 +1657,7 @@
         symbolId: "left_triangle",
         pdfFile: "./CET_01_Dec_Shift2_601P_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("601P", [
+        codes: buildShift12Symbols("601P", [
           {
             codeKey: "◁ बायां त्रिभुज (601P)",
             symbolId: "left_triangle",
@@ -1581,15 +1774,107 @@
         symbolId: "circled_dot",
         pdfFile: "./CET_02_Dec_Shift1_56Z_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("56Z", {
-          codeKey: "☉ बिंदु वृत्त (56Z)",
-          symbolId: "circled_dot",
-          symbolNameHi: "बिंदु वृत्त (केंद्र बिंदु गोला)",
-          symbolNameEn: "Circled Dot • 56Z / PQR",
-          status: "READY",
-          releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (बिंदु वृत्त सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-          key: "BDACDACBABAADADABACABABAADBDACDDCDDBBBDCADDABBADCBBCBDADAABACCCDDACCAAADAADCCDDACABDDBADABDBABBCBCACDCAADDCDBCCBCADBDBAB"
-        })
+        codes: buildShift12Symbols("56Z", [
+          {
+            codeKey: "☉ बिंदु वृत्त (56Z)",
+            symbolId: "circled_dot",
+            symbolNameHi: "बिंदु वृत्त (केंद्र बिंदु गोला)",
+            symbolNameEn: "Circled Dot • 56Z / PQR",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (बिंदु वृत्त सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "BDACDACBABAADADABACABABAADBDACDDCDDBBBDCADDABBADCBBCBDADAABACCCDDACCAAADAADCCDDACABDDBADABDBABBCBCACDCAADDCDBCCBCADBDBAB"
+          },
+          {
+            codeKey: "☑ सही निशान बॉक्स (56Z)",
+            symbolId: "checkbox_tick",
+            symbolNameHi: "सही निशान बॉक्स",
+            symbolNameEn: "Checkbox Tick • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (सही निशान बॉक्स सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "DCCBDBCBCDCACDDBCABCADDADBCBDDDBACBBBCACDBCDCAAABCBCCBAACABBABBDCDCCBCBCDDCBADCBCDBDBBCAACCCAACADDDACBBDADCBACABBDCBDACD"
+          },
+          {
+            codeKey: "✎ पेन (56Z)",
+            symbolId: "outline_pen",
+            symbolNameHi: "पेन (कलम)",
+            symbolNameEn: "Outline Pen • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (पेन (कलम) सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "BCBDDDABABBADDABCCBADBDAADAACBCBBABABCBDBCCBABCACCCCADBAAABDDBBCCDCABAAABDBCACABDABDBCBBACABBDADDBACCACBACDCDBDDBACBCACD"
+          },
+          {
+            codeKey: "⁂ तीन तारे (56Z)",
+            symbolId: "asterism",
+            symbolNameHi: "तीन तारे (त्रितारा)",
+            symbolNameEn: "Three Asterisks • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (तीन तारे (त्रितारा) सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "ABACDCDACDBCDBADDCACDDCDDCBBCCDBDACADCDACABCCBCCCCDAADCBAAACBDCCDADBDADADBBBCCDBBDDDADADDCDADCCBABCADBBDBAACBABDDCADCBAA"
+          },
+          {
+            codeKey: "✂ कैंची (56Z)",
+            symbolId: "scissors",
+            symbolNameHi: "कैंची",
+            symbolNameEn: "Scissors • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (कैंची सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "ABCCBADCCDCABABABBADDBBCBDDDAABDDBBCBCBBABAABDBCABDAADAAACBABCABCBBACACCCADBAABCBDBCCCABDABDCDAADCBBDADBDCDCACBDBCDACACB"
+          },
+          {
+            codeKey: "⊘ कटा वृत्त (56Z)",
+            symbolId: "prohibited_circle",
+            symbolNameHi: "कटा वृत्त (निषेध चिह्न)",
+            symbolNameEn: "Slashed Circle • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (कटा वृत्त (निषेध चिह्न) सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "ABAADABBADABDBDACCAAADABACABDABBADCABACCCDBCBDADABDACDACADAADCCDDACABDBAADBDACDDCDDDBBBDCADBCCADBDDCBACBBDCBCACADABDCBAB"
+          },
+          {
+            codeKey: "※ क्रॉस बिंदु (56Z)",
+            symbolId: "reference_mark",
+            symbolNameHi: "क्रॉस बिंदु (संदर्भ चिह्न)",
+            symbolNameEn: "Reference Mark • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (क्रॉस बिंदु (संदर्भ चिह्न) सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "CCDBDACDBCCBCCAAACBDCCADCDACDADDCACAABACDCCDADBDACCDBBDDAACDBCDDDADBBBADADDCDDCDDCBBBCDAADCBBDBAACBABDBACCBDBCDADABACCDA"
+          },
+          {
+            codeKey: "❦ सजावटी लूप (56Z)",
+            symbolId: "ornamental_flourish",
+            symbolNameHi: "सजावटी लूप",
+            symbolNameEn: "Ornamental Swirl • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (सजावटी लूप सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "CBABCACCCCADBAAABDBCAAABDDBBCCDCABABABBADDCABDABDCBCBBABBCBBACABDAADAAABCBDBCABCCBADBBCBDDDADBCBCDDCADABCDCAADBDCBCDCAAB"
+          },
+          {
+            codeKey: "◈ हीरा बिंदु (56Z)",
+            symbolId: "diamond_dot",
+            symbolNameHi: "हीरा बिंदु",
+            symbolNameEn: "Diamond with Dot • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (हीरा बिंदु सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "BCCBAADDCCBDBCDADBCBCBCDDCBADCBCDBDBCAACCCDDBACBDCDCAAABBBCACDBDBCABCAABBABBBCDCCBCDBCDCACDCBACACDAADDBDDBCACABABCCBDDAD"
+          },
+          {
+            codeKey: "🖌 पेंट ब्रश (56Z)",
+            symbolId: "paintbrush",
+            symbolNameHi: "पेंट ब्रश",
+            symbolNameEn: "Paintbrush • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (पेंट ब्रश सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "AACBDCADADBBBCBCCBCCCCCDBDACACDBCDBADDCACDDADDCDAADCDACACDADBDACDAADCBCDBBDDDABACDCDDCDDCBBABABDBDBAACBDBCDABACCAADCBACD"
+          },
+          {
+            codeKey: "☒ क्रॉस बॉक्स (56Z)",
+            symbolId: "boxed_cross",
+            symbolNameHi: "क्रॉस बॉक्स",
+            symbolNameEn: "Boxed Cross • 56Z",
+            status: "READY",
+            releaseNote: "✅ 2 Dec Shift 1 • Code 56Z (क्रॉस बॉक्स सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "CDDCDDDDABBADCABACCCDBBBDCADDABACABBDACDACDACCAAADDACABDBABAADAADAADCCBADABDBBAADBDABBCBDADAADCBDBCCADBDCBAACCCBBDDAABBC"
+          }
+        ])
       },
       dec2_s2: {
         label: "2 Dec — Shift 2 (Evening) • Code: K1K2",
@@ -1597,7 +1882,7 @@
         symbolId: "left_arrow",
         pdfFile: "./CET_02_Dec_Shift2_K1K2_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("K1K2", {
+        codes: buildShift12Symbols("K1K2", {
           codeKey: "← बायां तीर (K1K2)",
           symbolId: "left_arrow",
           symbolNameHi: "बायां तीर",
@@ -1613,7 +1898,7 @@
         symbolId: "open_hand",
         pdfFile: "./CET_03_Dec_Shift1_X16Y_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("X16Y", {
+        codes: buildShift12Symbols("X16Y", {
           codeKey: "🖐 खुली हथेली (X16Y)",
           symbolId: "open_hand",
           symbolNameHi: "खुली हथेली",
@@ -1629,7 +1914,7 @@
         symbolId: "eight_flower",
         pdfFile: "./CET_03_Dec_Shift2_9KK_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift24Symbols("9KK", {
+        codes: buildShift12Symbols("9KK", {
           codeKey: "❋ आठ-पंखुड़ी फूल (9KK)",
           symbolId: "eight_flower",
           symbolNameHi: "आठ-पंखुड़ी फूल",
@@ -2220,7 +2505,11 @@
         candidateName: omrState.candidateName,
         rollNumber: omrState.rollNumber,
         shiftLabel: sh.label,
+        shiftPaperCode: sh.paperCode || "SET",
         paperCode: omrState.paperCode,
+        symbolId: codeObj.symbolId || "pending_slot",
+        symbolNameHi: codeObj.symbolNameHi || omrState.paperCode,
+        symbolNameEn: codeObj.symbolNameEn || "",
         totalQuestions: sh.totalQuestions,
         correct, wrong, multi, eSafe, blank,
         obtained, maxMarks, pct, blankPct, disqualified, isQualified, rows
@@ -2509,8 +2798,8 @@
           <div class="field-block" style="margin-bottom:4px;">
             <div class="field-head">
               <span class="field-badge-icon">${ICONS.doc}</span>
-              <label class="field-label">4. बुकलेट का Symbol / Icon चुनें (24 में से)</label>
-              <span class="shift-code-pill">Code: ${escHtml(sh.paperCode || "SET")}</span>
+              <label class="field-label">4. बुकलेट का Symbol / Icon चुनें (12 में से)</label>
+              <span class="shift-code-pill">Code: ${escHtml(sh.paperCode || "SET")}</span><span class="shift-live-pill ${codeKeys.filter(k => sh.codes[k].status === 'READY').length === 12 ? 'complete' : ''}">${codeKeys.filter(k => sh.codes[k].status === "READY").length}/12 Live</span>
             </div>
             ${(() => {
               const readyEntries = codeKeys.filter(k => sh.codes[k].status === "READY");
@@ -2532,7 +2821,7 @@
               const extraList = omrState.shiftId === "demo_test" ? readyEntries.slice(2) : pendingEntries;
               const moreBtn = extraList.length ? `
                 <button type="button" class="sym-more-toggle" onclick="toggleShowAllSymbols()">
-                  <span>${omrState.shiftId === "demo_test" ? `बाकी ${extraList.length} डेमो सिंबल स्लॉट` : `बाकी ${extraList.length} सिंबल स्लॉट (Coming Soon • ${readyEntries.length}/24 Live)`}</span>
+                  <span>${omrState.shiftId === "demo_test" ? `बाकी ${extraList.length} डेमो सिंबल स्लॉट` : `बाकी ${extraList.length} सिंबल स्लॉट (Coming Soon • ${readyEntries.length}/12 Live)`}</span>
                   <span>${omrState.showAllSymbols ? "▲ छिपाएं" : "▼ देखें"}</span>
                 </button>
                 ${omrState.showAllSymbols ? `<div class="sym-pending-grid">
@@ -2755,6 +3044,10 @@
       const acc = totalAttempted > 0 ? ((r.correct / totalAttempted) * 100).toFixed(1) : "0.0";
       const posMarks = (r.correct * 2).toFixed(2);
       const negMarks = ((r.wrong + r.multi + r.blank) * (2 / 3)).toFixed(2);
+      const symSvg = BOOKLET_SYMBOL_SVGS[r.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
+      const shiftCode = r.shiftPaperCode || "SET";
+      const symNameHi = r.symbolNameHi || r.paperCode || "";
+      const symNameEn = r.symbolNameEn || "";
 
       const statusTitle = r.disqualified
         ? "⚠️ DISQUALIFIED (अयोग्य — >10% खाली प्रश्न)"
@@ -2764,41 +3057,71 @@
         : (r.isQualified
             ? `बधाई हो! आपने न्यूनतम 40% अंक (${r.pct.toFixed(2)}%) और RSSB 10% E-Option नियम दोनों पास कर लिए हैं।`
             : `न्यूनतम 40% अंक (96.00 / 240) आवश्यक हैं। आपका स्कोर ${r.obtained.toFixed(2)} / ${r.maxMarks} (${r.pct.toFixed(2)}%) रहा।`);
-      const statusBg = r.isQualified ? "linear-gradient(90deg,#059669,#10b981)" : "linear-gradient(90deg,#dc2626,#e11d48)";
+      const statusBg = r.isQualified ? "#059669" : "#DC2626";
 
       sheet.innerHTML = `
-        <div style="max-width:740px;margin:0 auto;border:2px solid #0f172a;border-radius:16px;overflow:hidden;background:#ffffff;">
-          <div style="background:linear-gradient(120deg,#07163B 0%,#1E3A8A 60%,#BE123C 100%);color:#ffffff;padding:18px 22px;text-align:center;">
-            <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;font-weight:800;">SELF-EVALUATION • OMR RESULT SUMMARY</div>
-            <div style="font-size:22px;font-weight:900;margin-top:4px;">RSSB CET (12th Level) — OMR Scorecard</div>
-            <div style="font-size:12px;color:#e2e8f0;margin-top:4px;">Date: ${todayStr} &nbsp;|&nbsp; Marking: +2 Correct, -1/3 (-0.67) Wrong &amp; Blank, 0 for E</div>
+        <div style="max-width:740px;margin:0 auto;border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;background:#ffffff;box-shadow:none;">
+          <div style="background:#0F172A;color:#ffffff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <div style="font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#93C5FD;font-weight:800;">SELF-EVALUATION • OMR RESULT SUMMARY</div>
+              <div style="font-size:20px;font-weight:900;margin-top:3px;">RSSB CET (12th Level) — OMR Scorecard</div>
+              <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">Date: ${todayStr} &nbsp;|&nbsp; +2 Correct &bull; -2/3 Wrong &amp; Blank &bull; 0 for E</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#0f172a;padding:8px 12px;border-radius:12px;border:1.5px solid #e2e8f0;flex-shrink:0;">
+              <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1.5px solid #0f172a;border-radius:9px;color:#0f172a;">
+                <span style="width:24px;height:24px;display:inline-flex;">${symSvg}</span>
+              </div>
+              <div style="text-align:left;line-height:1.25;">
+                <div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Paper Code</div>
+                <div style="font-size:16px;font-weight:900;color:#1d4ed8;letter-spacing:0.5px;">${escHtml(shiftCode)}</div>
+              </div>
+            </div>
           </div>
 
-          <div style="background:${statusBg};color:#ffffff;padding:12px 18px;text-align:center;">
-            <div style="font-size:18px;font-weight:900;letter-spacing:0.4px;">${statusTitle}</div>
-            <div style="font-size:12px;opacity:0.95;margin-top:3px;">${statusSub}</div>
+          <div style="background:${statusBg};color:#ffffff;padding:11px 18px;text-align:center;">
+            <div style="font-size:17px;font-weight:900;letter-spacing:0.3px;">${statusTitle}</div>
+            <div style="font-size:11.5px;opacity:0.95;margin-top:2px;">${statusSub}</div>
           </div>
 
           <div style="padding:18px 22px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;">
-              <div><span style="color:#64748b;font-weight:700;">Candidate Name:</span><br/><strong style="font-size:14px;color:#0f172a;">${escHtml(r.candidateName)}</strong></div>
-              <div><span style="color:#64748b;font-weight:700;">Roll Number:</span><br/><strong style="font-size:14px;color:#0f172a;">${escHtml(r.rollNumber)}</strong></div>
-              <div><span style="color:#64748b;font-weight:700;">Exam Shift:</span><br/><strong style="color:#0369a1;">${escHtml(r.shiftLabel)}</strong></div>
-              <div><span style="color:#64748b;font-weight:700;">Paper Code:</span><br/><strong style="color:#be123c;">${escHtml(r.paperCode)}</strong></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;">
+              <div>
+                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Candidate Name</span><br/>
+                <strong style="font-size:14px;color:#0f172a;">${escHtml(r.candidateName)}</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Roll Number</span><br/>
+                <strong style="font-size:14px;color:#0f172a;">${escHtml(r.rollNumber)}</strong>
+              </div>
+              <div>
+                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Exam Shift &amp; Paper Code</span><br/>
+                <strong style="color:#0369a1;">${escHtml(r.shiftLabel)}</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#ffffff;border:1.5px solid #0f172a;border-radius:9px;color:#0f172a;flex-shrink:0;">
+                  <span style="width:24px;height:24px;display:inline-flex;">${symSvg}</span>
+                </div>
+                <div style="min-width:0;">
+                  <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Booklet Symbol &amp; Code</span><br/>
+                  <strong style="color:#be123c;font-size:13px;">${escHtml(symNameHi)}</strong>
+                  <span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:800;">${escHtml(shiftCode)}</span>
+                  ${symNameEn ? `<div style="font-size:10.5px;color:#64748b;margin-top:1px;">${escHtml(symNameEn)}</div>` : ""}
+                </div>
+              </div>
             </div>
 
             <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:16px;text-align:center;">
-              <div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;border-radius:14px;padding:14px 10px;">
+              <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:14px 10px;">
                 <div style="font-size:11px;font-weight:800;color:#b45309;text-transform:uppercase;">Final Score</div>
                 <div style="font-size:28px;font-weight:900;color:#0f172a;margin-top:2px;">${r.obtained.toFixed(2)}</div>
                 <div style="font-size:11.5px;color:#78350f;font-weight:700;">out of ${r.maxMarks}.00</div>
               </div>
-              <div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #0ea5e9;border-radius:14px;padding:14px 10px;">
+              <div style="background:#f0f9ff;border:1.5px solid #0ea5e9;border-radius:12px;padding:14px 10px;">
                 <div style="font-size:11px;font-weight:800;color:#0369a1;text-transform:uppercase;">Percentage</div>
                 <div style="font-size:28px;font-weight:900;color:#0369a1;margin-top:2px;">${r.pct.toFixed(2)}%</div>
                 <div style="font-size:11.5px;color:#0c4a6e;font-weight:700;">Min Qualifying: 40%</div>
               </div>
-              <div style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:2px solid #8b5cf6;border-radius:14px;padding:14px 10px;">
+              <div style="background:#f5f3ff;border:1.5px solid #8b5cf6;border-radius:12px;padding:14px 10px;">
                 <div style="font-size:11px;font-weight:800;color:#6d28d9;text-transform:uppercase;">Accuracy</div>
                 <div style="font-size:28px;font-weight:900;color:#6d28d9;margin-top:2px;">${acc}%</div>
                 <div style="font-size:11.5px;color:#4c1d95;font-weight:700;">Attempted: ${totalAttempted}/${r.totalQuestions}</div>
@@ -2828,7 +3151,7 @@
               </div>
             </div>
 
-            <div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font-size:12px;color:#334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:12px;color:#334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
               <span><strong>कुल प्रश्न:</strong> ${r.totalQuestions}</span>
               <span><strong>सकारात्मक अंक:</strong> <span style="color:#059669;font-weight:800;">+${posMarks}</span></span>
               <span><strong>कुल कटौती (-1/3):</strong> <span style="color:#dc2626;font-weight:800;">-${negMarks}</span></span>
