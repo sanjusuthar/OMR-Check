@@ -765,7 +765,17 @@
           }
         })
       },
-      dec1_s2: { label: "1 Dec — Shift 2 (Evening)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
+      dec1_s2: {
+        label: "1 Dec — Shift 2 (Evening)",
+        totalQuestions: 120,
+        codes: Object.assign(DEFAULT_PENDING_CODES(), {
+          "Master Paper": {
+            status: "READY",
+            releaseNote: "✅ 1 Dec Shift 2 (Master Paper — Booklet 601P) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "ABAADACCDDACADBDBACCCDDCCACABDBCACDADCBADCDBABDDCCCBDDCBADDDCBAACDADDBABBACBBCDDBBDCAACDDDDBCBBDCADCAADDADCDADAADACBDCCA"
+          }
+        })
+      },
       dec2_s1: { label: "2 Dec — Shift 1 (Morning)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
       dec2_s2: { label: "2 Dec — Shift 2 (Evening)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
       dec3_s1: { label: "3 Dec — Shift 1 (Morning)", totalQuestions: 120, codes: DEFAULT_PENDING_CODES() },
