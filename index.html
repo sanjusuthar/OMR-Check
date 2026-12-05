@@ -1497,6 +1497,11 @@
       diamond_dot: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"><polygon points="14,3.5 24.5,14 14,24.5 3.5,14"/><polygon points="14,10.8 17.2,14 14,17.2 10.8,14" fill="currentColor" stroke="none"/></svg>`,
       paintbrush: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 4.5 C21 7 15.5 12.2 12.2 15.2 L10.2 13.2 C13.2 9.9 18.5 4.5 23.5 4.5 Z"/><path d="M10.2 13.2 L12.2 15.2 L10.4 17.2 L8.2 15.0 Z" fill="currentColor"/><path d="M8.4 15.2 C6.2 16 5.2 18.2 4.5 22.8 C8.5 22 10.5 20.2 10.6 17.2 Z" fill="currentColor"/></svg>`,
       boxed_cross: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="19" height="19" rx="1.5"/><line x1="9" y1="9" x2="19" y2="19"/><line x1="19" y1="9" x2="9" y2="19"/></svg>`,
+      bow_arrow_left: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5.5 C11 6.5 6.5 11 6.5 14 C6.5 17 11 21.5 21 22.5"/><path d="M12.5 8.5 L6.5 14 L12.5 19.5"/><line x1="6.5" y1="14" x2="18.5" y2="14"/><path d="M22.5 10.5 A4 4 0 0 0 22.5 17.5"/><circle cx="22.5" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      four_corner_motif: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="14" cy="14" r="3"/><polygon points="5,5 12,7 7,12"/><polygon points="23,5 16,7 21,12"/><polygon points="5,23 12,21 7,16"/><polygon points="23,23 16,21 21,16"/><circle cx="14" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="20.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.5" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="20.5" cy="14" r="1.1" fill="currentColor" stroke="none"/></svg>`,
+      baroque_circle: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="8.2"/><path d="M14 9.5 C16.5 9.5 18 11.5 17 13.8 C16 16 12.5 16.5 11.5 14.5 C10.8 13 12 11.8 13.5 12.3"/><path d="M14 18.5 C11.5 18.5 10 16.8 10.8 14.8"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="21" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="7" cy="21" r="1.6" fill="currentColor" stroke="none"/><circle cx="21" cy="21" r="1.6" fill="currentColor" stroke="none"/></svg>`,
+      crescent_chevron: `<svg viewBox="0 0 28 28" fill="currentColor"><path d="M19.5 4.5 C12.5 7 8 10.5 6 14 C8 17.5 12.5 21 19.5 23.5 C15 19.5 12.5 16.8 12.5 14 C12.5 11.2 15 8.5 19.5 4.5 Z"/><path d="M22.5 7.5 C17.5 9.5 14.8 11.8 13.8 14 C14.8 16.2 17.5 18.5 22.5 20.5 C19.2 17.8 17.5 15.8 17.5 14 C17.5 12.2 19.2 10.2 22.5 7.5 Z"/></svg>`,
+      blossom_leaves: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="10.5" r="2.1"/><circle cx="14" cy="6.2" r="2.2"/><circle cx="18" cy="9.2" r="2.2"/><circle cx="16.5" cy="13.5" r="2.2"/><circle cx="11.5" cy="13.5" r="2.2"/><circle cx="10" cy="9.2" r="2.2"/><line x1="14" y1="15.5" x2="14" y2="23.5"/><path d="M14 22.5 C9.5 22 7 19.5 7 16.5 C10.5 16.8 13 18.8 14 22.5 Z"/><path d="M14 22.5 C18.5 22 21 19.5 21 16.5 C17.5 16.8 15 18.8 14 22.5 Z"/></svg>`,
       pending_slot: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4"/>
       </svg>`
@@ -1914,15 +1919,62 @@
         symbolId: "eight_flower",
         pdfFile: "./CET_03_Dec_Shift2_9KK_Highlighted.pdf",
         totalQuestions: 120,
-        codes: buildShift12Symbols("9KK", {
-          codeKey: "❋ आठ-पंखुड़ी फूल (9KK)",
-          symbolId: "eight_flower",
-          symbolNameHi: "आठ-पंखुड़ी फूल",
-          symbolNameEn: "Eight-Petal Flower • Code 9KK",
-          status: "READY",
-          releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (आठ-पंखुड़ी फूल सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
-          key: "DCCCBDCDBADCCDDCADDCDCDACDABDCDCDCCCDDCADDACBACBACDDAAAACDDABDAADDCACDBABCDADDBDBAACCDDCBABDBDADDCCBAAAABDDDDCBBAADCABCC"
-        })
+        codes: buildShift12Symbols("9KK", [
+          {
+            codeKey: "❋ आठ-पंखुड़ी फूल (9KK)",
+            symbolId: "eight_flower",
+            symbolNameHi: "आठ-पंखुड़ी फूल",
+            symbolNameEn: "Eight-Petal Flower • Code 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (आठ-पंखुड़ी फूल सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "DCCCBDCDBADCCDDCADDCDCDACDABDCDCDCCCDDCADDACBACBACDDAAAACDDABDAADDCACDBABCDADDBDBAACCDDCBABDBDADDCCBAAAABDDDDCBBAADCABCC"
+          },
+          {
+            codeKey: "🏹 धनुष चाप (9KK)",
+            symbolId: "bow_arrow_left",
+            symbolNameHi: "धनुष चाप (बायां तीर चाप)",
+            symbolNameEn: "Bow & Crescent Arrow • 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (धनुष चाप (बायां तीर चाप) सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "ACDDDBACBADCBDDCCCCBCBCACDDCCABDDCBCCCDADCDACBAADBCCBCCABDBCBBCBCDDBBACDBDBBBCDCBCCBCDBCBABCCDBDCACCABDBBAADCDDCBACDBDCA"
+          },
+          {
+            codeKey: "❖ चार-कोना चौक (9KK)",
+            symbolId: "four_corner_motif",
+            symbolNameHi: "चार-कोना पुष्प चौक",
+            symbolNameEn: "Four-Corner Motif • 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (चार-कोना पुष्प चौक सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "BAADBACBCCBDCADDADADDCABDACBDDADBBCCDBCCBADBABCCDCCBDACDBDBDAACDCBDDACCADDADCBCAADCCADADCDBCCCADDDACDADADDDADACDCCACDDDA"
+          },
+          {
+            codeKey: "❂ सजावटी चक्र (9KK)",
+            symbolId: "baroque_circle",
+            symbolNameHi: "सजावटी वृत्त चक्र",
+            symbolNameEn: "Ornamental Swirl Circle • 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (सजावटी वृत्त चक्र सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "CCDDACBCDBCDCABDCACCDCCBDACADCBBCCBDDCBDCCACBBBDDBCBCDCBABBBADCBCBCCCCDCAAACBBDBCBBBDDDDCBCBCDACDDDCAAACCCDCBBDBADACBBDA"
+          },
+          {
+            codeKey: "❮ वक्र बायां कोण (9KK)",
+            symbolId: "crescent_chevron",
+            symbolNameHi: "वक्र बायां कोण",
+            symbolNameEn: "Curved Left Chevron • 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (वक्र बायां कोण सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "DCCBBBBAADCDCCABBACBADBCDABABBBABBBCACCCABABCBBBDCDCDABBDBCCAACAADBBBBBAABADACABBABBCBBADBCADCAACABCCCAAACBDDDCBDCBABACD"
+          },
+          {
+            codeKey: "❀ पत्तीदार फूल (9KK)",
+            symbolId: "blossom_leaves",
+            symbolNameHi: "पत्तीदार फूल",
+            symbolNameEn: "Blossom with Leaves • 9KK",
+            status: "READY",
+            releaseNote: "✅ 3 Dec Shift 2 • Code 9KK (पत्तीदार फूल सिंबल) क्रॉस-वेरिफाइड Answer Key लाइव है! (अंतिम पुष्टि RSSB आधिकारिक कुंजी से करें।)",
+            key: "AAAADBCBDDAABBBDDDDDBCAABBBABCCDADCACAACDDDAACABBDABABBDAACDADAADAABADBADAABDDBADABCADCBBCDADCAAABDADBCACCDDBBBBDDCAACAB"
+          }
+        ])
       },
       demo_test: {
         label: "🧪 Demo Shift (Scanner व Result टेस्ट करने के लिए)",
