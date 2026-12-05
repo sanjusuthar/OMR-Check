@@ -847,15 +847,18 @@
       border-radius: 14px; padding: 10px 10px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
       flex-shrink: 0; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      text-decoration: none;
     }
     .tg-qr-svg { width: 118px; height: 118px; display: block; }
     .tg-qr-handle {
       font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
       color: #111111; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-decoration: none;
     }
-    @media (max-width: 560px) {
-      .tg-card { flex-direction: column; align-items: stretch; text-align: left; }
-      .tg-qr-box { align-self: center; }
+    .tg-qr-hint { display: inline; }
+    @media (max-width: 768px) {
+      .tg-card { padding: 14px 16px; gap: 12px; }
+      .tg-qr-box, .tg-qr-hint { display: none !important; }
     }
     @media print { .tg-pill-btn, .tg-card { display: none !important; } }
 
@@ -1242,7 +1245,6 @@
         label: "1 Dec — Shift 1 (Morning) • Code: D347",
         paperCode: "D347",
         symbolId: "loop_square",
-        pdfFile: "./CET_01_Dec_Shift1_D347_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("D347", [
           {
@@ -1383,7 +1385,6 @@
         label: "1 Dec — Shift 2 (Evening) • Code: 601P",
         paperCode: "601P",
         symbolId: "left_triangle",
-        pdfFile: "./CET_01_Dec_Shift2_601P_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("601P", [
           {
@@ -1524,7 +1525,6 @@
         label: "2 Dec — Shift 1 (Morning) • Code: 56Z",
         paperCode: "56Z",
         symbolId: "circled_dot",
-        pdfFile: "./CET_02_Dec_Shift1_56Z_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("56Z", [
           {
@@ -1665,7 +1665,6 @@
         label: "2 Dec — Shift 2 (Evening) • Code: K1K2",
         paperCode: "K1K2",
         symbolId: "left_arrow",
-        pdfFile: "./CET_02_Dec_Shift2_K1K2_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("K1K2", [
           {
@@ -1806,7 +1805,6 @@
         label: "3 Dec — Shift 1 (Morning) • Code: X16Y",
         paperCode: "X16Y",
         symbolId: "open_hand",
-        pdfFile: "./CET_03_Dec_Shift1_X16Y_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("X16Y", [
           {
@@ -1947,7 +1945,6 @@
         label: "3 Dec — Shift 2 (Evening) • Code: 9KK",
         paperCode: "9KK",
         symbolId: "eight_flower",
-        pdfFile: "./CET_03_Dec_Shift2_9KK_Highlighted.pdf",
         totalQuestions: 120,
         codes: buildShift12Symbols("9KK", [
           {
@@ -3173,14 +3170,6 @@
             <span>${escHtml(codeObj.releaseNote)}</span>
           </div>
 
-          ${sh.pdfFile ? `
-            <div class="pdf-bar">
-              <span class="t">${ic("file", 18)} ${escHtml(sh.paperCode)} का हाइलाइटेड पेपर (PDF)</span>
-              <span class="row-btns">
-                <a class="btn btn-quiet btn-sm" href="${escHtml(sh.pdfFile)}" target="_blank" rel="noopener">${ic("eye", 15)} देखें</a>
-                <a class="btn btn-tint btn-sm" href="${escHtml(sh.pdfFile)}" download>${ic("download", 15)} डाउनलोड</a>
-              </span>
-            </div>` : ""}
           ${codeObj.officialPdfUrl ? `
             <div class="pdf-bar">
               <span class="t">${ic("download", 18)} RSSB ऑफिशियल पेपर (${escHtml(codeObj.symbolNameHi || codeObj.setLabel || sh.paperCode)})</span>
@@ -3198,33 +3187,6 @@
           </div>
           <button type="button" class="btn btn-primary btn-sm ${keyReady ? "" : "is-pending"}" onclick="calculateOmrNow()">सीधा रिज़ल्ट देखें</button>
         </div>` : "";
-
-      /* ---------- Solved paper PDFs ---------- */
-      const pdfEntries = Object.entries(RSSB_OMR_CATALOG).filter(([id, obj]) => obj.pdfFile);
-      const pdfSection = `
-        <section class="card">
-          <div class="card-head" style="margin-bottom:0;">
-            <span class="step-badge">${ic("file", 16, 2.4)}</span>
-            <div>
-              <h2 class="card-title">सभी शिफ्ट के हल किए हुए पेपर (PDF)</h2>
-              <p class="card-sub">हर पेपर में सही उत्तर हरे रंग से हाइलाइट किए गए हैं। सीधे देखें या डाउनलोड करें।</p>
-            </div>
-          </div>
-          <div class="pdf-grid">
-            ${pdfEntries.map(([id, obj]) => {
-              const svg = BOOKLET_SYMBOL_SVGS[obj.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
-              const shortLabel = obj.label.split(" • ")[0];
-              return `<div class="pdf-card">
-                <span class="sym-ico">${svg}</span>
-                <div class="pdf-meta"><div class="pdf-t">${escHtml(shortLabel)}</div><div class="pdf-s">Code: ${escHtml(obj.paperCode)} • 120 प्रश्न</div></div>
-                <span class="row-btns">
-                  <a class="btn btn-quiet btn-sm" href="${escHtml(obj.pdfFile)}" target="_blank" rel="noopener" aria-label="PDF देखें">${ic("eye", 16)}</a>
-                  <a class="btn btn-tint btn-sm" href="${escHtml(obj.pdfFile)}" download aria-label="PDF डाउनलोड करें">${ic("download", 16)} PDF</a>
-                </span>
-              </div>`;
-            }).join("")}
-          </div>
-        </section>`;
 
       /* ---------- Page ---------- */
       const stepDefs = [["जानकारी", "नाम और रोल नंबर"], ["पेपर चुनें", "शिफ्ट और सिंबल"], ["OMR भरें", "गोले या फोटो"], ["रिज़ल्ट", "स्कोर देखें"]];
@@ -3305,7 +3267,6 @@
           </div>
           <div class="col-main">
             ${workHtml}
-            ${pdfSection}
           </div>
         </main>
 
@@ -3320,7 +3281,7 @@
             <div class="tg-info">
               <div class="tg-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2L10 14.7l-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.7-1.3z"/></svg> Official Telegram Channel</div>
               <h2 class="tg-title">CET 12th Level Answer Key &amp; Updates</h2>
-              <p class="tg-desc">ऑफिशियल Answer Key अपडेट्स, पेपर PDF और OMR चेकर की नई जानकारी के लिए Telegram चैनल जॉइन करें या QR कोड स्कैन करें।</p>
+              <p class="tg-desc">ऑफिशियल Answer Key अपडेट्स, पेपर PDF और OMR चेकर की नई जानकारी के लिए Telegram चैनल जॉइन करें<span class="tg-qr-hint"> या QR कोड स्कैन करें</span>।</p>
               <a href="https://t.me/cet_omr_checker" target="_blank" rel="noopener noreferrer" class="tg-join-btn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2L10 14.7l-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.7-1.3z"/></svg> Join @cet_omr_checker
               </a>
