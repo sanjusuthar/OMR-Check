@@ -2,890 +2,765 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RSSB CET (12th Level) — OMR Sheet Checker</title>
-  <meta name="theme-color" content="#F6F7F9" />
+  <meta name="theme-color" content="#F2F3FA" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       RSSB CET OMR Checker — design system
+       Paper + indigo ink, marigold for the "E" (safe) bubble.
+       Light is default; dark applies when body lacks .light-theme.
+       ============================================================ */
     :root {
-      --bg-top: #040B20;
-      --bg-mid: #08163A;
-      --bg-bot: #030714;
-      --card: rgba(12, 26, 62, 0.88);
-      --card-solid: #0C1A3E;
-      --input-bg: rgba(5, 14, 38, 0.72);
-      --rose: #E11D48;
-      --sky: #0EA5E9;
-      --blue: #2563EB;
-      --cyan: #38BDF8;
-      --gold: #F59E0B;
-      --yellow: #FACC15;
-      --green: #10B981;
-      --red: #EF4444;
-      --purple: #8B5CF6;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: rgba(56, 189, 248, 0.28);
-      --glow-blue: 0 8px 30px rgba(14, 165, 233, 0.16);
-      --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+      --paper: #F2F3FA;
+      --dot: rgba(42, 59, 158, 0.07);
+      --surface: #FFFFFF;
+      --surface-2: #F6F7FC;
+      --surface-3: #E9ECF8;
+      --ink: #141A3C;
+      --ink-2: #434B75;
+      --ink-3: #6A7197;
+      --line: #E0E3F1;
+      --line-2: #C6CBE4;
+      --primary: #2A3B9E;
+      --primary-h: #202F85;
+      --on-primary: #FFFFFF;
+      --primary-tint: #E9ECFB;
+      --primary-line: #BCC4F0;
+      --link: #2A3B9E;
+      --mari: #F0A500;
+      --mari-tint: #FFF3D1;
+      --mari-line: #F2D07C;
+      --mari-ink: #7A5200;
+      --ok: #12805C;
+      --ok-tint: #E3F5EC;
+      --ok-line: #A6DCC5;
+      --bad: #C43A33;
+      --bad-tint: #FCEBE9;
+      --bad-line: #EFB6B1;
+      --head-bg: #1B2563;
+      --focus: #F0A500;
+      --sh-1: 0 1px 2px rgba(20, 26, 60, 0.05), 0 8px 24px rgba(20, 26, 60, 0.06);
+      --sh-2: 0 2px 4px rgba(20, 26, 60, 0.08), 0 18px 44px rgba(20, 26, 60, 0.16);
+      --r-lg: 22px;
+      --r-md: 16px;
+      --r-sm: 12px;
+      --bar-h: 68px;
     }
+    body:not(.light-theme) {
+      --paper: #0B0F29;
+      --dot: rgba(140, 155, 255, 0.07);
+      --surface: #131947;
+      --surface-2: #1A2155;
+      --surface-3: #232B68;
+      --ink: #EEF0FF;
+      --ink-2: #B4BAE0;
+      --ink-3: #8991BE;
+      --line: #262F6B;
+      --line-2: #36408A;
+      --primary: #5B6CF2;
+      --primary-h: #6F7EF5;
+      --primary-tint: #1F2870;
+      --primary-line: #3C49A8;
+      --link: #A3AEFF;
+      --mari-tint: #3A2E0C;
+      --mari-line: #7A5E14;
+      --mari-ink: #F7C95A;
+      --ok: #3FD6A0;
+      --ok-tint: #0F3B33;
+      --ok-line: #1F6B58;
+      --bad: #FF8A82;
+      --bad-tint: #43191F;
+      --bad-line: #80323A;
+      --head-bg: #0F1550;
+      --sh-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+      --sh-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background:
-        radial-gradient(circle at 18% 8%, rgba(37, 99, 235, 0.24), transparent 42%),
-        radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.16), transparent 38%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
-      color: var(--text);
+      font-family: "Anek Devanagari", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+      background-size: 22px 22px;
       min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    body.light-theme {
-      --bg-top: #EFF6FF;
-      --bg-mid: #F8FAFC;
-      --bg-bot: #E2E8F0;
-      --card: rgba(255, 255, 255, 0.96);
-      --card-solid: #FFFFFF;
-      --input-bg: #F8FAFC;
-      --text: #0F172A;
-      --muted: #475569;
-      --cyan: #0284C7;
-      --border: rgba(37, 99, 235, 0.18);
-      --glow-blue: 0 8px 24px rgba(37, 99, 235, 0.10);
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
-    }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .num { font-variant-numeric: tabular-nums; }
 
     .app-shell {
-      max-width: 660px;
+      max-width: 1200px;
       margin: 0 auto;
-      min-height: 100vh;
-      padding: 12px 14px 36px 14px;
+      padding: 12px 14px 48px;
     }
 
-    /* Modern Hero Header */
-    .hero-banner {
+    /* ---------- Masthead ---------- */
+    .masthead {
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
-      padding: 16px 16px 18px;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, #071947 0%, #10327D 52%, #0A2057 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.38);
-      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
+      background: var(--head-bg);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 18px 18px 18px;
+      box-shadow: var(--sh-2);
     }
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #F59E0B 0%, #FACC15 28%, #0EA5E9 65%, #10B981 100%);
+    .mast-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 46px; height: 46px; flex: none;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid; place-items: center;
     }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .mast-title { font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+    .mast-sub {
+      position: relative; z-index: 1;
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 44ch;
     }
-    .hero-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .hero-icon-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.45));
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
-    }
-    .hero-title {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-    .hero-title .gold { color: #FACC15; }
-    .hero-sub {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: #CBD5E1;
-      font-weight: 600;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .hero-rule-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      color: #E2E8F0;
-    }
-    .theme-pill-btn {
-      background: rgba(255, 255, 255, 0.13);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 99px;
-      padding: 7px 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .icon-btn {
+      flex: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 38px; padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff;
+      font-size: 13px; font-weight: 600;
       transition: background 0.15s ease;
     }
-    .theme-pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* Modern Glass Cards */
-    .card-box {
-      background: var(--card);
-      border: 1.2px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-    }
-    .card-box.form-card {
-      padding-top: 26px;
-      margin-top: 8px;
-    }
-    .floating-pill-title {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, #0284C7 0%, #2563EB 100%);
-      color: #FFFFFF;
-      padding: 6px 18px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 800;
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .rule-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .rule-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px; font-weight: 500;
       white-space: nowrap;
-      border: 1.5px solid rgba(186, 230, 253, 0.55);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.42);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
     }
+    .rule-chip b { color: #FFD36B; font-weight: 700; margin-left: 3px; }
+    .mini-omr { display: none; position: absolute; right: 28px; bottom: 14px; pointer-events: none; z-index: 0; }
+    .mini-omr svg { width: 138px; height: auto; display: block; }
 
-    /* Field Labels & Recessed Icon Inputs */
-    .field-block {
-      margin-bottom: 12px;
+    /* ---------- How it works ---------- */
+    .how {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-1);
     }
-    .field-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+    .how > summary {
+      list-style: none;
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px;
+      font-weight: 700; font-size: 15px;
+      cursor: pointer;
+      min-height: 52px;
     }
-    .field-badge-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563EB, #0EA5E9);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
-    }
-    .field-label {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .input-wrap {
+    .how > summary::-webkit-details-marker { display: none; }
+    .how > summary .chev { margin-left: auto; transition: transform 0.2s ease; color: var(--ink-3); }
+    .how[open] > summary .chev { transform: rotate(180deg); }
+    .how-body { padding: 0 16px 18px; }
+    .how-grid { display: grid; gap: 22px; }
+    .how-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+    .how-steps { list-style: none; counter-reset: s; display: grid; gap: 10px; }
+    .how-steps li {
+      counter-increment: s;
       position: relative;
-      display: flex;
-      align-items: center;
+      padding-left: 38px;
+      font-size: 14px; line-height: 1.6; color: var(--ink-2);
     }
-    .input-lead-icon {
-      position: absolute;
-      left: 12px;
-      color: var(--cyan);
-      display: inline-flex;
-      pointer-events: none;
-      opacity: 0.9;
+    .how-steps li::before {
+      content: counter(s);
+      position: absolute; left: 0; top: 0;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--primary-tint); color: var(--link);
+      font-weight: 800; font-size: 13px;
+      display: grid; place-items: center;
     }
-    .input {
-      width: 100%;
-      padding: 11px 12px 11px 38px;
-      border-radius: 12px;
-      border: 1.2px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .input:focus {
-      border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
-    }
-    select.input {
-      cursor: pointer;
-    }
-
-    /* Booklet Symbol / Icon Picker UI (6 Codes x 12 Symbols = 72 Sets) */
-    .shift-code-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: auto;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      color: var(--cyan);
-    }
-    body.light-theme .shift-code-pill {
-      background: #E0F2FE;
-      border-color: #0284C7;
-      color: #0369A1;
-    }
-    .sym-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .sym-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 11px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .sym-card.live-wide {
-      grid-column: 1 / -1;
-    }
-    .sym-card:hover {
-      border-color: var(--sky);
-    }
-    .sym-card.active {
-      border-color: var(--green);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.12));
-      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.28);
-    }
-    body.light-theme .sym-card.active {
-      background: linear-gradient(135deg, #ECFDF5, #E0F2FE);
-      border-color: #059669;
-    }
-    .sym-card.pending-card {
-      opacity: 0.78;
-      padding: 7px 9px;
-      gap: 7px;
-    }
-    .sym-card.pending-card.active {
-      opacity: 1;
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.16);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
-    }
-    .sym-icon-box {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0F172A;
-      border: 1.5px solid rgba(148, 163, 184, 0.45);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-    }
-    .sym-card.pending-card .sym-icon-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(148, 163, 184, 0.16);
-      color: var(--muted);
-      box-shadow: none;
-    }
-    .sym-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .sym-title {
-      font-size: 13px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .sym-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-    .sym-badge {
-      flex-shrink: 0;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-    }
-    .sym-badge.ready {
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(16, 185, 129, 0.6);
-      color: var(--green);
-    }
-    body.light-theme .sym-badge.ready {
-      background: #D1FAE5;
-      color: #047857;
-    }
-    .sym-badge.pending {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold);
-    }
-    .sym-more-toggle {
-      width: 100%;
-      margin-top: 8px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .sym-more-toggle:hover {
-      border-color: var(--sky);
-      color: var(--cyan);
-    }
-    .sym-pending-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    /* Solved Paper PDFs Download Section */
-    .pdf-quick-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      margin: -4px 0 12px 0;
-      border-radius: 12px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--cyan);
-      flex-wrap: wrap;
-    }
-    body.light-theme .pdf-quick-bar {
-      background: #F0F9FF;
-      border-color: #38BDF8;
-      color: #0369A1;
-    }
-    .pdf-btn-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pdf-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 11px;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .pdf-link-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-    .pdf-link-btn.view {
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(16, 185, 129, 0.6);
-      color: var(--green);
-    }
-    body.light-theme .pdf-link-btn.view {
-      background: #D1FAE5;
-      color: #047857;
-    }
-    .pdf-link-btn.dl {
-      background: linear-gradient(90deg, #0284C7, #2563EB);
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      color: #FFFFFF;
-    }
-    .pdf-library-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    @media (max-width: 460px) {
-      .pdf-library-grid { grid-template-columns: 1fr; }
-    }
-    .pdf-shift-card {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-    }
-    .pdf-shift-card .sym-icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-    }
-    .pdf-shift-meta {
-      flex: 1;
-      min-width: 0;
-    }
-    .pdf-shift-title {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .pdf-shift-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-top: 1px;
-    }
-
-    /* Notice Banner (Gold Pending / Emerald Ready) */
-    .key-pill-notice {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 12px;
-      font-weight: 800;
-      margin: 12px 0;
-      line-height: 1.45;
-    }
-    .key-pill-notice.pending {
-      background: linear-gradient(90deg, rgba(217, 119, 6, 0.24), rgba(245, 158, 11, 0.14));
-      border: 1.5px solid rgba(250, 204, 21, 0.65);
-      color: #FDE047;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
-    }
-    body.light-theme .key-pill-notice.pending {
-      background: #FFFBEB;
-      border-color: #F59E0B;
-      color: #92400E;
-    }
-    .key-pill-notice.ready {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
-      border: 1.5px solid rgba(52, 211, 153, 0.65);
-      color: #6EE7B7;
-    }
-    body.light-theme .key-pill-notice.ready {
-      background: #ECFDF5;
-      border-color: #10B981;
-      color: #065F46;
-    }
-
-    /* Emerald Consent Box */
-    .consent-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 12px 13px;
+    .how-steps li b { color: var(--ink); font-weight: 600; }
+    .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .rule {
+      padding: 10px;
       border-radius: 14px;
-      cursor: pointer;
-      font-size: 11.8px;
-      line-height: 1.5;
-      border: 1.5px solid var(--border);
-      background: rgba(15, 23, 42, 0.35);
-      transition: all 0.2s ease;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
     }
-    body.light-theme .consent-card {
-      background: #F8FAFC;
-    }
-    .consent-card.checked {
-      border-color: #10B981;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(6, 95, 70, 0.18));
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18);
-    }
-    body.light-theme .consent-card.checked {
-      background: #ECFDF5;
-    }
-    .consent-card input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      margin-top: 2px;
-      accent-color: #10B981;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
+    .rule .v { font-size: 20px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .rule .t { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin-top: 3px; }
+    .rule.plus .v { color: var(--ok); }
+    .rule.minus .v { color: var(--bad); }
+    .rule.safe .v { color: var(--mari-ink); }
+    .rule.limit .v { color: var(--link); }
+    .how-note { margin-top: 12px; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+    .how-note b { color: var(--ink); font-weight: 600; }
 
-    /* Modern Dual-Mode Cards */
-    .omr-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+    /* ---------- Progress bar (steps) ---------- */
+    .flow-bar {
+      position: sticky; top: 0; z-index: 30;
+      margin: 14px -14px 0;
+      padding: 10px 14px 8px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
     }
-    .omr-tab-btn {
-      padding: 12px 10px;
-      border-radius: 15px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: left;
-      transition: all 0.18s ease;
+    @supports (background: color-mix(in srgb, red, blue)) {
+      .flow-bar {
+        background: color-mix(in srgb, var(--paper) 86%, transparent);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      }
     }
-    .omr-tab-btn .tab-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      line-height: 1.2;
-      display: block;
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
+    .fs {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: 0;
+      padding: 0 2px;
+      font-size: 12px; font-weight: 600; color: var(--ink-3);
+      line-height: 1.3; text-align: center;
     }
-    .omr-tab-btn .tab-sub {
-      font-size: 10px;
-      font-weight: 600;
-      opacity: 0.85;
-      display: block;
-      margin-top: 2px;
+    .fs:not(:last-child)::after {
+      content: ""; position: absolute; top: 14px; left: calc(50% + 20px); width: calc(100% - 40px); height: 2px;
+      background: var(--line-2); border-radius: 2px;
     }
-    .omr-tab-btn.tab-manual.active {
-      background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
-      border-color: #7DD3FC;
-      color: #FFFFFF;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+    .fs.done:not(:last-child)::after { background: var(--ok); }
+    .fs-dot {
+      position: relative; z-index: 1;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      border: 2px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink-3);
+      font-size: 13px; font-weight: 800;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .omr-tab-btn.tab-photo.active {
-      background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
-      border-color: #F0ABFC;
-      color: #FFFFFF;
-      box-shadow: 0 8px 22px rgba(192, 38, 211, 0.38);
-    }
+    .fs-dot .ck { display: none; }
+    .fs.current { color: var(--ink); }
+    .fs.current .fs-dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 4px var(--primary-tint); }
+    .fs.done { color: var(--ink-2); }
+    .fs.done .fs-dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+    body:not(.light-theme) .fs.done .fs-dot { color: #06281E; }
+    .fs.done .fs-dot .n { display: none; }
+    .fs.done .fs-dot .ck { display: block; }
+    .fs-sub { display: none; font-weight: 500; font-size: 12px; color: var(--ink-3); }
 
-    /* Buttons */
-    .btn-primary {
-      background: linear-gradient(90deg, var(--rose), #BE123C);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
+    .next-hint {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 14px;
       padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.30);
+      border-radius: var(--r-sm);
+      background: var(--mari-tint);
+      border: 1px solid var(--mari-line);
+      color: var(--mari-ink);
+      font-size: 14px; font-weight: 600; line-height: 1.5;
     }
-    .btn-emerald {
-      background: linear-gradient(90deg, #059669, #10B981);
-      color: #fff;
-      border: none;
-      border-radius: 13px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
-    }
-    .btn-sky {
-      background: linear-gradient(90deg, #0284C7, var(--sky));
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: rgba(15, 23, 42, 0.35);
-      color: var(--text);
-      border: 1.3px solid var(--border);
-      border-radius: 99px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    body.light-theme .btn-outline { background: #F8FAFC; }
-    .btn-gold-pill {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
-      color: #FACC15;
-      border: 1.5px solid #F59E0B;
-      border-radius: 99px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    body.light-theme .btn-gold-pill {
-      background: #FFFBEB;
-      color: #B45309;
-    }
+    .next-hint svg { flex: none; }
 
-    /* Live Summary Bar */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .stat-pill {
-      padding: 7px 4px;
-      border-radius: 11px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .stat-pill b { display: block; font-size: 15px; margin-top: 1px; }
+    /* ---------- Layout ---------- */
+    .layout { display: block; }
+    .col-side, .col-main { min-width: 0; }
 
-    .chip-row, .omr-col-pills {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+    /* ---------- Cards ---------- */
+    .card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--sh-1);
+      scroll-margin-top: calc(var(--bar-h) + 10px);
     }
-    .chip {
-      padding: 7px 13px;
-      border-radius: 99px;
-      border: 1.2px solid var(--border);
-      background: var(--input-bg);
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 800;
+    .card-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .step-badge {
+      flex: none; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--primary-tint); color: var(--link);
+      display: grid; place-items: center;
+      font-size: 15px; font-weight: 800;
+    }
+    .card-title { font-size: 18px; font-weight: 700; line-height: 1.4; }
+    .card-sub { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-top: 2px; }
+
+    /* ---------- Form ---------- */
+    .field { margin-bottom: 18px; }
+    .lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; color: var(--ink); }
+    .lbl .opt { font-weight: 500; color: var(--ink-3); }
+    .hint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; line-height: 1.55; }
+    .input {
+      width: 100%; height: 50px; padding: 0 14px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px; font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input::placeholder { color: var(--ink-3); opacity: 0.8; }
+    .input:hover { border-color: var(--ink-3); }
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tint); }
+    select.input {
+      appearance: none; -webkit-appearance: none;
+      padding-right: 42px;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236A7197' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
     }
-    .chip.active {
-      background: linear-gradient(90deg, #0284C7, #2563EB);
-      border-color: #7DD3FC;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    .consent {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px;
+      border: 1.5px solid var(--line-2);
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 13.5px; line-height: 1.7; color: var(--ink-2);
+      transition: background 0.15s, border-color 0.15s;
     }
+    .consent.checked { border-color: var(--ok); background: var(--ok-tint); color: var(--ink); }
+    .consent input { width: 22px; height: 22px; flex: none; margin-top: 3px; accent-color: var(--ok); cursor: pointer; }
 
-    .omr-canvas-wrap {
+    .divider { height: 1px; background: var(--line); margin: 22px 0; border: 0; }
+
+    /* ---------- Symbol picker ---------- */
+    .sym-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
+    .sym-top .lbl { margin: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: var(--primary-tint); color: var(--link);
+      border: 1px solid var(--primary-line);
+    }
+    .pill.ok { background: var(--ok-tint); color: var(--ok); border-color: var(--ok-line); }
+    .sym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .sym {
       position: relative;
-      width: 100%;
-      background: #04091A;
-      border: 1.5px solid var(--sky);
-      border-radius: 14px;
-      overflow: hidden;
-      touch-action: none;
-      margin: 10px 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      padding: 14px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .omr-canvas-wrap canvas {
+    .sym:hover { border-color: var(--primary-line); background: var(--surface-2); }
+    .sym.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+    .sym.active { border-color: var(--primary); background: var(--primary-tint); box-shadow: 0 0 0 3px var(--primary-tint); }
+    .sym-ico {
+      width: 48px; height: 48px; flex: none;
+      border-radius: 13px;
+      display: grid; place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+      color: var(--ink);
+    }
+    .sym.active .sym-ico { background: var(--surface); border-color: var(--primary); color: var(--link); }
+    .sym-name { font-size: 14px; font-weight: 700; line-height: 1.35; }
+    .sym-en { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+    .sym-tick {
+      position: absolute; top: 10px; right: 10px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); color: var(--on-primary);
+      display: none; place-items: center;
+    }
+    .sym.wide .sym-tick { top: 50%; transform: translateY(-50%); }
+    .sym.active .sym-tick { display: grid; }
+    .more-toggle {
+      width: 100%; margin-top: 10px; min-height: 44px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px dashed var(--line-2); border-radius: var(--r-sm);
+      background: transparent; color: var(--ink-2);
+      font-size: 13.5px; font-weight: 600;
+    }
+    .more-toggle:hover { border-color: var(--primary); color: var(--link); }
+    .sym-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .sym.soon { padding: 10px; gap: 6px; border-style: dashed; opacity: 0.85; }
+    .sym.soon .sym-ico { width: 32px; height: 32px; border-radius: 9px; }
+    .sym.soon .sym-name { font-size: 12px; }
+    .sym.soon .sym-en { font-size: 11px; }
+
+    .notice {
+      display: flex; gap: 10px; align-items: flex-start;
+      margin-top: 14px; padding: 12px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13.5px; line-height: 1.65; font-weight: 500;
+    }
+    .notice svg { flex: none; margin-top: 3px; }
+    .notice.ready { background: var(--ok-tint); border: 1px solid var(--ok-line); color: var(--ink); }
+    .notice.ready svg { color: var(--ok); }
+    .notice.pending { background: var(--mari-tint); border: 1px solid var(--mari-line); color: var(--mari-ink); }
+
+    .pdf-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-top: 12px; padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 600;
+    }
+    .pdf-bar .t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .row-btns { display: inline-flex; gap: 8px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 18px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid transparent;
+      font-size: 15px; font-weight: 700; line-height: 1.2;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 16px -6px var(--primary); }
+    .btn-primary:hover { background: var(--primary-h); }
+    .btn-quiet { background: var(--surface); border-color: var(--line-2); color: var(--ink); }
+    .btn-quiet:hover { background: var(--surface-2); border-color: var(--ink-3); }
+    .btn-tint { background: var(--primary-tint); border-color: var(--primary-line); color: var(--link); }
+    .btn-tint:hover { border-color: var(--primary); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+    .btn.is-pending { opacity: 0.6; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-row > .btn { flex: 1 1 140px; }
+
+    /* ---------- Saved banner ---------- */
+    .saved {
+      margin-top: 16px; padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--ok-tint); border: 1px solid var(--ok-line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .saved-t { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+    .saved-t svg { color: var(--ok); }
+    .saved-s { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.5; }
+
+    /* ---------- Mode switch ---------- */
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .mode {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; min-height: 64px;
+      border: 1.5px solid var(--line-2);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      color: var(--ink-2);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mode:hover { border-color: var(--ink-3); }
+    .mode .m-ico { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--surface-2); display: grid; place-items: center; }
+    .mode .m-t { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .mode .m-s { display: block; font-size: 12px; line-height: 1.35; color: var(--ink-3); margin-top: 1px; }
+    .mode.active { border-color: var(--primary); background: var(--primary-tint); box-shadow: 0 0 0 3px var(--primary-tint); }
+    .mode.active .m-ico { background: var(--primary); color: var(--on-primary); }
+
+    /* ---------- Instructions ---------- */
+    .ins {
       display: block;
-      width: 100%;
-      height: auto;
+      padding: 14px;
+      margin-bottom: 16px;
+      border-radius: var(--r-md);
+      background: var(--primary-tint);
+      border: 1px solid var(--primary-line);
+      font-size: 13.5px; line-height: 1.65; color: var(--ink);
     }
-    .omr-q-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      transition: background 0.25s ease;
+    .ins h4 { display: flex; align-items: center; gap: 8px; }
+    .ins h4 svg { flex: none; color: var(--link); }
+    .ins h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+    .ins ul { padding-left: 20px; display: grid; gap: 3px; color: var(--ink-2); }
+    .ins ul b { color: var(--ink); font-weight: 600; }
+    .only-mobile { display: list-item; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .legend .a { background: var(--primary); }
+    .legend .e { background: var(--mari); }
+    .legend .m { background: var(--bad); }
+    .legend .b { background: transparent; border: 2px solid var(--ink-3); }
+
+    .sub-steps { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .sub-steps span {
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-3);
     }
-    .omr-q-row:last-child { border-bottom: none; }
-    .omr-q-row.doubt { background: rgba(245, 158, 11, 0.13); border-radius: 8px; }
-    .omr-q-row.jump-flash { background: rgba(14, 165, 233, 0.26); border-radius: 8px; }
-    .omr-q-num {
-      width: 40px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--muted);
-      flex-shrink: 0;
+    .sub-steps span.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .sub-steps span.done { background: var(--ok-tint); border-color: var(--ok-line); color: var(--ok); }
+
+    /* ---------- Manual grid ---------- */
+    .sticky-stats {
+      position: sticky; top: calc(var(--bar-h) - 1px); z-index: 12;
+      background: var(--surface);
+      padding: 8px 0 10px;
+      margin-bottom: 4px;
     }
-    .omr-bubbles {
-      display: flex;
-      gap: 8px;
-      flex: 1;
-      justify-content: flex-end;
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stat {
+      padding: 8px 4px; border-radius: 12px; text-align: center;
+      background: var(--surface-2); border: 1px solid var(--line);
+      font-size: 12px; line-height: 1.3; color: var(--ink-2); font-weight: 600;
     }
-    .omr-bbl {
-      width: 34px;
-      height: 34px;
+    .stat b { display: block; font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stat.ok b { color: var(--ok); }
+    .stat.e b { color: var(--mari-ink); }
+    .stat.bad b { color: var(--bad); }
+    .stat.warn { border-color: var(--bad-line); background: var(--bad-tint); }
+    .tools { display: flex; gap: 10px; margin: 8px 0 14px; }
+    .tools .btn { flex: 1; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none; min-height: 40px; padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13.5px; font-weight: 700; white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chip:hover { border-color: var(--ink-3); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .qblock { display: none; }
+    .qblock.active { display: block; }
+    .qblock-h { display: none; font-size: 14px; font-weight: 700; padding: 8px 4px; color: var(--ink-2); border-bottom: 2px solid var(--line-2); margin-bottom: 2px; }
+    .qrow {
+      display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center;
+      padding: 5px 4px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+    .qrow:last-child { border-bottom: 0; }
+    .qrow.doubt { background: var(--mari-tint); }
+    .qrow.jump-flash { background: var(--primary-tint); }
+    .qno { font-size: 14px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .qtag { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; padding: 0 6px; border-radius: 6px; width: fit-content; }
+    .qtag.chk { background: var(--mari); color: #2B1D00; }
+    .qtag.dbl { background: var(--bad); color: #fff; }
+    .bubs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 4px; }
+    .bub {
+      width: 100%; max-width: 44px; aspect-ratio: 1;
       border-radius: 50%;
-      border: 1.8px solid rgba(148, 163, 184, 0.55);
-      background: transparent;
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s;
+      border: 1.8px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 14.5px; font-weight: 700;
+      display: grid; place-items: center;
+      transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.1s;
     }
-    .omr-bbl.sel {
-      background: linear-gradient(135deg, #0EA5E9, #2563EB);
-      border-color: #7DD3FC;
-      color: #FFFFFF;
-      box-shadow: 0 0 10px rgba(14, 165, 233, 0.50);
-    }
-    .omr-bbl.sel-e {
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      border-color: #FDE047;
-      color: #09090B;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.40);
-    }
-    .omr-bbl.sel-multi {
-      background: var(--red);
-      border-color: #FCA5A5;
-      color: #FFFFFF;
-    }
+    .bub:hover { border-color: var(--primary); color: var(--link); }
+    .bub:active { transform: scale(0.92); }
+    .bub.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .bub.on.e { background: var(--mari); border-color: var(--mari); color: #2B1D00; }
+    .qrow.multi .bub { border-color: var(--bad); background: var(--bad-tint); color: var(--bad); }
+    .cta-wrap { margin-top: 16px; }
+    .cta-note { text-align: center; font-size: 12.5px; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }
 
-    .omr-disq-banner {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1.5px solid var(--red);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      color: #FCA5A5;
-      font-size: 12.5px;
-      line-height: 1.5;
+    /* ---------- Photo flow ---------- */
+    .drop {
+      text-align: center; padding: 28px 16px;
+      border: 2px dashed var(--line-2); border-radius: var(--r-md);
+      background: var(--surface-2);
     }
-    body.light-theme .omr-disq-banner { background: #FEF2F2; color: #B91C1C; }
-    .omr-qual-banner {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1.5px solid var(--green);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-      color: #6EE7B7;
-      font-size: 12.5px;
-      font-weight: 700;
+    .drop-ico { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 18px; background: var(--primary-tint); color: var(--link); display: grid; place-items: center; }
+    .drop-t { font-size: 17px; font-weight: 700; }
+    .drop-s { font-size: 13.5px; color: var(--ink-2); margin: 4px auto 16px; max-width: 38ch; }
+    .canvas-wrap {
+      position: relative; width: 100%; overflow: hidden;
+      background: #04091A; border: 2px solid var(--primary); border-radius: var(--r-md);
+      touch-action: none; margin: 10px 0;
     }
-    body.light-theme .omr-qual-banner { background: #ECFDF5; color: #047857; }
-    .omr-res-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
+    .canvas-wrap canvas { display: block; width: 100%; height: auto; }
+    .corner-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin: 4px 0 12px; }
+    .corner-legend b { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 5px; margin-right: 6px; border-radius: 11px; background: var(--bad); color: #fff; font-size: 11px; }
+    .scan-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .scan-note { font-size: 13px; font-weight: 600; color: var(--ok); }
+    #omr-live-scan-stat { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .sc { padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+    .sc b { font-weight: 800; color: var(--ink); margin-right: 3px; }
+    .sc.ok { border-color: var(--ok-line); background: var(--ok-tint); }
+    .sc.e { border-color: var(--mari-line); background: var(--mari-tint); }
+    .sc.m { border-color: var(--bad-line); background: var(--bad-tint); }
+    .sens { margin-top: 12px; padding: 14px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+    .sens-h { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .sens input[type="range"] { width: 100%; accent-color: var(--primary); height: 28px; }
+    .sens-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+    .pv-h { font-size: 14.5px; font-weight: 700; margin: 18px 0 2px; }
+    .pv-s { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+    .pvgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; padding: 3px; }
+    .pv {
+      display: flex; flex-direction: column; align-items: center; padding: 4px 2px;
+      border-radius: 9px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--ink-3);
+      line-height: 1.2;
     }
-    .omr-res-tbl th, .omr-res-tbl td {
-      padding: 7px 5px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-    .omr-res-tbl th {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .sens-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      width: 100%;
-    }
-    .sens-row input[type="range"] {
-      flex: 1 1 140px;
-      min-width: 110px;
-      accent-color: var(--sky);
-    }
+    .pv-n { font-size: 10px; font-weight: 600; }
+    .pv-v { font-size: 13.5px; font-weight: 800; }
+    .pv.ok { background: var(--ok-tint); border-color: var(--ok-line); color: var(--ok); }
+    .pv.e { background: var(--mari-tint); border-color: var(--mari-line); color: var(--mari-ink); }
+    .pv.m { background: var(--bad-tint); border-color: var(--bad-line); color: var(--bad); }
+    .pv.doubt { box-shadow: 0 0 0 2px var(--mari); }
+    .pv:hover { border-color: var(--primary); }
 
-    /* Modern Footer Strip */
-    .app-footer {
-      text-align: center;
-      padding: 14px 12px;
-      margin-top: 12px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.10), rgba(37, 99, 235, 0.14));
-      border: 1px solid var(--border);
+    /* ---------- Result ---------- */
+    .verdict {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px; border-radius: var(--r-md); border: 1.5px solid;
     }
-    .app-footer-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .app-footer-sub {
-      font-size: 11px;
-      color: var(--cyan);
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .verdict.pass { background: var(--ok-tint); border-color: var(--ok-line); }
+    .verdict.pass .v-ico { color: var(--ok); }
+    .verdict.fail { background: var(--bad-tint); border-color: var(--bad-line); }
+    .verdict.fail .v-ico { color: var(--bad); }
+    .v-ico { flex: none; }
+    .v-t { font-size: 18px; font-weight: 800; line-height: 1.35; }
+    .v-s { font-size: 14px; color: var(--ink-2); margin-top: 3px; line-height: 1.65; }
+    .v-s b { color: var(--ink); }
+    .who { margin: 20px 0 2px; font-size: 14px; color: var(--ink-2); }
+    .who b { color: var(--ink); font-weight: 700; }
+    .score-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 14px; }
+    .score-big { font-size: 46px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .score-big small { font-size: 20px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+    .score-pct { font-size: 17px; font-weight: 700; color: var(--link); }
+    .meter-wrap { margin-bottom: 22px; }
+    .meter-h { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 8px; color: var(--ink-2); }
+    .meter-h b { color: var(--ink); }
+    .meter { position: relative; height: 12px; border-radius: 99px; background: var(--surface-3); }
+    .meter-fill { height: 100%; border-radius: 99px; background: var(--primary); animation: grow 0.9s cubic-bezier(.2, .7, .2, 1) both; }
+    .meter-fill.bad { background: var(--bad); }
+    .meter-fill.ok { background: var(--ok); }
+    .meter-mark { position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: var(--ink); transform: translateX(-1px); }
+    .meter-ends { position: relative; height: 22px; margin-top: 6px; font-size: 12px; color: var(--ink-3); }
+    .meter-ends .l { position: absolute; left: 0; }
+    .meter-ends .r { position: absolute; right: 0; }
+    .meter-ends .m { position: absolute; transform: translateX(-50%); color: var(--ink); font-weight: 700; white-space: nowrap; }
+    @keyframes grow { from { width: 0; } }
 
+    .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    .tile { padding: 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); }
+    .tile .n { font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .tile .l { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .tile .d { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+    .tile.ok { background: var(--ok-tint); border-color: var(--ok-line); } .tile.ok .n { color: var(--ok); }
+    .tile.bad { background: var(--bad-tint); border-color: var(--bad-line); } .tile.bad .n { color: var(--bad); }
+    .tile.e { background: var(--mari-tint); border-color: var(--mari-line); } .tile.e .n { color: var(--mari-ink); }
+    .tile.bl .n { color: var(--ink-2); }
+
+    .map-h { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .dotmap { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin: 10px 0 8px; }
+    .dot { aspect-ratio: 1; border-radius: 50%; border: 1.6px solid var(--line-2); background: transparent; }
+    .dot.ok { background: var(--ok); border-color: var(--ok); }
+    .dot.bad { background: var(--bad); border-color: var(--bad); }
+    .dot.e { background: var(--mari); border-color: var(--mari); }
+    .dot.bl { border-color: var(--ink-3); }
+    .legend.map-legend .a { background: var(--ok); }
+    .legend.map-legend .m { background: var(--bad); }
+    .why { margin-top: 18px; padding: 14px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+    .why b { color: var(--ink); font-weight: 600; }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tbl th, .tbl td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); }
+    .tbl th { position: sticky; top: 0; background: var(--surface-3); color: var(--ink-2); font-size: 12.5px; font-weight: 700; }
+    .tbl tbody tr:last-child td { border-bottom: 0; }
+    .tbl td { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tbl td.q { color: var(--ink-2); }
+    .tbl .ok { color: var(--ok); } .tbl .bad { color: var(--bad); } .tbl .e { color: var(--mari-ink); }
+    .tbl-scroll { max-height: 520px; overflow-y: auto; }
+    .empty { padding: 28px 16px; text-align: center; color: var(--ink-3); font-size: 14px; }
+
+    /* ---------- PDFs / disclaimer / footer ---------- */
+    .pdf-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    .pdf-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+    .pdf-card .sym-ico { width: 42px; height: 42px; border-radius: 11px; }
+    .pdf-meta { flex: 1; min-width: 0; }
+    .pdf-t { font-size: 14px; font-weight: 700; line-height: 1.35; }
+    .pdf-s { font-size: 12.5px; color: var(--ink-3); }
+    .disclaimer { margin-top: 16px; padding: 16px; border-radius: var(--r-md); background: var(--mari-tint); border: 1px solid var(--mari-line); font-size: 13px; line-height: 1.75; color: var(--ink-2); display: flex; gap: 12px; }
+    .disclaimer svg { flex: none; margin-top: 3px; color: var(--mari-ink); }
+    .disclaimer b { color: var(--ink); }
+    .footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+    .footer b { display: block; color: var(--ink-2); font-size: 14px; }
+
+    /* ---------- Toast & modal ---------- */
     .web-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0F172A;
-      color: #fff;
-      border: 1.5px solid var(--sky);
-      padding: 9px 16px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 9999;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      display: none;
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+      z-index: 9999; display: none;
+      max-width: min(92vw, 520px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #141A3C; color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      font-size: 14px; font-weight: 600; line-height: 1.55; text-align: center;
     }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 9, 26, 0.74);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9998;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 12, 36, 0.66); }
     .modal-backdrop.show { display: flex; }
-    .modal-card {
-      background: var(--card-solid);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      width: 100%;
-      max-width: 360px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    .modal-card { width: 100%; max-width: 380px; padding: 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2); }
+    .modal-t { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .modal-s { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-danger { background: var(--bad); color: #fff; }
+    body:not(.light-theme) .btn-danger { color: #2A0A0C; }
+
+    /* ---------- Larger screens ---------- */
+    @media (min-width: 640px) {
+      .app-shell { padding: 20px 24px 56px; }
+      .masthead { padding: 26px 28px; }
+      .mast-title { font-size: 26px; }
+      .mini-omr { display: block; }
+      .mast-sub { font-size: 15.5px; }
+      :root { --bar-h: 54px; }
+      .flow-bar { margin: 14px -24px 0; padding: 10px 24px 8px; }
+      .fs { flex-direction: row; justify-content: center; gap: 10px; text-align: left; font-size: 14px; }
+      .fs-txt { display: flex; flex-direction: column; }
+      .fs-sub { display: block; }
+      .fs:not(:last-child)::after { display: none; }
+      .how-grid { grid-template-columns: 1.1fr 1fr; gap: 32px; }
+      .sym-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tiles { grid-template-columns: repeat(4, 1fr); }
+      .pdf-grid { grid-template-columns: 1fr 1fr; }
+      .dotmap { grid-template-columns: repeat(30, 1fr); gap: 3px; }
+      .pvgrid { grid-template-columns: repeat(10, 1fr); }
+      .card { padding: 24px; }
     }
+    @media (min-width: 1040px) {
+      .app-shell { padding: 24px 32px 64px; }
+      .flow-bar { margin: 16px -32px 0; padding: 10px 32px 8px; }
+      .layout { display: grid; grid-template-columns: minmax(380px, 430px) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+      .sym-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+      .qblock, .qblock.active { display: block; }
+      .qblock-h { display: block; }
+      .qchips, .only-mobile { display: none; }
+      .col-main .card:first-child, .col-side .card:first-child { margin-top: 16px; }
+    }
+    @media (max-width: 380px) {
+      .app-shell { padding-left: 10px; padding-right: 10px; }
+      .flow-bar { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; }
+      .card { padding: 14px; }
+      .mast-title { font-size: 19px; }
+      .qrow { grid-template-columns: 46px minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ---------- Print (scorecard only) ---------- */
     #print-sheet { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 7mm; }
@@ -902,446 +777,23 @@
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       }
     }
-  
-    /* ==================== EYE-FRIENDLY LIGHT & MINIMAL THEME (DEFAULT) ==================== */
-    body.light-theme {
-      --bg-top: #F6F7F9;
-      --bg-mid: #F6F7F9;
-      --bg-bot: #F1F5F9;
-      --card: #FFFFFF;
-      --card-solid: #FFFFFF;
-      --input-bg: #F8FAFC;
-      --text: #1E293B;
-      --muted: #64748B;
-      --sky: #2563EB;
-      --blue: #2563EB;
-      --cyan: #0369A1;
-      --gold: #B45309;
-      --yellow: #B45309;
-      --green: #047857;
-      --red: #DC2626;
-      --rose: #BE123C;
-      --border: #E2E8F0;
-      --glow-blue: none;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
-      background: #F6F7F9;
-      color: var(--text);
-    }
-    body.light-theme .hero-banner {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
-      color: #0F172A;
-    }
-    body.light-theme .hero-banner::after {
-      height: 3px;
-      background: linear-gradient(90deg, #2563EB 0%, #0EA5E9 55%, #10B981 100%);
-      opacity: 0.75;
-    }
-    body.light-theme .hero-icon-badge {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      box-shadow: none;
-    }
-    body.light-theme .hero-icon-badge svg rect:first-child {
-      fill: #DBEAFE;
-      stroke: #2563EB;
-    }
-    body.light-theme .hero-icon-badge svg circle:nth-of-type(1) { fill: #2563EB; }
-    body.light-theme .hero-icon-badge svg rect:nth-of-type(2),
-    body.light-theme .hero-icon-badge svg rect:nth-of-type(3) { fill: #93C5FD; }
-    body.light-theme .hero-title { color: #0F172A; }
-    body.light-theme .hero-title .gold { color: #1D4ED8; }
-    body.light-theme .hero-rule-pill {
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      color: #475569;
-    }
-    body.light-theme .theme-pill-btn {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #334155;
-      box-shadow: none;
-    }
-    body.light-theme .theme-pill-btn:hover {
-      background: #F1F5F9;
-      border-color: #94A3B8;
-    }
-    body.light-theme .card-box {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      backdrop-filter: none;
-    }
-    body.light-theme .floating-pill-title {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      color: #1E40AF;
-      box-shadow: none;
-    }
-    body.light-theme .field-badge-icon {
-      background: #EFF6FF;
-      color: #2563EB;
-      border: 1px solid #DBEAFE;
-      box-shadow: none;
-    }
-    body.light-theme .field-label { color: #334155; }
-    body.light-theme .input {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #0F172A;
-    }
-    body.light-theme .input:focus {
-      background: #FFFFFF;
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-    body.light-theme .input-lead-icon { color: #64748B; }
-    body.light-theme .key-pill-notice.ready {
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      color: #166534;
-      box-shadow: none;
-    }
-    body.light-theme .key-pill-notice.pending {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      color: #92400E;
-      box-shadow: none;
-    }
-    body.light-theme .consent-card {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #334155;
-    }
-    body.light-theme .consent-card.checked {
-      background: #F0FDF4;
-      border-color: #86EFAC;
-      color: #166534;
-    }
-    body.light-theme .omr-tab-btn {
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
-      color: #475569;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-    body.light-theme .omr-tab-btn .tab-sub { color: #64748B; }
-    body.light-theme .omr-tab-btn.tab-manual.active {
-      background: #EFF6FF;
-      border-color: #2563EB;
-      color: #1E3A8A;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
-    }
-    body.light-theme .omr-tab-btn.tab-manual.active .tab-sub { color: #2563EB; }
-    body.light-theme .omr-tab-btn.tab-photo.active {
-      background: #F5F3FF;
-      border-color: #6D28D9;
-      color: #4C1D95;
-      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
-    }
-    body.light-theme .omr-tab-btn.tab-photo.active .tab-sub { color: #6D28D9; }
-    body.light-theme .stats-strip {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-    }
-    body.light-theme .stat-pill {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-    }
-    body.light-theme .chip {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #475569;
-    }
-    body.light-theme .chip.active {
-      background: #2563EB;
-      border-color: #2563EB;
-      color: #FFFFFF;
-      box-shadow: none;
-    }
-    body.light-theme .omr-q-row {
-      background: #FFFFFF;
-      border-bottom: 1px solid #F1F5F9;
-    }
-    body.light-theme .omr-q-row:nth-child(even) {
-      background: #FAFBFD;
-    }
-    body.light-theme .omr-q-num { color: #334155; }
-    body.light-theme .omr-bbl {
-      background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
-      color: #475569;
-    }
-    body.light-theme .omr-bbl:hover { border-color: #2563EB; color: #2563EB; }
-    body.light-theme .omr-bbl.sel {
-      background: #2563EB;
-      border-color: #1D4ED8;
-      color: #FFFFFF;
-      box-shadow: none;
-    }
-    body.light-theme .omr-bbl.sel-e {
-      background: #D97706;
-      border-color: #B45309;
-      color: #FFFFFF;
-      box-shadow: none;
-    }
-    body.light-theme .btn-emerald {
-      background: #059669;
-      border: 1px solid #047857;
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.18);
-    }
-    body.light-theme .btn-sky,
-    body.light-theme .btn-primary {
-      background: #2563EB;
-      border: 1px solid #1D4ED8;
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
-    }
-    body.light-theme .btn-gold-pill {
-      background: #FFFBEB;
-      border: 1px solid #F59E0B;
-      color: #92400E;
-      box-shadow: none;
-    }
-    body.light-theme .btn-outline {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      color: #334155;
-    }
-    body.light-theme .btn-outline:hover {
-      background: #F8FAFC;
-      border-color: #94A3B8;
-    }
-    body.light-theme .sym-card {
-      background: #FAFBFD;
-      border: 1px solid #E2E8F0;
-    }
-    body.light-theme .sym-card.active {
-      background: #F0FDF4;
-      border-color: #059669;
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
-    }
-    body.light-theme .sym-icon-box {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      box-shadow: none;
-      color: #0F172A;
-    }
-    body.light-theme .pdf-shift-card {
-      background: #FAFBFD;
-      border: 1px solid #E2E8F0;
-    }
-    body.light-theme .pdf-link-btn.dl {
-      background: #2563EB;
-      border-color: #1D4ED8;
-    }
-    body.light-theme .app-footer {
-      color: #64748B;
-      border-top: 1px solid #E2E8F0;
-    }
-    body.light-theme .app-footer-title { color: #334155; }
 
-
-    /* ==================== CLEAN PROFESSIONAL UI POLISH (v2) ==================== */
-    .shift-live-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(37, 99, 235, 0.14);
-      color: #60A5FA;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      margin-left: 4px;
-    }
-    .shift-live-pill.complete {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34D399;
-      border-color: rgba(16, 185, 129, 0.38);
-    }
-    body.light-theme {
-      --bg-top: #F8FAFC;
-      --bg-mid: #F8FAFC;
-      --bg-bot: #F1F5F9;
-      background: #F8FAFC;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      -webkit-font-smoothing: antialiased;
-    }
-    body.light-theme .app-shell {
-      max-width: 960px;
-      padding-top: 18px;
-      padding-bottom: 42px;
-    }
-    body.light-theme .hero-banner {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px rgba(15, 23, 42, 0.04);
-    }
-    body.light-theme .hero-banner::after {
-      height: 3px;
-      background: linear-gradient(90deg, #2563EB 0%, #0284C7 55%, #059669 100%);
-      opacity: 0.9;
-    }
-    body.light-theme .card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.035);
-    }
-    body.light-theme .input,
-    body.light-theme select.input {
-      background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 11px;
-      color: #0F172A;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    }
-    body.light-theme .input:hover,
-    body.light-theme select.input:hover {
-      border-color: #94A3B8;
-    }
-    body.light-theme .input:focus,
-    body.light-theme select.input:focus {
-      background: #FFFFFF;
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-      outline: none;
-    }
-    body.light-theme .shift-code-pill {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-      font-weight: 800;
-    }
-    body.light-theme .shift-live-pill {
-      background: #F1F5F9;
-      color: #334155;
-      border: 1px solid #CBD5E1;
-    }
-    body.light-theme .shift-live-pill.complete {
-      background: #ECFDF5;
-      color: #047857;
-      border-color: #A7F3D0;
-    }
-    body.light-theme .sym-grid {
-      gap: 10px;
-    }
-    body.light-theme .sym-card {
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
-    }
-    body.light-theme .sym-card:hover {
-      border-color: #93C5FD;
-      background: #F8FAFC;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    }
-    body.light-theme .sym-card.active {
-      background: #EFF6FF;
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
-    }
-    body.light-theme .sym-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      color: #0F172A;
-    }
-    body.light-theme .sym-card.active .sym-icon-box {
-      background: #FFFFFF;
-      border-color: #2563EB;
-      color: #1D4ED8;
-    }
-    body.light-theme .sym-title {
-      color: #0F172A;
-      font-weight: 700;
-    }
-    body.light-theme .sym-sub {
-      color: #64748B;
-    }
-    body.light-theme .sym-badge.ready {
-      background: #ECFDF5;
-      color: #047857;
-      border: 1px solid #A7F3D0;
-      font-weight: 800;
-    }
-    body.light-theme .sym-more-toggle {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-      border-radius: 10px;
-      color: #475569;
-    }
-    body.light-theme .sym-more-toggle:hover {
-      background: #F1F5F9;
-      border-color: #94A3B8;
-      color: #0F172A;
-    }
-    body.light-theme .key-pill-notice.ready {
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      color: #166534;
-      border-radius: 11px;
-    }
-    body.light-theme .pdf-quick-bar {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      color: #1E293B;
-    }
-    body.light-theme .btn-emerald {
-      border-radius: 11px;
-      font-weight: 700;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-    }
-    body.light-theme .btn-emerald:hover {
-      background: #047857;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
-    }
-    body.light-theme .btn-sky,
-    body.light-theme .btn-primary {
-      border-radius: 11px;
-      font-weight: 700;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-    }
-    body.light-theme .btn-sky:hover,
-    body.light-theme .btn-primary:hover {
-      background: #1D4ED8;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
-    }
-    body.light-theme .omr-bbl {
-      transition: all 0.12s ease;
-    }
-    body.light-theme .omr-bbl:hover {
-      background: #EFF6FF;
-    }
   </style>
 </head>
 <body>
   <div id="app" class="app-shell"></div>
   <div id="print-sheet"></div>
   <input type="file" id="omr-photo-input" accept="image/*" style="display:none" onchange="onOmrPhotoPicked(event)" />
+  <div id="web-toast-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;"></div>
 
-  <!-- In-page Reset Confirmation Modal -->
-  <div id="omr-reset-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- Reset confirmation -->
+  <div id="omr-reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-t">
     <div class="modal-card">
-      <div style="font-size:15px;font-weight:900;margin-bottom:6px;">🔄 OMR रीसेट करें?</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.5;">
-        क्या आप सभी 120 प्रश्नों के भरे गोले साफ़ करना चाहते हैं?
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" class="btn-outline" onclick="closeResetModal()">रद्द करें</button>
-        <button type="button" class="btn-primary" onclick="confirmResetOmrSheet()">हाँ, साफ़ करें</button>
+      <div class="modal-t" id="reset-t">OMR रीसेट करें?</div>
+      <div class="modal-s">सभी 120 प्रश्नों के भरे हुए गोले साफ़ हो जाएँगे। यह वापस नहीं हो सकता।</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-quiet" onclick="closeResetModal()">रद्द करें</button>
+        <button type="button" class="btn btn-danger" onclick="confirmResetOmrSheet()">हाँ, साफ़ करें</button>
       </div>
     </div>
   </div>
@@ -1375,7 +827,7 @@
       const isLight = t === "light";
       document.body.classList.toggle("light-theme", isLight);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", isLight ? "#F6F7F9" : "#040B20");
+      if (meta) meta.setAttribute("content", isLight ? "#F2F3FA" : "#0B0F29");
       try { localStorage.setItem(LS_THEME, isLight ? "light" : "dark"); } catch {}
     }
     let initialTheme = "light";
@@ -2420,814 +1872,3 @@
         const filled = newAns.filter(a => a && a !== "E" && a !== "MULTI").length;
         const eCnt = newAns.filter(a => a === "E").length;
         const blank = newAns.filter(a => a === null).length;
-        const multi = newAns.filter(a => a === "MULTI").length;
-        statEl.innerHTML = `✅ A–D: <strong>${filled}</strong> &nbsp;|&nbsp; 🟡 E: <strong>${eCnt}</strong> &nbsp;|&nbsp; ⬜ खाली: <strong>${blank}</strong> &nbsp;|&nbsp; 🔴 डबल: <strong>${multi}</strong>`;
-      }
-
-      const chipsEl = document.getElementById("omr-detected-preview-grid");
-      if (chipsEl) {
-        chipsEl.innerHTML = newAns.map((val, idx) => {
-          const isDoubt = doubts.has(idx);
-          const bg = val === "MULTI" ? "rgba(239,68,68,0.22)" : (val === "E" ? "rgba(245,158,11,0.22)" : (val ? "rgba(16,185,129,0.22)" : "rgba(148,163,184,0.12)"));
-          const col = val === "MULTI" ? "var(--red)" : (val === "E" ? "var(--gold)" : (val ? "var(--green)" : "var(--muted)"));
-          const lbl = val === "MULTI" ? "2x" : (val || "–");
-          const brd = isDoubt ? "1.5px solid var(--gold)" : "1px solid var(--border)";
-          return `<div onclick="jumpEditOmrQuestion(${idx})" title="Q${idx + 1} बदलने के लिए टैप करें" style="cursor:pointer;padding:4px 2px;border-radius:7px;background:${bg};border:${brd};text-align:center;line-height:1.2;">
-            <div style="font-size:9px;color:var(--muted);font-weight:700;">${idx + 1}</div>
-            <div style="font-size:11.5px;font-weight:900;color:${col};">${lbl}</div>
-          </div>`;
-        }).join("");
-      }
-    }
-
-    function initOmrCornerCanvas() {
-      const can = document.getElementById("omr-corner-canvas");
-      const img = omrState.photoImg;
-      if (!can || !img) return;
-      const maxW = 700;
-      const sc = Math.min(1, maxW / img.width);
-      can.width = Math.round(img.width * sc);
-      can.height = Math.round(img.height * sc);
-
-      const draw = () => {
-        const ctx = can.getContext("2d");
-        ctx.clearRect(0, 0, can.width, can.height);
-        ctx.drawImage(img, 0, 0, can.width, can.height);
-        const pts = omrState.corners.map(c => ({ x: c.x * can.width, y: c.y * can.height }));
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-        ctx.closePath();
-        ctx.strokeStyle = "#38BDF8";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
-        ctx.fill();
-
-        const labels = ["TL", "TR", "BR", "BL"];
-        pts.forEach((p, idx) => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 16, 0, Math.PI * 2);
-          ctx.fillStyle = idx === omrState.draggingCorner ? "#F59E0B" : "#E11D48";
-          ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = "#FFFFFF";
-          ctx.stroke();
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "bold 11px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(labels[idx], p.x, p.y);
-        });
-      };
-      draw();
-
-      const getPos = (e) => {
-        const rect = can.getBoundingClientRect();
-        return {
-          x: ((e.clientX - rect.left) / rect.width) * can.width,
-          y: ((e.clientY - rect.top) / rect.height) * can.height
-        };
-      };
-      can.onpointerdown = (e) => {
-        const p = getPos(e);
-        let best = -1, bestD = 38;
-        omrState.corners.forEach((c, idx) => {
-          const d = Math.hypot(c.x * can.width - p.x, c.y * can.height - p.y);
-          if (d < bestD) { bestD = d; best = idx; }
-        });
-        if (best >= 0) {
-          omrState.draggingCorner = best;
-          try { can.setPointerCapture(e.pointerId); } catch {}
-          draw();
-        }
-      };
-      can.onpointermove = (e) => {
-        if (omrState.draggingCorner < 0) return;
-        const p = getPos(e);
-        omrState.corners[omrState.draggingCorner] = {
-          x: Math.max(0.01, Math.min(0.99, p.x / can.width)),
-          y: Math.max(0.01, Math.min(0.99, p.y / can.height))
-        };
-        draw();
-      };
-      can.onpointerup = () => { omrState.draggingCorner = -1; draw(); };
-      can.onpointercancel = () => { omrState.draggingCorner = -1; draw(); };
-    }
-
-    function calculateRssbOmrResult() {
-      if (!validateOmrDetails()) return;
-      const sh = getActiveOmrShift();
-      const codeObj = getActiveOmrCodeObj();
-      if (codeObj.status !== "READY" || !codeObj.key || codeObj.key.length < sh.totalQuestions) {
-        showToast(codeObj.releaseNote || "⏳ इस शिफ्ट की ऑफिशियल Answer Key अभी उपलब्ध नहीं है।");
-        return;
-      }
-      const keyStr = codeObj.key.toUpperCase();
-      const rows = [];
-      let correct = 0, wrong = 0, multi = 0, eSafe = 0, blank = 0;
-
-      for (let i = 0; i < sh.totalQuestions; i++) {
-        const ans = omrState.answers[i];
-        const keyChar = keyStr[i];
-        let status = "BLANK", marks = -(2 / 3);
-        if (ans === "E") {
-          status = "E_SAFE"; marks = 0; eSafe++;
-        } else if (ans === "MULTI") {
-          status = "MULTI"; marks = -(2 / 3); multi++;
-        } else if (ans === null || ans === undefined) {
-          status = "BLANK"; marks = -(2 / 3); blank++;
-        } else if (ans === keyChar) {
-          status = "CORRECT"; marks = 2.0; correct++;
-        } else {
-          status = "WRONG"; marks = -(2 / 3); wrong++;
-        }
-        rows.push({ qNo: i + 1, marked: ans, key: keyChar, status, marks });
-      }
-
-      const maxMarks = sh.totalQuestions * 2;
-      const totalPenaltyQ = wrong + multi + blank;
-      const obtained = (correct * 2) - (totalPenaltyQ * (2 / 3));
-      const pct = Math.max(0, (obtained / maxMarks) * 100);
-      const blankPct = (blank / sh.totalQuestions) * 100;
-      const disqualified = blank > Math.floor(sh.totalQuestions * 0.10);
-      const isQualified = !disqualified && pct >= 40.0;
-
-      omrState.lastResult = {
-        candidateName: omrState.candidateName,
-        rollNumber: omrState.rollNumber,
-        shiftLabel: sh.label,
-        shiftPaperCode: sh.paperCode || "SET",
-        paperCode: omrState.paperCode,
-        symbolId: codeObj.symbolId || "pending_slot",
-        symbolNameHi: codeObj.symbolNameHi || omrState.paperCode,
-        symbolNameEn: codeObj.symbolNameEn || "",
-        totalQuestions: sh.totalQuestions,
-        correct, wrong, multi, eSafe, blank,
-        obtained, maxMarks, pct, blankPct, disqualified, isQualified, rows
-      };
-      omrState.mode = "RESULT";
-      omrState.resFilter = "ALL";
-      render();
-      window.scrollTo(0, 0);
-    }
-
-    // Original inline SVG icons (zero external CDN, zero official logo)
-    const ICONS = {
-      omrLogo: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="3" y="2" width="18" height="24" rx="3.5" fill="rgba(255,255,255,0.14)" stroke="#7DD3FC" stroke-width="1.8"/>
-        <circle cx="8.5" cy="9" r="2" fill="#FACC15"/>
-        <rect x="12.5" y="7.8" width="5.5" height="2.4" rx="1.2" fill="#BAE6FD"/>
-        <circle cx="8.5" cy="14.5" r="2" stroke="#93C5FD" stroke-width="1.5"/>
-        <rect x="12.5" y="13.3" width="5.5" height="2.4" rx="1.2" fill="#BAE6FD"/>
-        <circle cx="8.5" cy="20" r="2" fill="#38BDF8"/>
-        <circle cx="20.5" cy="20.5" r="5.5" fill="#10B981" stroke="#071947" stroke-width="1.5"/>
-        <path d="M18.2 20.5L19.8 22.1L23 18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`,
-      user: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
-      hash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>`,
-      cal: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-      doc: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
-      key: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
-      pencil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
-      camera: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
-    };
-
-    function renderOmrChecker() {
-      const sh = getActiveOmrShift();
-      const codeObj = getActiveOmrCodeObj();
-      const codeKeys = Object.keys(sh.codes);
-      const filledCnt = omrState.answers.filter(a => a && a !== "E" && a !== "MULTI").length;
-      const eCnt = omrState.answers.filter(a => a === "E").length;
-      const blankCnt = omrState.answers.filter(a => a === null).length;
-      const multiCnt = omrState.answers.filter(a => a === "MULTI").length;
-
-      let bodyHtml = "";
-
-      if (omrState.mode === "RESULT" && omrState.lastResult) {
-        const r = omrState.lastResult;
-        const filtered = r.rows.filter(row => {
-          if (omrState.resFilter === "ALL") return true;
-          if (omrState.resFilter === "WRONG") return row.status === "WRONG" || row.status === "MULTI";
-          return row.status === omrState.resFilter;
-        });
-        bodyHtml = `
-          ${r.disqualified ? `
-            <div class="omr-disq-banner">
-              <div style="font-size:15px;font-weight:900;margin-bottom:4px;">⚠️ DISQUALIFIED (अयोग्य — RSSB 10% नियम)</div>
-              आपने <strong>${r.blank} प्रश्न (${r.blankPct.toFixed(1)}%)</strong> बिना कोई गोला (A–E) भरे खाली छोड़े हैं। RSSB नियम के अनुसार 10% (12 प्रश्न) से अधिक खाली छोड़ने पर अभ्यर्थी अयोग्य माना जाता है।
-            </div>` : `
-            ${r.isQualified ? `
-              <div class="omr-qual-banner">
-                🏆 <strong>QUALIFIED (उत्तीर्ण — 40%+)</strong> • स्कोर: ${r.pct.toFixed(2)}% • खाली प्रश्न: ${r.blank}/120 (≤ 10% नियम पास)
-              </div>` : `
-              <div class="omr-disq-banner">
-                <div style="font-size:14.5px;font-weight:900;margin-bottom:3px;">❌ NOT QUALIFIED (अनुत्तीर्ण — 40% से कम अंक)</div>
-                आपका प्रतिशत <strong>${r.pct.toFixed(2)}%</strong> है (न्यूनतम 40.00% आवश्यक)। 10% E-Option नियम पास है (खाली: ${r.blank}/120)।
-              </div>`}`}
-
-          <div class="card-box" style="text-align:center;">
-            <div style="font-size:13.5px;font-weight:800;">👤 ${escHtml(r.candidateName)} &nbsp;|&nbsp; 🆔 Roll: ${escHtml(r.rollNumber)}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">${escHtml(r.shiftLabel)} • ${escHtml(r.paperCode)}</div>
-            <div style="font-size:34px;font-weight:900;color:var(--yellow);margin:8px 0 4px;">${r.obtained.toFixed(2)} <span style="font-size:16px;color:var(--muted);">/ ${r.maxMarks}</span></div>
-            <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:14px;">प्रतिशत (Percentage): ${r.pct.toFixed(2)}%</div>
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;">
-              <div style="padding:8px 4px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);">
-                <div style="font-size:16px;font-weight:900;color:var(--green);">${r.correct}</div>
-                <div style="font-size:10px;color:var(--muted);">सही (+2)</div>
-              </div>
-              <div style="padding:8px 4px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);">
-                <div style="font-size:16px;font-weight:900;color:var(--red);">${r.wrong + r.multi}</div>
-                <div style="font-size:10px;color:var(--muted);">गलत (-2/3)</div>
-              </div>
-              <div style="padding:8px 4px;border-radius:12px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);">
-                <div style="font-size:16px;font-weight:900;color:var(--gold);">${r.eSafe}</div>
-                <div style="font-size:10px;color:var(--muted);">E भरा (0)</div>
-              </div>
-              <div style="padding:8px 4px;border-radius:12px;background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.4);">
-                <div style="font-size:16px;font-weight:900;color:var(--rose);">${r.blank}</div>
-                <div style="font-size:10px;color:var(--muted);">खाली (-2/3)</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn-outline" style="flex:1;border-radius:12px;padding:10px;" onclick="setOmrMode('MANUAL')">✏️ OMR सुधारें</button>
-              <button class="btn-primary" style="flex:1;" onclick="printOmrScorecardPdf()">🖨️ Save PDF</button>
-            </div>
-          </div>
-
-          <div class="chip-row">
-            <div class="chip ${omrState.resFilter === "ALL" ? "active" : ""}" onclick="setOmrResFilter('ALL')">All (${r.rows.length})</div>
-            <div class="chip ${omrState.resFilter === "CORRECT" ? "active" : ""}" onclick="setOmrResFilter('CORRECT')">✅ सही (${r.correct})</div>
-            <div class="chip ${omrState.resFilter === "WRONG" ? "active" : ""}" onclick="setOmrResFilter('WRONG')">❌ गलत (${r.wrong + r.multi})</div>
-            <div class="chip ${omrState.resFilter === "BLANK" ? "active" : ""}" onclick="setOmrResFilter('BLANK')">⬜ खाली (${r.blank})</div>
-            <div class="chip ${omrState.resFilter === "E_SAFE" ? "active" : ""}" onclick="setOmrResFilter('E_SAFE')">🟡 E (${r.eSafe})</div>
-          </div>
-
-          <div class="card-box" style="padding:8px;">
-            <table class="omr-res-tbl">
-              <thead><tr><th>Q.No</th><th>आपका गोला</th><th>सही उत्तर</th><th>अंक</th></tr></thead>
-              <tbody>
-                ${filtered.map(row => {
-                  const mLbl = row.marked === "MULTI" ? "डबल" : (row.marked || "खाली");
-                  const col = row.status === "CORRECT" ? "var(--green)" : (row.status === "E_SAFE" ? "var(--gold)" : "var(--red)");
-                  const mkStr = row.marks > 0 ? "+2.00" : (row.marks === 0 ? "0.00" : "-0.67");
-                  return `<tr>
-                    <td style="font-weight:800;">Q${row.qNo}</td>
-                    <td style="font-weight:800;color:${col};">${mLbl}</td>
-                    <td style="font-weight:800;color:var(--green);">${row.key}</td>
-                    <td style="font-weight:800;color:${col};">${mkStr}</td>
-                  </tr>`;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>`;
-      } else if (omrState.mode === "PHOTO") {
-        if (omrState.photoStep === "UPLOAD" || !omrState.photoImg) {
-          bodyHtml = `
-            <div class="card-box" style="text-align:center;padding:24px 16px;">
-              <div style="width:58px;height:58px;border-radius:16px;margin:0 auto 10px;background:linear-gradient(135deg,rgba(124,58,237,0.28),rgba(219,39,119,0.28));border:1.5px solid rgba(240,171,252,0.45);display:flex;align-items:center;justify-content:center;color:#F0ABFC;">
-                ${ICONS.camera}
-              </div>
-              <div style="font-size:15.5px;font-weight:900;margin-bottom:6px;">OMR कार्बन कॉपी फोटो स्कैन करें</div>
-              <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-                • वेबसाइट फोटो देखकर खुद पहचान लेगी कि शीट <strong>30×4</strong> है या <strong>25×5</strong>।<br/>
-                • स्कैन के बाद सभी 120 प्रश्नों का प्रीव्यू दिखेगा — किसी भी प्रश्न पर टैप करते ही पूरी OMR Manual Mode में एडिट के लिए खुल जाएगी।
-              </div>
-              <button class="btn-primary" style="width:100%;padding:13px;font-size:14px;background:linear-gradient(90deg,#7C3AED,#DB2777);" onclick="triggerOmrPhotoPick()">📷 OMR फोटो चुनें / खींचें</button>
-            </div>`;
-        } else if (omrState.photoStep === "CORNERS") {
-          bodyHtml = `
-            <div class="card-box">
-              <div style="font-size:14px;font-weight:900;margin-bottom:4px;">स्टेप 1: चारों कोने (TL, TR, BR, BL) सेट करें</div>
-              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">लाल गोलों को खींचकर OMR के <strong>1–120 प्रश्न ग्रिड</strong> के चारों कोनों पर बैठाएं — लेआउट अपने-आप पहचान लिया जाएगा:</div>
-              <div class="omr-canvas-wrap"><canvas id="omr-corner-canvas"></canvas></div>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <button class="btn-outline" style="flex:1;border-radius:12px;padding:10px;" onclick="triggerOmrPhotoPick()">🔄 दूसरी फोटो</button>
-                <button class="btn-emerald" style="flex:1.4;" onclick="confirmOmrCornersAndScan()">🔍 Auto-Scan करें</button>
-              </div>
-            </div>`;
-        } else {
-          bodyHtml = `
-            <div class="card-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                <div style="font-size:14px;font-weight:900;">स्टेप 2: पूरा Scan Preview वेरिफाई करें</div>
-                <button class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="setOmrPhotoStep('CORNERS')">← कोने बदलें</button>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-                <span style="font-size:11.5px;color:var(--green);font-weight:800;">${escHtml(omrState.autoDetectNote || "✨ Auto-Detected")}</span>
-                <button class="btn-outline" style="padding:4px 10px;font-size:10.5px;border-color:var(--sky);color:var(--cyan);" onclick="switchDetectedOmrLayout()">🔄 लेआउट बदलें (${omrState.detectedLayout === "30x4" ? "25×5" : "30×4"})</button>
-              </div>
-              <div id="omr-live-scan-stat" style="font-size:11.5px;color:var(--cyan);margin-bottom:8px;font-weight:700;"></div>
-              <div class="omr-canvas-wrap"><canvas id="omr-preview-canvas"></canvas></div>
-
-              <div style="font-size:11.5px;margin-top:10px;">
-                <div class="sens-row">
-                  <span style="color:var(--muted);font-weight:700;">हल्का/गहरा सेंसर: <b id="omr-lbl-cfgSensitivity" style="color:var(--text);">${omrState.cfgSensitivity}</b></span>
-                  <input type="range" min="8" max="38" value="${omrState.cfgSensitivity}" oninput="updateOmrScanCfg('cfgSensitivity', this.value)" />
-                </div>
-              </div>
-
-              <div style="margin-top:12px;">
-                <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">📋 सभी 120 प्रश्नों का प्रीव्यू (सुधारने के लिए किसी भी प्रश्न पर टैप करें):</div>
-                <div id="omr-detected-preview-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-height:240px;overflow-y:auto;padding:4px 2px;"></div>
-              </div>
-
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                <button class="btn-sky" style="flex:1;" onclick="setOmrMode('MANUAL')">✏️ Manual Edit</button>
-                <button class="btn-gold-pill" style="flex:1;border-radius:12px;padding:10px;" onclick="saveOmrManually()">💾 Save OMR</button>
-                <button class="btn-emerald" style="width:100%;${codeObj.status !== "READY" ? "opacity:0.55;" : ""}" onclick="calculateOmrNow()">📊 Result निकालें</button>
-              </div>
-            </div>`;
-        }
-      } else {
-        // MANUAL OMR GRID (First Priority, Clean A-E bubbles only)
-        const rowsPerCol = 30;
-        const cols = 4;
-        if (omrState.activeCol >= cols) omrState.activeCol = 0;
-        const startQ = omrState.activeCol * rowsPerCol + 1;
-        const endQ = Math.min(120, (omrState.activeCol + 1) * rowsPerCol);
-        const colButtons = [];
-        for (let c = 0; c < cols; c++) {
-          const sQ = c * rowsPerCol + 1;
-          const eQ = Math.min(120, (c + 1) * rowsPerCol);
-          colButtons.push(`<div class="chip ${omrState.activeCol === c ? "active" : ""}" onclick="setOmrCol(${c})">Q ${sQ}–${eQ}</div>`);
-        }
-        let rowsHtml = "";
-        for (let qNo = startQ; qNo <= endQ; qNo++) {
-          const idx = qNo - 1;
-          const cur = omrState.answers[idx];
-          const isDoubt = omrState.doubtSet.has(idx);
-          rowsHtml += `
-            <div class="omr-q-row ${isDoubt ? "doubt" : ""}" id="omr-row-${idx}">
-              <div class="omr-q-num">${qNo}.${isDoubt ? "⚠️" : ""}</div>
-              <div class="omr-bubbles">
-                ${["A", "B", "C", "D", "E"].map(opt => {
-                  const isSel = cur === opt;
-                  const cls = cur === "MULTI" ? "sel-multi" : (isSel ? (opt === "E" ? "sel-e" : "sel") : "");
-                  return `<button type="button" class="omr-bbl ${cls}" onclick="toggleOmrBubble(${idx}, '${opt}')">${opt}</button>`;
-                }).join("")}
-              </div>
-            </div>`;
-        }
-        bodyHtml = `
-          <div class="card-box" style="padding:12px;">
-            <div class="stats-strip">
-              <div class="stat-pill" style="color:var(--green);">✅ A–D<b>${filledCnt}</b></div>
-              <div class="stat-pill" style="color:var(--gold);">🟡 E (Safe)<b>${eCnt}</b></div>
-              <div class="stat-pill" style="color:${blankCnt > 12 ? "var(--red)" : "var(--muted)"};">⬜ खाली<b>${blankCnt}</b></div>
-              <div class="stat-pill" style="color:var(--red);">🔴 डबल<b>${multiCnt}</b></div>
-            </div>
-            <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;">
-              <button class="btn-outline" style="flex:1;" onclick="resetOmrSheet()">↺ Reset</button>
-              <button class="btn-gold-pill" style="flex:1;" onclick="saveOmrManually()">💾 Save</button>
-            </div>
-            <div class="omr-col-pills">${colButtons.join("")}</div>
-            <div>${rowsHtml}</div>
-          </div>
-          <button class="btn-emerald" style="width:100%;padding:14px;font-size:14.5px;${codeObj.status !== "READY" ? "opacity:0.55;" : ""}" onclick="calculateOmrNow()">
-            ${codeObj.status === "READY" ? "📊 RSSB CET स्कोर चेक करें (+2 / -0.67 / 10% E-Rule)" : "⏳ Official Answer Key जारी होते ही लाइव होगी"}
-          </button>`;
-      }
-
-      return `
-        <!-- Modern Hero Header (Original Custom Icon, No Official Logo) -->
-        <header class="hero-banner">
-          <div class="hero-top">
-            <div class="hero-brand">
-              <div class="hero-icon-badge">${ICONS.omrLogo}</div>
-              <div>
-                <div class="hero-title">RSSB CET 12th<br><span class="gold">OMR</span> Checker</div>
-              </div>
-            </div>
-            <button type="button" class="theme-pill-btn" onclick="toggleTheme()">
-              ${document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light"}
-            </button>
-          </div>
-          <div class="hero-sub">
-            <span class="hero-rule-pill">✓ +2 सही &nbsp;•&nbsp; -1/3 गलत व खाली &nbsp;•&nbsp; &gt;10% खाली = अयोग्य</span>
-          </div>
-        </header>
-
-        <!-- Candidate Details Glass Card -->
-        <section class="card-box form-card">
-          <div class="floating-pill-title">${ICONS.user} उम्मीदवार की जानकारी भरें</div>
-
-          <div class="field-block">
-            <div class="field-head">
-              <span class="field-badge-icon">${ICONS.user}</span>
-              <label class="field-label">1. आपका पूरा नाम (Candidate Name)</label>
-            </div>
-            <div class="input-wrap">
-              <span class="input-lead-icon">${ICONS.user}</span>
-              <input class="input" placeholder="${escHtml(RANDOM_NAME_PLACEHOLDER)}" value="${escHtml(omrState.candidateName).replace(/<br>/g, "")}" oninput="omrState.candidateName = this.value; saveOmrToLocal(false)" />
-            </div>
-          </div>
-
-          <div class="field-block">
-            <div class="field-head">
-              <span class="field-badge-icon">${ICONS.hash}</span>
-              <label class="field-label">2. रोल नंबर (Roll Number)</label>
-            </div>
-            <div class="input-wrap">
-              <span class="input-lead-icon">${ICONS.hash}</span>
-              <input class="input" inputmode="numeric" placeholder="उदा. 1234567" value="${escHtml(omrState.rollNumber).replace(/<br>/g, "")}" oninput="this.value = this.value.replace(/[^0-9]/g,''); omrState.rollNumber = this.value; saveOmrToLocal(false)" />
-            </div>
-          </div>
-
-          <div class="field-block">
-            <div class="field-head">
-              <span class="field-badge-icon">${ICONS.cal}</span>
-              <label class="field-label">3. परीक्षा शिफ्ट चुनें (1, 2 व 3 दिसंबर — 6 Shifts)</label>
-            </div>
-            <div class="input-wrap">
-              <span class="input-lead-icon">${ICONS.cal}</span>
-              <select class="input" onchange="onOmrShiftChange(this.value)">
-                ${Object.entries(RSSB_OMR_CATALOG).map(([id, obj]) => `<option value="${id}" ${omrState.shiftId === id ? "selected" : ""}>${escHtml(obj.label)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-
-          <div class="field-block" style="margin-bottom:4px;">
-            <div class="field-head">
-              <span class="field-badge-icon">${ICONS.doc}</span>
-              <label class="field-label">4. बुकलेट का Symbol / Icon चुनें (12 में से)</label>
-              <span class="shift-code-pill">Code: ${escHtml(sh.paperCode || "SET")}</span><span class="shift-live-pill ${codeKeys.filter(k => sh.codes[k].status === 'READY').length === 12 ? 'complete' : ''}">${codeKeys.filter(k => sh.codes[k].status === "READY").length}/12 Live</span>
-            </div>
-            ${(() => {
-              const readyEntries = codeKeys.filter(k => sh.codes[k].status === "READY");
-              const pendingEntries = codeKeys.filter(k => sh.codes[k].status !== "READY");
-              const liveCards = readyEntries.slice(0, omrState.shiftId === "demo_test" ? 2 : readyEntries.length).map(k => {
-                const item = sh.codes[k];
-                const isAct = omrState.paperCode === k;
-                const svg = BOOKLET_SYMBOL_SVGS[item.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
-                const wideCls = readyEntries.length === 1 ? "live-wide" : "";
-                return `<button type="button" class="sym-card ${wideCls} ${isAct ? "active" : ""}" onclick="onOmrCodeChange('${escHtml(k)}')">
-                  <span class="sym-icon-box">${svg}</span>
-                  <span class="sym-info">
-                    <div class="sym-title">${escHtml(item.symbolNameHi || k)}</div>
-                    <div class="sym-sub">${escHtml(item.symbolNameEn || "")}</div>
-                  </span>
-                  <span class="sym-badge ready">✓ LIVE</span>
-                </button>`;
-              }).join("");
-              const extraList = omrState.shiftId === "demo_test" ? readyEntries.slice(2) : pendingEntries;
-              const moreBtn = extraList.length ? `
-                <button type="button" class="sym-more-toggle" onclick="toggleShowAllSymbols()">
-                  <span>${omrState.shiftId === "demo_test" ? `बाकी ${extraList.length} डेमो सिंबल स्लॉट` : `बाकी ${extraList.length} सिंबल स्लॉट (Coming Soon • ${readyEntries.length}/12 Live)`}</span>
-                  <span>${omrState.showAllSymbols ? "▲ छिपाएं" : "▼ देखें"}</span>
-                </button>
-                ${omrState.showAllSymbols ? `<div class="sym-pending-grid">
-                  ${extraList.map(k => {
-                    const item = sh.codes[k];
-                    const isAct = omrState.paperCode === k;
-                    const svg = BOOKLET_SYMBOL_SVGS[item.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
-                    return `<button type="button" class="sym-card pending-card ${isAct ? "active" : ""}" onclick="onOmrCodeChange('${escHtml(k)}')">
-                      <span class="sym-icon-box">${svg}</span>
-                      <span class="sym-info">
-                        <div class="sym-title" style="font-size:11px;">${escHtml(item.symbolNameHi || k)}</div>
-                        <div class="sym-sub" style="font-size:9.5px;">${item.status === "READY" ? "Demo Ready" : "Pending"}</div>
-                      </span>
-                    </button>`;
-                  }).join("")}
-                </div>` : ""}` : "";
-              return `<div class="sym-grid">${liveCards}</div>${moreBtn}`;
-            })()}
-          </div>
-
-          <div class="key-pill-notice ${codeObj.status === "READY" ? "ready" : "pending"}">
-            <span style="flex-shrink:0;display:inline-flex;">${ICONS.key}</span>
-            <span>${escHtml(codeObj.releaseNote)}</span>
-          </div>
-
-          ${sh.pdfFile ? `
-            <div class="pdf-quick-bar">
-              <span>📄 ${escHtml(sh.paperCode)} हाइलाइटेड पेपर PDF</span>
-              <span class="pdf-btn-row">
-                <a class="pdf-link-btn view" href="${escHtml(sh.pdfFile)}" target="_blank" rel="noopener">👁️ देखें</a>
-                <a class="pdf-link-btn dl" href="${escHtml(sh.pdfFile)}" download>⬇️ डाउनलोड</a>
-              </span>
-            </div>` : ""}
-
-          <label class="consent-card ${omrState.consentChecked ? "checked" : ""}">
-            <input type="checkbox" ${omrState.consentChecked ? "checked" : ""} onchange="onOmrConsentToggle(this.checked)" />
-            <span>मैं अपनी स्वेच्छा (अपनी मर्जी) से अपनी OMR शीट और विवरण (नाम व रोल नंबर) स्कोर चेक करने के लिए इस वेबसाइट पर दे रहा/रही हूँ। (यह फोटो व विवरण केवल मेरे ब्राउज़र में प्रोसेस होंगे।)</span>
-          </label>
-        </section>
-
-        ${(filledCnt + eCnt) > 0 && omrState.mode !== "RESULT" ? `
-          <div class="card-box" style="border-color:rgba(16,185,129,0.58);background:rgba(16,185,129,0.12);padding:11px 13px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div style="font-size:12px;font-weight:800;color:var(--green);">
-                💾 आपकी OMR सेव है (${filledCnt + eCnt}/120 गोले${omrState.savedAt ? ` • ${omrState.savedAt}` : ""})
-              </div>
-              <button class="btn-emerald" style="padding:6px 12px;font-size:11.5px;${codeObj.status !== "READY" ? "opacity:0.55;" : ""}" onclick="calculateOmrNow()">📊 Direct Result</button>
-            </div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">दोबारा OMR अपलोड करने की ज़रूरत नहीं — Answer Key आते ही सीधे ऊपर <strong>Direct Result</strong> दबाएं।</div>
-          </div>` : ""}
-
-        <!-- Modern Dual-Mode Switcher Cards -->
-        <div class="omr-mode-tabs">
-          <button type="button" class="omr-tab-btn tab-manual ${omrState.mode === "MANUAL" ? "active" : ""}" onclick="setOmrMode('MANUAL')">
-            <span style="flex-shrink:0;display:inline-flex;">${ICONS.pencil}</span>
-            <span>
-              <span class="tab-title">Manual OMR</span>
-              <span class="tab-sub">(1–120 गोले भरें)</span>
-            </span>
-          </button>
-          <button type="button" class="omr-tab-btn tab-photo ${omrState.mode === "PHOTO" ? "active" : ""}" onclick="setOmrMode('PHOTO')">
-            <span style="flex-shrink:0;display:inline-flex;">${ICONS.camera}</span>
-            <span>
-              <span class="tab-title">Photo Scan</span>
-              <span class="tab-sub">(OMR फोटो अपलोड करें)</span>
-            </span>
-          </button>
-        </div>
-
-        ${bodyHtml}
-
-        <!-- All 6 Shifts Highlighted Answer-Key PDFs Section -->
-        <section class="card-box" style="margin-top:14px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div style="font-size:14px;font-weight:900;color:var(--text);">📚 सभी 6 शिफ्ट्स के Solved Paper PDFs</div>
-            <span class="sym-badge ready">6/6 Highlighted</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">हर पेपर में सभी 120 प्रश्नों के सही उत्तर हरे रंग से हाइलाइट किए गए हैं — सीधे देखें या डाउनलोड करें:</div>
-          <div class="pdf-library-grid">
-            ${Object.entries(RSSB_OMR_CATALOG).filter(([id, obj]) => obj.pdfFile).map(([id, obj]) => {
-              const svg = BOOKLET_SYMBOL_SVGS[obj.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
-              const shortLabel = obj.label.split(" • ")[0];
-              return `<div class="pdf-shift-card">
-                <span class="sym-icon-box">${svg}</span>
-                <div class="pdf-shift-meta">
-                  <div class="pdf-shift-title">${escHtml(shortLabel)}</div>
-                  <div class="pdf-shift-sub">Code: ${escHtml(obj.paperCode)} • 120 Qs</div>
-                </div>
-                <div class="pdf-btn-row">
-                  <a class="pdf-link-btn view" href="${escHtml(obj.pdfFile)}" target="_blank" rel="noopener" title="PDF देखें">👁️</a>
-                  <a class="pdf-link-btn dl" href="${escHtml(obj.pdfFile)}" download title="PDF डाउनलोड करें">⬇️ PDF</a>
-                </div>
-              </div>`;
-            }).join("")}
-          </div>
-        </section>
-
-        <!-- Mandatory Disclaimer -->
-        <div class="card-box" style="margin-top:14px;border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.08);font-size:11.5px;line-height:1.55;color:var(--muted);">
-          <strong style="color:var(--gold);">⚠️ अस्वीकरण (Disclaimer):</strong> यह एक स्वतंत्र शैक्षिक टूल है और इसका RSSB या राजस्थान सरकार से कोई आधिकारिक संबंध नहीं है। यह स्कोरकार्ड केवल अनुमानित स्व-मूल्यांकन (Self-Evaluation) के लिए है। फोटो स्कैनिंग, उत्तर कुंजी, मार्किंग या प्रिंट PDF में किसी भी प्रकार की त्रुटि के लिए यह वेबसाइट ज़िम्मेदार नहीं होगी — अंतिम परिणाम के लिए केवल आधिकारिक RSSB वेबसाइट को ही मान्य मानें।
-        </div>
-
-        <footer class="app-footer">
-          <div class="app-footer-title">RSSB CET 12th OMR Checker</div>
-          <div class="app-footer-sub">Fast • Accurate • 100% Browser-Side &amp; Private</div>
-        </footer>`;
-    }
-
-    window.onOmrConsentToggle = (checked) => { omrState.consentChecked = Boolean(checked); saveOmrToLocal(false); render(); };
-    window.saveOmrManually = () => { if (validateOmrDetails()) { saveOmrToLocal(true); render(); } };
-    window.toggleShowAllSymbols = () => {
-      omrState.showAllSymbols = !omrState.showAllSymbols;
-      render();
-    };
-    window.onOmrShiftChange = (id) => {
-      omrState.shiftId = id;
-      const sh = getActiveOmrShift();
-      omrState.paperCode = Object.keys(sh.codes)[0];
-      omrState.showAllSymbols = false;
-      omrState.activeCol = 0;
-      if (omrState.mode === "RESULT") omrState.mode = "MANUAL";
-      saveOmrToLocal(false);
-      render();
-    };
-    window.onOmrCodeChange = (code) => {
-      omrState.paperCode = code;
-      if (omrState.mode === "RESULT") omrState.mode = "MANUAL";
-      saveOmrToLocal(false);
-      render();
-    };
-    window.setOmrMode = (m) => { omrState.mode = m; render(); };
-    window.setOmrPhotoStep = (st) => { omrState.photoStep = st; render(); };
-    window.setOmrCol = (c) => { omrState.activeCol = c; render(); };
-    window.setOmrResFilter = (f) => { omrState.resFilter = f; render(); };
-    window.jumpEditOmrQuestion = (idx) => {
-      omrState.activeCol = Math.floor(idx / 30);
-      omrState.mode = "MANUAL";
-      render();
-      setTimeout(() => {
-        const el = document.getElementById("omr-row-" + idx);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.classList.add("jump-flash");
-          setTimeout(() => el.classList.remove("jump-flash"), 2000);
-        }
-      }, 60);
-    };
-    window.triggerOmrPhotoPick = () => {
-      if (!validateOmrDetails()) return;
-      const inp = document.getElementById("omr-photo-input");
-      if (inp) { inp.value = ""; inp.click(); }
-    };
-    window.onOmrPhotoPicked = (ev) => {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          omrState.photoImg = img;
-          omrState.photoStep = "CORNERS";
-          omrState.corners = [
-            { x: 0.15, y: 0.35 }, { x: 0.83, y: 0.35 },
-            { x: 0.84, y: 0.80 }, { x: 0.14, y: 0.80 }
-          ];
-          omrState.mode = "PHOTO";
-          render();
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    };
-    window.confirmOmrCornersAndScan = () => {
-      autoDetectOmrLayoutAndWarp();
-      omrState.photoStep = "PREVIEW";
-      render();
-    };
-    window.switchDetectedOmrLayout = () => {
-      omrState.detectedLayout = omrState.detectedLayout === "30x4" ? "25x5" : "30x4";
-      omrState.warpedCanvas = warpOmrForLayout(omrState.detectedLayout);
-      omrState.autoDetectNote = `🔄 Selected: ${OMR_LAYOUT_PRESETS[omrState.detectedLayout].label}`;
-      render();
-    };
-    window.updateOmrScanCfg = (key, val) => {
-      omrState[key] = Number(val);
-      const lbl = document.getElementById("omr-lbl-" + key);
-      if (lbl) lbl.textContent = val;
-      scanWarpedOmrAndDrawOverlay();
-    };
-    window.toggleOmrBubble = (idx, opt) => {
-      omrState.answers[idx] = (omrState.answers[idx] === opt) ? null : opt;
-      omrState.doubtSet.delete(idx);
-      saveOmrToLocal(false);
-      render();
-    };
-    window.resetOmrSheet = () => {
-      const m = document.getElementById("omr-reset-modal");
-      if (m) m.classList.add("show");
-    };
-    window.closeResetModal = () => {
-      const m = document.getElementById("omr-reset-modal");
-      if (m) m.classList.remove("show");
-    };
-    window.confirmResetOmrSheet = () => {
-      omrState.answers = Array(120).fill(null);
-      omrState.doubtSet.clear();
-      omrState.savedAt = "";
-      try { localStorage.removeItem(LS_OMR_SAVED); } catch {}
-      closeResetModal();
-      render();
-      showToast("🔄 सभी 120 प्रश्न साफ़ कर दिए गए।");
-    };
-    window.calculateOmrNow = () => calculateRssbOmrResult();
-    window.printOmrScorecardPdf = () => {
-      const r = omrState.lastResult;
-      if (!r) return;
-      const sheet = document.getElementById("print-sheet");
-      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-      const totalAttempted = r.correct + r.wrong + r.multi;
-      const acc = totalAttempted > 0 ? ((r.correct / totalAttempted) * 100).toFixed(1) : "0.0";
-      const posMarks = (r.correct * 2).toFixed(2);
-      const negMarks = ((r.wrong + r.multi + r.blank) * (2 / 3)).toFixed(2);
-      const symSvg = BOOKLET_SYMBOL_SVGS[r.symbolId] || BOOKLET_SYMBOL_SVGS.pending_slot;
-      const shiftCode = r.shiftPaperCode || "SET";
-      const symNameHi = r.symbolNameHi || r.paperCode || "";
-      const symNameEn = r.symbolNameEn || "";
-
-      const statusTitle = r.disqualified
-        ? "⚠️ DISQUALIFIED (अयोग्य — >10% खाली प्रश्न)"
-        : (r.isQualified ? "🏆 QUALIFIED (उत्तीर्ण — 40%+)" : "❌ NOT QUALIFIED (अनुत्तीर्ण — 40% से कम)");
-      const statusSub = r.disqualified
-        ? `आपने ${r.blank} प्रश्न (${r.blankPct.toFixed(1)}%) खाली छोड़े हैं, जो RSSB की 10% (12 प्रश्न) सीमा से अधिक है।`
-        : (r.isQualified
-            ? `बधाई हो! आपने न्यूनतम 40% अंक (${r.pct.toFixed(2)}%) और RSSB 10% E-Option नियम दोनों पास कर लिए हैं।`
-            : `न्यूनतम 40% अंक (96.00 / 240) आवश्यक हैं। आपका स्कोर ${r.obtained.toFixed(2)} / ${r.maxMarks} (${r.pct.toFixed(2)}%) रहा।`);
-      const statusBg = r.isQualified ? "#059669" : "#DC2626";
-
-      sheet.innerHTML = `
-        <div style="max-width:740px;margin:0 auto;border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;background:#ffffff;box-shadow:none;">
-          <div style="background:#0F172A;color:#ffffff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;">
-            <div>
-              <div style="font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#93C5FD;font-weight:800;">SELF-EVALUATION • OMR RESULT SUMMARY</div>
-              <div style="font-size:20px;font-weight:900;margin-top:3px;">RSSB CET (12th Level) — OMR Scorecard</div>
-              <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">Date: ${todayStr} &nbsp;|&nbsp; +2 Correct &bull; -2/3 Wrong &amp; Blank &bull; 0 for E</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#0f172a;padding:8px 12px;border-radius:12px;border:1.5px solid #e2e8f0;flex-shrink:0;">
-              <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1.5px solid #0f172a;border-radius:9px;color:#0f172a;">
-                <span style="width:24px;height:24px;display:inline-flex;">${symSvg}</span>
-              </div>
-              <div style="text-align:left;line-height:1.25;">
-                <div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Paper Code</div>
-                <div style="font-size:16px;font-weight:900;color:#1d4ed8;letter-spacing:0.5px;">${escHtml(shiftCode)}</div>
-              </div>
-            </div>
-          </div>
-
-          <div style="background:${statusBg};color:#ffffff;padding:11px 18px;text-align:center;">
-            <div style="font-size:17px;font-weight:900;letter-spacing:0.3px;">${statusTitle}</div>
-            <div style="font-size:11.5px;opacity:0.95;margin-top:2px;">${statusSub}</div>
-          </div>
-
-          <div style="padding:18px 22px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;">
-              <div>
-                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Candidate Name</span><br/>
-                <strong style="font-size:14px;color:#0f172a;">${escHtml(r.candidateName)}</strong>
-              </div>
-              <div>
-                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Roll Number</span><br/>
-                <strong style="font-size:14px;color:#0f172a;">${escHtml(r.rollNumber)}</strong>
-              </div>
-              <div>
-                <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Exam Shift &amp; Paper Code</span><br/>
-                <strong style="color:#0369a1;">${escHtml(r.shiftLabel)}</strong>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#ffffff;border:1.5px solid #0f172a;border-radius:9px;color:#0f172a;flex-shrink:0;">
-                  <span style="width:24px;height:24px;display:inline-flex;">${symSvg}</span>
-                </div>
-                <div style="min-width:0;">
-                  <span style="color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase;">Booklet Symbol &amp; Code</span><br/>
-                  <strong style="color:#be123c;font-size:13px;">${escHtml(symNameHi)}</strong>
-                  <span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:800;">${escHtml(shiftCode)}</span>
-                  ${symNameEn ? `<div style="font-size:10.5px;color:#64748b;margin-top:1px;">${escHtml(symNameEn)}</div>` : ""}
-                </div>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:16px;text-align:center;">
-              <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:14px 10px;">
-                <div style="font-size:11px;font-weight:800;color:#b45309;text-transform:uppercase;">Final Score</div>
-                <div style="font-size:28px;font-weight:900;color:#0f172a;margin-top:2px;">${r.obtained.toFixed(2)}</div>
-                <div style="font-size:11.5px;color:#78350f;font-weight:700;">out of ${r.maxMarks}.00</div>
-              </div>
-              <div style="background:#f0f9ff;border:1.5px solid #0ea5e9;border-radius:12px;padding:14px 10px;">
-                <div style="font-size:11px;font-weight:800;color:#0369a1;text-transform:uppercase;">Percentage</div>
-                <div style="font-size:28px;font-weight:900;color:#0369a1;margin-top:2px;">${r.pct.toFixed(2)}%</div>
-                <div style="font-size:11.5px;color:#0c4a6e;font-weight:700;">Min Qualifying: 40%</div>
-              </div>
-              <div style="background:#f5f3ff;border:1.5px solid #8b5cf6;border-radius:12px;padding:14px 10px;">
-                <div style="font-size:11px;font-weight:800;color:#6d28d9;text-transform:uppercase;">Accuracy</div>
-                <div style="font-size:28px;font-weight:900;color:#6d28d9;margin-top:2px;">${acc}%</div>
-                <div style="font-size:11.5px;color:#4c1d95;font-weight:700;">Attempted: ${totalAttempted}/${r.totalQuestions}</div>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;text-align:center;">
-              <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;padding:10px 6px;">
-                <div style="font-size:22px;font-weight:900;color:#059669;">${r.correct}</div>
-                <div style="font-size:11px;font-weight:800;color:#065f46;">सही उत्तर (Correct)</div>
-                <div style="font-size:10.5px;color:#047857;margin-top:2px;">+${posMarks} Marks</div>
-              </div>
-              <div style="background:#fef2f2;border:1.5px solid #ef4444;border-radius:12px;padding:10px 6px;">
-                <div style="font-size:22px;font-weight:900;color:#dc2626;">${r.wrong + r.multi}</div>
-                <div style="font-size:11px;font-weight:800;color:#991b1b;">गलत / डबल</div>
-                <div style="font-size:10.5px;color:#b91c1c;margin-top:2px;">-${((r.wrong + r.multi) * (2 / 3)).toFixed(2)} Marks</div>
-              </div>
-              <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:10px 6px;">
-                <div style="font-size:22px;font-weight:900;color:#d97706;">${r.eSafe}</div>
-                <div style="font-size:11px;font-weight:800;color:#92400e;">ऑप्शन E (Safe)</div>
-                <div style="font-size:10.5px;color:#b45309;margin-top:2px;">0.00 Deduction</div>
-              </div>
-              <div style="background:#fff1f2;border:1.5px solid #e11d48;border-radius:12px;padding:10px 6px;">
-                <div style="font-size:22px;font-weight:900;color:#be123c;">${r.blank}</div>
-                <div style="font-size:11px;font-weight:800;color:#881337;">खाली (Blank)</div>
-                <div style="font-size:10.5px;color:#be123c;margin-top:2px;">-${(r.blank * (2 / 3)).toFixed(2)} (${r.blankPct.toFixed(1)}%)</div>
-              </div>
-            </div>
-
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:12px;color:#334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <span><strong>कुल प्रश्न:</strong> ${r.totalQuestions}</span>
-              <span><strong>सकारात्मक अंक:</strong> <span style="color:#059669;font-weight:800;">+${posMarks}</span></span>
-              <span><strong>कुल कटौती (-1/3):</strong> <span style="color:#dc2626;font-weight:800;">-${negMarks}</span></span>
-              <span><strong>10% E-Rule:</strong> <strong style="color:${r.disqualified ? "#dc2626" : "#059669"};">${r.disqualified ? "FAILED (>12 Blank)" : "PASSED (≤12 Blank)"}</strong></span>
-            </div>
-
-            <div style="margin-top:14px;padding:9px 12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;font-size:10.5px;line-height:1.5;color:#78350f;">
-              <strong>⚠️ Disclaimer (अस्वीकरण):</strong> यह स्कोरकार्ड केवल छात्र के स्व-मूल्यांकन (Unofficial Self-Evaluation) के लिए है; इसका RSSB या राजस्थान सरकार से कोई आधिकारिक संबंध नहीं है। OMR स्कैनिंग, उत्तर कुंजी, अंक गणना या इस प्रिंट PDF में किसी भी प्रकार की त्रुटि के लिए यह वेबसाइट ज़िम्मेदार नहीं होगी। अंतिम व आधिकारिक परिणाम के लिए केवल RSSB की आधिकारिक वेबसाइट ही मान्य होगी।
-            </div>
-          </div>
-        </div>`;
-      window.print();
-    };
-
-    function render() {
-      const root = document.getElementById("app");
-      root.innerHTML = renderOmrChecker();
-      if (omrState.mode === "PHOTO") {
-        if (omrState.photoStep === "CORNERS") initOmrCornerCanvas();
-        else if (omrState.photoStep === "PREVIEW") scanWarpedOmrAndDrawOverlay();
-      }
-    }
-
-    render();
-  </script>
-</body>
-</html>
